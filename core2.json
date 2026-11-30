@@ -7250,5 +7250,42 @@
       "zh": "口诀：内存里每 8 位（1 字节）额外多加【1 个 bit】、专门数【1 的个数是奇数还是偶数】来查错的，就叫【奇偶校验位 (Parity bit)】！CRC 和 Checksum 都是多位校验值！",
       "en": "Exam Tip: Extra single bit per byte tracking the count of 1s in RAM = Parity bit."
     }
+  },
+  {
+    "id": 220,
+    "type": "single",
+    "stem": {
+      "zh": "一位 Linux 用户尝试使用 rm old_reports 删除名为 old_reports 的大型目录以释放系统空间，但该命令报错。以下哪个答案列出了在 Linux 中删除目录及其所有内容的正确命令？",
+      "en": "A Linux user attempts to delete a large directory named old_reports with rm old_reports to free up system space, but the command results in an error. Which of the following answers lists the correct command to remove a directory and all of its contents in Linux?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "rm -f old_reports"
+      },
+      {
+        "key": "B",
+        "text": "rm -d old_reports"
+      },
+      {
+        "key": "C",
+        "text": "rmdir old_reports"
+      },
+      {
+        "key": "D",
+        "text": "rm -r old_reports"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：Linux 非空目录递归删除命令（rm -r vs. rm -f / rm -d / rmdir）】\n正确答案是 D（rm -r old_reports）[cite: 102]。\n\n• 为什么选 rm -r old_reports：\n  - 在 Linux 中，不带参数的基本 rm 命令仅用于删除普通文件，直接对文件夹运行 rm old_reports 会立即报错（`rm: cannot remove 'old_reports': Is a directory`）。\n  - 若要删除目录及其内部包含的所有子目录和文件，必须添加**递归参数 -r`（或 `-R / --recursive`）**，即 `rm -r old_reports`，指示系统逐层递归清空内部文件后再删除目标目录。\n\n• 为什么不选 rm -f old_reports（您错选的项）：\n  - `-f`（`--force`，强制删除）仅用于跳过只读文件确认提示并忽略不存在的文件，它**不具备递归删除目录的功能**；单独执行 `rm -f old_reports 依然会报错 Is a directory`（只有将两者合写为 `rm -rf 时才能无提示强制递归删除非空目录）。\n\n• 为什么不选 rm -d old_reports 或 rmdir old_reports：\n  - **选项 B（`rm -d`）**和 **选项 C（`rmdir`）**均**只能删除空目录（Empty directories）**；题干中的 old_reports 是包含大量内容的大型目录，使用这两个命令都会报错 `Directory not empty`（目录非空）。",
+      "en": "The correct answer is D (rm -r old_reports). By default, the rm command only deletes files and fails with an 'Is a directory' error when used on a directory. Adding the recursive flag (-r or -R) instructs rm to recursively delete all files and subdirectories inside old_reports before removing the directory itself.\n\n• rm -f old_reports (A) forces file deletion without confirmation prompts, but it still fails on directories unless combined with -r (rm -rf).\n• rm -d old_reports (B) and rmdir old_reports (C) only remove empty directories and will fail with a 'Directory not empty' error."
+    },
+    "mnemonic": {
+      "zh": "口诀：Linux 删除【非空目录及其全部内容】，必须加递归参数【-r (recursive)】用【rm -r】！-f 只是强制删文件不确认，rmdir 和 rm -d 只能删空目录！",
+      "en": "Exam Tip: Remove a directory and all its contents in Linux = rm -r (recursive). rmdir and rm -d only delete empty directories."
+    }
   }
 ]
