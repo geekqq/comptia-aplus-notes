@@ -7361,5 +7361,116 @@
       "zh": "口诀：find 搜当前目录及子目录用【.】，按文件名用【-name】；通配符【?】代表【恰好 1 个字符】，三个字符就写【???】！",
       "en": "Exam Tip: find . = current directory & subdirectories; -name \"???.dat\" = exactly three characters (?) before .dat."
     }
+  },
+  {
+    "id": 223,
+    "type": "single",
+    "stem": {
+      "zh": "在 Linux 中，哪个 fsck 标志（flag）可启用对检测到的任何错误的自动修复？",
+      "en": "Which fsck flag in Linux enables automatic repair of any detected errors?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "-n"
+      },
+      {
+        "key": "B",
+        "text": "-v"
+      },
+      {
+        "key": "C",
+        "text": "-c"
+      },
+      {
+        "key": "D",
+        "text": "-y"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：Linux 文件系统检查与修复工具（fsck 常用参数）】\n正确答案是 D（-y）[cite: 104]。\n\n• 为什么选 -y：\n  - **`fsck`**（File System Consistency Check / 文件系统一致性检查）用于检查并修复 Linux 文件系统（如 ext4）中的结构错误。默认情况下，每发现一处错误都会暂停并提示管理员确认是否修复。\n  - 添加 **`-y`**（代表 **Yes**）标志后，系统会自动对所有修复提示回答“是”，从而实现无需人工逐条确认的**自动修复（Automatic repair）**。\n\n• 为什么不选 -c（您错选的项）：\n  - **`-c`**（Check bad blocks）用于调用 badblocks 工具扫描磁盘上的**物理坏块（Bad blocks）**并将其加入坏块列表以防止数据写入损坏扇区，而不是自动修复检测到的文件系统逻辑错误。\n\n• 为什么不选 -n 或 -v：\n  - **选项 A（`-n` / No）**：以只读模式运行 fsck`，对所有修复询问默认回答“否”，仅报告问题而不对文件系统做任何实际修改（演习模式）。\n  - **选项 B（`-v / Verbose）**：启用详细输出模式，显示检查过程中的详细统计与进度信息。",
+      "en": "The correct answer is D (-y). In Linux, running fsck (File System Consistency Check) with the -y (yes) flag automatically answers 'yes' to all interactive repair prompts, enabling unattended automatic repair of any detected filesystem errors.\n\n• -c (C) checks the storage device for physical bad blocks and adds them to the bad-block inode list rather than automatically confirming filesystem repairs.\n• -n (A) opens the filesystem read-only and assumes an answer of 'no' to all prompts (making no changes), while -v (B) enables verbose output."
+    },
+    "mnemonic": {
+      "zh": "口诀：fsck 修复参数记首字母——【-y (Yes)】自动确认修复全部错误；【-n (No)】只检查不修改；【-c (Check)】查物理坏块；【-v (Verbose)】显示详细信息！",
+      "en": "Exam Tip: fsck -y = Yes to automatic repair | -n = No changes (read-only) | -c = Check bad blocks | -v = Verbose."
+    }
+  },
+  {
+    "id": 224,
+    "type": "single",
+    "stem": {
+      "zh": "一名技术人员正在 Linux 中使用 sudo 运行管理命令。在当前会话中首次运行 sudo 命令时，系统会提示输入密码。他们应该输入哪个密码？",
+      "en": "A technician is using sudo to run administrative commands in Linux. When running a sudo command for the first time in a session, they are prompted for a password. Which password should they enter?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "The root user's password"
+      },
+      {
+        "key": "B",
+        "text": "The current user's password"
+      },
+      {
+        "key": "C",
+        "text": "The sudo account password"
+      },
+      {
+        "key": "D",
+        "text": "The default system password"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "zh": "【考点：Linux 特权提升机制（sudo 与 su 密码验证机制区别）】\n正确答案是 B（The current user's password / 当前用户的密码）[cite: 105]。\n\n• 为什么选 The current user's password（当前用户的密码）：\n  - **`sudo`**（Superuser Do）允许被授权的普通用户（位于 /etc/sudoers 配置或 sudo / wheel 管理组中）以 root 超级用户权限执行单条管理命令。\n  - 为了在不泄露 root 密码的前提下验证操作者身份（甚至在 Ubuntu 等发行版中 root 账户默认处于锁定无密码状态），`sudo` 会要求技术人员输入**当前登录用户自己的密码（The current user's password）**，验证通过后默认会在当前终端会话中缓存凭据约 15 分钟。\n\n• 为什么不选 The root user's password（root 用户的密码，您错选的项）：\n  - 只有在执行 **`su`**（Switch User，例如 su -`）直接切换登录为 `root 用户身份时，系统才会要求输入 **`root` 用户的密码**；使用 sudo 时输入 root 密码会验证失败。\n\n• 为什么不选 The sudo account password 或 The default system password：\n  - Linux 系统中并不存在名为 sudo 的专用独立用户账户，也没有所谓的“默认系统密码”。",
+      "en": "The correct answer is B (The current user's password). The sudo utility grants authorized users temporary root privileges without requiring them to know or share the root password; when prompted, the user must enter their own account password to authenticate.\n\n• The root user's password (A) is required when using the su (switch user) command to log directly into the root account, not when using sudo.\n• There is no separate 'sudo account password' (C) or universal 'default system password' (D) in Linux."
+    },
+    "mnemonic": {
+      "zh": "口诀：用【sudo】提权执行命令，输入的是【当前用户自己的密码 (Current user's password)】；用【su】切换成超级用户，才输入【root 密码】！",
+      "en": "Exam Tip: sudo prompts for the current user's own password (su prompts for the root user's password)."
+    }
+  },
+  {
+    "id": 225,
+    "type": "single",
+    "stem": {
+      "zh": "一名技术人员正在对一台需要最新安全补丁的 Ubuntu 工作站进行故障排除。技术人员应该运行哪条命令来刷新可用软件包和安全更新的本地列表？",
+      "en": "A technician is troubleshooting an Ubuntu workstation that needs the latest security patches. Which command should the technician run to refresh the local list of available packages and security updates?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "sudo apt upgrade"
+      },
+      {
+        "key": "B",
+        "text": "sudo dnf update"
+      },
+      {
+        "key": "C",
+        "text": "sudo dnf upgrade"
+      },
+      {
+        "key": "D",
+        "text": "sudo apt update"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：Ubuntu/Debian 包管理器（sudo apt update vs. sudo apt upgrade）】\n正确答案是 D（sudo apt update）[cite: 106]。\n\n• 为什么选 sudo apt update：\n  - Ubuntu 属于 Debian 系 Linux 发行版，使用 APT（Advanced Package Tool） 作为软件包管理工具。\n  - 执行 `sudo apt update` 会连接软件源服务器并下载最新的软件包索引元数据，从而**刷新可用软件包和安全更新的本地列表（Refresh the local list of available packages and security updates）**，但此时尚未实际安装或修改任何软件。\n\n• 为什么不选 sudo apt upgrade（您错选的项）：\n  - `sudo apt upgrade` 的作用是根据本地已有的软件包索引列表，**实际下载并安装**所有已安装软件的新版本与安全补丁；如果事先不运行 sudo apt update 刷新本地列表，`apt upgrade` 就无法得知服务器上刚刚发布的最新安全更新。\n\n• 为什么不选 sudo dnf update 或 sudo dnf upgrade：\n  - **选项 B（`sudo dnf update`）**和 **选项 C（`sudo dnf upgrade`）**：**`dnf`**（Dandified YUM）是 **Red Hat 系发行版**（如 Fedora、RHEL、CentOS Stream、Rocky Linux）使用的包管理器，不适用于 Ubuntu。",
+      "en": "The correct answer is D (sudo apt update). Ubuntu uses the APT package manager, where 'sudo apt update' fetches the latest repository metadata to refresh the local index of available packages and security updates without installing anything yet.\n\n• sudo apt upgrade (A) downloads and installs newer versions of installed packages based on the local list, rather than refreshing the list itself.\n• sudo dnf update (B) and sudo dnf upgrade (C) use DNF, the package manager for Red Hat-based distributions (such as Fedora and RHEL), not Ubuntu."
+    },
+    "mnemonic": {
+      "zh": "口诀：Ubuntu 用【apt】（红帽系才用 dnf）；第一步用【sudo apt update】刷新本地可用软件包与更新列表，第二步才用【sudo apt upgrade】真正安装升级！",
+      "en": "Exam Tip: On Ubuntu, 'sudo apt update' refreshes the local list of available packages/updates; 'sudo apt upgrade' actually installs them."
+    }
   }
 ]
