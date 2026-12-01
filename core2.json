@@ -7472,5 +7472,42 @@
       "zh": "口诀：Ubuntu 用【apt】（红帽系才用 dnf）；第一步用【sudo apt update】刷新本地可用软件包与更新列表，第二步才用【sudo apt upgrade】真正安装升级！",
       "en": "Exam Tip: On Ubuntu, 'sudo apt update' refreshes the local list of available packages/updates; 'sudo apt upgrade' actually installs them."
     }
+  },
+  {
+    "id": 226,
+    "type": "single",
+    "stem": {
+      "zh": "一名技术人员希望将 notes.txt 的内容追加到 log.txt 的末尾。哪条 Linux 命令可以在不覆盖 log.txt 原有内容的情况下，将 notes.txt 的内容添加到 log.txt 的底部？",
+      "en": "A technician wants to append the contents of notes.txt to the end of log.txt. Which Linux command will add the contents of notes.txt to the bottom of log.txt without overwriting it?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "cat notes.txt > log.txt"
+      },
+      {
+        "key": "B",
+        "text": "cat notes.txt + log.txt"
+      },
+      {
+        "key": "C",
+        "text": "cat notes.txt >> log.txt"
+      },
+      {
+        "key": "D",
+        "text": "cat notes.txt | log.txt"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：Linux 标准输出重定向操作符（追加 >> vs. 覆盖 >）】\n正确答案是 C（`cat notes.txt >> log.txt`）[cite: 107]。\n\n• 为什么选 cat notes.txt >> log.txt`：\n  - 在 Linux Shell 中，双大于号 **`>>`** 是**标准输出追加重定向操作符（Append redirection operator）**。`cat notes.txt 会读取 notes.txt 的内容并发送到标准输出（stdout），随后 >> log.txt 会把这些输出内容**追加写入（Append）到 log.txt 的文件末尾**，完整保留 log.txt 原有的全部记录而不会将其覆盖（若 log.txt 不存在则会自动创建）。\n\n• 为什么不选 cat notes.txt > log.txt`（您错选的项）：\n  - 单大于号 **`>`** 是**标准输出覆盖重定向操作符（Overwrite redirection operator）**。执行 `cat notes.txt > log.txt 时，Shell 会**先清空（截断）`log.txt` 中的所有现有内容**，再用 notes.txt 的内容彻底覆盖它，导致原有日志全部丢失。\n\n• 为什么不选 cat notes.txt + log.txt 或 cat notes.txt | log.txt`：\n  - **选项 B（`cat notes.txt + log.txt`）**：在 Linux 中，`+ 不是文件合并或重定向操作符，`cat` 会把 + 当作一个名为 + 的普通文件名去查找并报错 No such file or directory`。\n  - **选项 D（`cat notes.txt | log.txt`）**：竖线 **`|`** 是**管道符（Pipe）**，用于将前一条命令的标准输出传递给**另一条可执行命令**作为标准输入（stdin）；而 `log.txt 是普通文本文件而非可执行程序，执行该命令会报错 Permission denied 或 `command not found`。",
+      "en": "The correct answer is C (cat notes.txt >> log.txt). In Linux, the double greater-than symbol (>>) is the append output redirection operator, which takes the standard output of 'cat notes.txt' and appends it to the end of 'log.txt' without overwriting its existing contents.\n\n• cat notes.txt > log.txt (A) uses the single greater-than operator (>), which truncates and overwrites the existing contents of log.txt.\n• cat notes.txt + log.txt (B) is invalid syntax because '+' is not a redirection operator in Linux (cat treats '+' as a literal filename).\n• cat notes.txt | log.txt (D) uses the pipe operator (|), which passes output to another executable command rather than a text file."
+    },
+    "mnemonic": {
+      "zh": "口诀：Linux 输出重定向数箭头——【双箭头 `>>`】是安全【追加 (Append)】到末尾不覆盖；【单箭头 `>`】是直接【清空覆盖 (Overwrite)】原文件；【竖线 `|`】管道符只能接命令不能接文本文件！",
+      "en": "Exam Tip: >> = Append output to the end of a file without overwriting | > = Overwrite/truncate the file | | (pipe) = Send output to another command."
+    }
   }
 ]
