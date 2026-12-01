@@ -7509,5 +7509,190 @@
       "zh": "口诀：Linux 输出重定向数箭头——【双箭头 `>>`】是安全【追加 (Append)】到末尾不覆盖；【单箭头 `>`】是直接【清空覆盖 (Overwrite)】原文件；【竖线 `|`】管道符只能接命令不能接文本文件！",
       "en": "Exam Tip: >> = Append output to the end of a file without overwriting | > = Overwrite/truncate the file | | (pipe) = Send output to another command."
     }
+  },
+  {
+    "id": 227,
+    "type": "single",
+    "stem": {
+      "zh": "一名用户正在 Linux 中运行 top 命令，并发现某个进程占用了大量 CPU 资源。用户应该按哪个键来按 CPU 使用率对进程列表进行排序？",
+      "en": "A user is running the top command in Linux and notices a process consuming a large amount of CPU resources. Which key should the user press to sort the process list by CPU usage?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "P"
+      },
+      {
+        "key": "B",
+        "text": "M"
+      },
+      {
+        "key": "C",
+        "text": "C"
+      },
+      {
+        "key": "D",
+        "text": "R"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": {
+      "zh": "【考点：Linux 实时进程监控工具 top 交互式排序快捷键】\n正确答案是 A（P）。\n\n• 为什么选 P：\n  - 在运行交互式 top 命令时，按下大写 `P`**（即 `Shift + P`，代表 **Processor / CPU**）会立即按照 **CPU 使用率（`%CPU` 列）**从高到低对进程列表重新排序，帮助管理员快速锁定消耗最多处理器资源的进程。\n\n• 为什么不选 C（您错选的项）：\n  - 在 `top` 中按下 **`c` 键的作用是切换 COMMAND 列的显示格式（在“仅显示简短程序名”与“显示完整命令行路径及参数”之间切换），并**不会**按 CPU 使用率排序。\n\n• 为什么不选 M 或 R：\n  - **选项 B（`M`）**：按**内存使用率（`%MEM` 列 / Memory）**从高到低排序。\n  - **选项 D（`R`）**：反转当前的排序顺序（在降序与升序之间切换）[cite: 108]。",
+      "en": "The correct answer is A (P). While running the interactive top utility in Linux, pressing uppercase P (Shift+P, for Processor) sorts the process list in descending order by CPU utilization (%CPU).\n\n• C (c) toggles displaying the full command path and arguments versus the short program name in the COMMAND column, rather than sorting by CPU usage.\n• M (Shift+M) sorts processes by memory usage (%MEM), and R (Shift+R) reverses the current sort order."
+    },
+    "mnemonic": {
+      "zh": "口诀：top 界面排序快捷键——按【P (Processor)】排 CPU 使用率，按【M (Memory)】排内存占用，按【c】只是切换显示完整命令路径！",
+      "en": "Exam Tip: In Linux top: P = Sort by CPU (Processor) | M = Sort by Memory | R = Reverse sort | c = Toggle full command path."
+    }
+  },
+  {
+    "id": 228,
+    "type": "single",
+    "stem": {
+      "zh": "Linux 中哪条 ps 命令用于显示当前 Shell 会话中进程的精简快照？",
+      "en": "Which ps command in Linux is used to display a minimal snapshot of processes for the current shell?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "ps -a"
+      },
+      {
+        "key": "B",
+        "text": "ps"
+      },
+      {
+        "key": "C",
+        "text": "ps -e"
+      },
+      {
+        "key": "D",
+        "text": "ps -f"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "zh": "【考点：Linux 静态进程快照命令 ps 默认行为与常用参数】\n正确答案是 B（ps）。\n\n• 为什么选 ps：\n  - 不带任何参数的 **`ps`**（Process Status）命令默认仅输出**当前用户及当前终端（Shell）会话**中的进程**精简快照（Minimal snapshot）**，通常只包含 PID`（进程号）、`TTY`（终端）、`TIME`（累计 CPU 时间）和 `CMD`（命令名）四列基础信息。\n\n• 为什么不选 ps -e（您错选的项）：\n  - **`ps -e`**（与 `ps -A 等效）会列出**整个系统范围内所有用户、所有终端以及无终端后台守护进程**的完整进程清单（即下一题的考点），而不是仅限当前 Shell 的精简快照。\n\n• 为什么不选 ps -a 或 ps -f：\n  - **选项 A（`ps -a`）**：显示与**所有终端（All terminals）**关联的进程（排除会话首进程和无终端进程），超出了当前 Shell 范围。\n  - **选项 D（`ps -f`）**：显示**完整格式（Full-format）**列表，会额外展开 UID`、`PPID`、`STIME 及完整命令行参数，不再是“精简（Minimal）”快照[cite: 109]。",
+      "en": "The correct answer is B (ps). Running ps with no options displays a minimal static snapshot (PID, TTY, TIME, and CMD) of only the processes associated with the current user and current shell session.\n\n• ps -e (C) displays every running process system-wide across all users and terminals (including background daemons).\n• ps -a (A) lists processes across all terminals rather than just the current shell, and ps -f (D) outputs a detailed full-format listing rather than a minimal snapshot."
+    },
+    "mnemonic": {
+      "zh": "口诀：光杆命令【ps】不加参数，只看【当前 Shell 进程的精简快照】；加【-e (Every)】才是看全系统所有进程！",
+      "en": "Exam Tip: Bare 'ps' = minimal snapshot of processes for the current shell; 'ps -e' = all processes system-wide."
+    }
+  },
+  {
+    "id": 229,
+    "type": "single",
+    "stem": {
+      "zh": "一名 Linux 管理员怀疑在系统账户下运行的某个进程正在引发故障。管理员需要查看全系统所有正在运行进程的列表，包括那些未与特定终端会话关联的进程。要获取所有进程的完整静态列表，最合适的命令是什么？",
+      "en": "A Linux admin suspects a process running under a system account is causing issues. The administrator needs to see a list of all running processes system-wide, including those not associated with a specific terminal session. What is the most appropriate command to get a complete static list of all processes?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "ps -f"
+      },
+      {
+        "key": "B",
+        "text": "ps"
+      },
+      {
+        "key": "C",
+        "text": "ps -s"
+      },
+      {
+        "key": "D",
+        "text": "ps -e"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：Linux 查看全系统所有进程静态列表（ps -e）】\n正确答案是 D（ps -e）。\n\n• 为什么选 ps -e：\n  - 在 ps 命令中，**`-e`**（代表 **Every process**，与 -A 等价）用于选择并列出**全系统范围内正在运行的每一个进程（All running processes system-wide）**，既包括其他系统账户（如 root`、系统服务账号）下的进程，也包括不绑定任何终端窗口（`TTY 显示为 ?`）的后台守护进程（Daemons）。\n\n• 为什么不选 ps -f（您错选的项）：\n  - **`-f`**（Full-format）只负责控制“**输出显示多少列详细信息**”（例如显示 `UID`、`PPID 和完整启动参数），它**不会扩大进程筛选范围**。如果不搭配 `-e`（即单独执行 `ps -f`），系统仍然只会显示当前终端会话里的那几个进程，完全看不到后台系统进程。\n\n• 为什么不选 ps 或 ps -s：\n  - **选项 B（`ps`）**：仅显示当前 Shell 会话中的少量进程。\n  - **选项 C（`ps -s`）**：以信号格式（Signal format）显示进程的挂起/阻塞信号掩码，同样不会列出全系统所有进程[cite: 110]。",
+      "en": "The correct answer is D (ps -e). The -e flag (equivalent to -A) instructs ps to select every running process across the entire system—including processes owned by system accounts and background daemons not attached to a terminal session (TTY = ?).\n\n• ps -f (A) modifies output formatting to show full columns (UID, PPID, full command arguments), but without -e it still filters only processes in the current terminal.\n• ps (B) only lists current shell processes, and ps -s (C) displays signal-mask formatting rather than all system-wide processes."
+    },
+    "mnemonic": {
+      "zh": "口诀：要看全系统每一个进程（包括无终端后台守护进程），必须用【ps -e (Every)】！单独的 ps -f 只改显示列数，不扩大筛选范围！",
+      "en": "Exam Tip: ps -e (Every) = static list of all running processes system-wide, including background daemons without a TTY."
+    }
+  },
+  {
+    "id": 230,
+    "type": "single",
+    "stem": {
+      "zh": "一名管理员需要快速确定 Linux 服务器上所有已挂载文件系统的可用和已用磁盘空间量。管理员希望输出以易于阅读的格式显示。在这种情况下，最适合使用的命令是什么？",
+      "en": "An administrator needs to quickly determine the amount of free and used disk space across all mounted filesystems on a Linux server. The administrator wants the output displayed in an easy-to-read format. What is the most appropriate command to use in this case?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "du -h"
+      },
+      {
+        "key": "B",
+        "text": "df -a"
+      },
+      {
+        "key": "C",
+        "text": "ls -lh"
+      },
+      {
+        "key": "D",
+        "text": "df -h"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：Linux 磁盘空间检查命令区分（df -h vs. du -h）】\n正确答案是 D（df -h）。\n\n• 为什么选 df -h：\n  - **`df`**（Disk Free / Disk Filesystem）专门用于报告**所有已挂载文件系统（All mounted filesystems）**的总容量、已用空间（Used）、剩余可用空间（Available/Free）、使用率百分比及挂载点。\n  - 加上 **`-h`**（Human-readable / 人类可读格式）参数后，数值会自动换算为易读的 KB`、`MB`、`GB 或 TB 单位，而不是难以直观估算的原始 1K 磁盘块数。\n\n• 为什么不选 du -h（您错选的项）：\n  - **`du`**（Disk Usage / 磁盘使用量）用于逐层统计**指定目录或文件各自占用了多少磁盘空间**，它不能直接展示所有已挂载文件系统分区的整体剩余可用空间（Free disk space）。\n\n• 为什么不选 df -a 或 ls -lh：\n  - **选项 B（`df -a`）**：`-a`（All）会连同内核虚拟/伪文件系统一起列出，且默认以原始 1K-blocks 字节块输出，不符合“易于阅读（easy-to-read）”的要求。\n  - **选项 C（`ls -lh`）**：用于以长列表和易读大小格式列出当前目录下的文件与文件夹属性，不统计文件系统磁盘空间[cite: 111]。",
+      "en": "The correct answer is D (df -h). The df (disk free/filesystem) utility reports total, used, and available disk space across all mounted filesystems, and the -h (human-readable) flag formats those values into easy-to-read units such as MB, GB, or TB.\n\n• du -h (A) estimates disk space consumed by specific files and directories rather than reporting free and used space across mounted filesystems.\n• df -a (B) includes pseudo/virtual filesystems and displays raw 1K block counts rather than human-readable units, and ls -lh (C) lists directory contents."
+    },
+    "mnemonic": {
+      "zh": "口诀：看整个挂载分区还剩多少空间，用【df -h (Disk Free + Human-readable)】；查某个文件夹里面谁占地方，才用【du -h (Disk Usage)】！",
+      "en": "Exam Tip: df -h = Free and used disk space across all mounted filesystems in human-readable format (du -h = directory/file space usage)."
+    }
+  },
+  {
+    "id": 231,
+    "type": "single",
+    "stem": {
+      "zh": "64 位 CPU 可寻址内存（RAM）的理论上限是多少？",
+      "en": "What is the theoretical limit of addressable RAM for a 64-bit CPU?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "64 GB"
+      },
+      {
+        "key": "B",
+        "text": "128 GB"
+      },
+      {
+        "key": "C",
+        "text": "256 GB"
+      },
+      {
+        "key": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：32 位与 64 位处理器理论内存寻址上限（16 Exabytes）】\n正确答案是 D（None of the above / 以上皆非）。\n\n• 为什么选 None of the above：\n  - 处理器可寻址物理内存的理论上限由内存地址总线的位宽决定（计算公式为 $2^n$ 字节）：\n    - **32 位 CPU**：$2^{32}\\text{ bytes} = 4\\text{ GB}$。\n    - **64 位 CPU**：$2^{64}\\text{ bytes} = 18,446,744,073,709,551,616\\text{ bytes} = \\mathbf{16\\text{ Exabytes (16 EB)}}$（约 1,677 万 TB）。\n  - 选项 A、B、C 给出的 64 GB`、`128 GB 和 256 GB 都远远小于 16 EB`，因此正确答案是 **None of the above**。\n\n• 为什么不选 128 GB（您错选的项）、64 GB 或 256 GB：\n  - `128 GB 是 **Windows 10 / Windows 11 家庭版（Home 64-bit）操作系统**人为设定的软件内存支持上限（而 Pro 版支持 2 TB），并非 64 位 CPU 架构本身的硬件理论寻址极限[cite: 112]。",
+      "en": "The correct answer is D (None of the above). A 64-bit CPU has a theoretical memory addressing limit of 2^64 bytes, which equals 16 Exabytes (16 EB, or over 16 million terabytes)—vastly larger than 64 GB, 128 GB, or 256 GB.\n\n• 128 GB (B) is the software-imposed RAM limit of 64-bit Windows 10/11 Home edition rather than the theoretical hardware limit of a 64-bit processor."
+    },
+    "mnemonic": {
+      "zh": "口诀：CPU 理论内存寻址极限——【32 位 = 4 GB ($2^{32}$)】、【64 位 = 16 EB ($2^{64}$)】！128 GB 只是 Windows 家庭版系统的软件限制，远不是 64 位 CPU 的上限！",
+      "en": "Exam Tip: Theoretical addressable RAM limit: 32-bit CPU = 4 GB (2^32) | 64-bit CPU = 16 Exabytes (2^64) -> None of the above."
+    }
   }
 ]
