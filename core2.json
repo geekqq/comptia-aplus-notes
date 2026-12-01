@@ -7287,5 +7287,79 @@
       "zh": "口诀：Linux 删除【非空目录及其全部内容】，必须加递归参数【-r (recursive)】用【rm -r】！-f 只是强制删文件不确认，rmdir 和 rm -d 只能删空目录！",
       "en": "Exam Tip: Remove a directory and all its contents in Linux = rm -r (recursive). rmdir and rm -d only delete empty directories."
     }
+  },
+  {
+    "id": 221,
+    "type": "single",
+    "stem": {
+      "zh": "在 Linux 中，可以使用哪条命令在 /etc 目录中搜索以字符串 \"default\" 开头且扩展名为 .conf 的文件？",
+      "en": "Which command in Linux can be used to search the /etc directory for a file that starts with the string \"default\" and has a .conf extension?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "find /etc -regex \"default*.conf\""
+      },
+      {
+        "key": "B",
+        "text": "find /etc -file \"default*.conf\""
+      },
+      {
+        "key": "C",
+        "text": "find /etc -type \"default*.conf\""
+      },
+      {
+        "key": "D",
+        "text": "find /etc -name \"default*.conf\""
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：Linux find 命令按文件名搜索参数（-name 与通配符 *）】\n正确答案是 D（find /etc -name \"default*.conf\"）[cite: 103]。\n\n• 为什么选 find /etc -name \"default*.conf\"：\n  - Linux 中 find 命令的基本语法为 find [搜索路径] [匹配条件]`。要按**文件名**查找，必须使用 **`-name`** 选项（若需忽略大小写则用 `-iname`）。\n  - 在文件名匹配模式中，星号 **`*`** 作为 shell 通配符（Globbing wildcard），代表**零个或多个任意字符**，因此 `\"default*.conf\" 精确匹配所有以 default 开头、以 .conf 结尾的文件。\n\n• 为什么不选 find /etc -file \"default*.conf\"（您错选的项）：\n  - Linux 的 find 命令根本**不存在 -file 参数**，执行该命令会直接报错（`find: unknown predicate '-file'`）。\n\n• 为什么不选 find /etc -type 或 find /etc -regex：\n  - **选项 C（`-type`）**：用于按**文件类型**筛选，后面只能跟单个类型字母（例如 -type f 表示普通文件，`-type d` 表示目录），不能直接跟文件名字符串。\n  - **选项 A（`-regex`）**：使用**正则表达式**匹配**完整路径名**（如 /etc/default.conf`），不仅无法直接匹配仅含文件名的 `default*.conf`，而且在正则语法中 `* 表示“重复前一个字符（即 `t`）零次或多次”，而非通配符任意字符串。",
+      "en": "The correct answer is D (find /etc -name \"default*.conf\"). In Linux, the find command uses the -name option (or -iname for case-insensitive searches) to match filenames using standard shell globbing wildcards, where the asterisk (*) represents zero or more arbitrary characters.\n\n• find /etc -file (B) is invalid because -file is not a supported option in the find utility.\n• find /etc -type (C) filters by file type using single-letter codes (such as -type f for regular files or -type d for directories) rather than filename patterns.\n• find /etc -regex (A) matches regular expressions against the entire file path rather than using shell globbing on the basename."
+    },
+    "mnemonic": {
+      "zh": "口诀：Linux 用 find 找文件，按名字搜认准【-name】（没有 -file 这个参数！）；【*】匹配任意多个字符，【-type f/d】才用来区分文件还是目录！",
+      "en": "Exam Tip: Search by filename with find = -name (there is no -file flag); * matches zero or more characters."
+    }
+  },
+  {
+    "id": 222,
+    "type": "single",
+    "stem": {
+      "zh": "一位 Linux 技术人员正在寻找一个文件，但只记得该文件名恰好包含三个字符且以 .dat 结尾。他们应该使用哪条命令在当前目录及其子目录中搜索此文件？",
+      "en": "A Linux technician is looking for a file but can only recall that the file name has exactly three characters and ends with .dat. Which command should they use to search for this file in the current directory and its subdirectories?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "find . -type \"???.dat\""
+      },
+      {
+        "key": "B",
+        "text": "find . -name \"???.dat\""
+      },
+      {
+        "key": "C",
+        "text": "find . -regex \"???.dat\""
+      },
+      {
+        "key": "D",
+        "text": "find . -file \"???.dat\""
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "zh": "【考点：Linux find 命令单字符通配符（?）与当前目录递归搜索（.）】\n正确答案是 B（find . -name \"???.dat\"）[cite: 103]。\n\n• 为什么选 find . -name \"???.dat\"：\n  - 路径参数 `.` 代表**当前工作目录（Current directory）**，且 find 命令默认会自动递归搜索其下的所有子目录。\n  - `-name` 指定按文件名进行通配符匹配。\n  - 问号 `?` 是单字符通配符，代表**恰好一个任意字符**（与代表任意长度的 * 不同）。连续使用三个问号 `???` 即精确限定主文件名必须为**恰好 3 个字符**，后接 .dat 扩展名。\n\n• 为什么不选 find . -file \"???.dat\"（您错选的项）：\n  - 与上一题相同，`find` 命令**没有 -file 选项**，输入 -file 会触发未知谓词语法错误。\n\n• 为什么不选 find . -type 或 find . -regex：\n  - **选项 A（`-type`）**：仅接受文件类型代码（如 f`、`d`、`l`），不接受文件名通配符模式。\n  - **选项 C（`-regex`）**：按正则表达式匹配完整路径（./...`），且 ? 在正则中是量词元字符而非单字符通配符。",
+      "en": "The correct answer is B (find . -name \"???.dat\"). In Linux, a single dot (.) specifies the current directory (which find searches recursively into all subdirectories by default), -name filters by filename, and each question mark (?) wildcard matches exactly one single character—so \"???.dat\" matches any three-character filename ending in .dat.\n\n• find . -file (D) uses an invalid flag (-file does not exist in find).\n• find . -type (A) expects file type indicators (like f or d), and find . -regex (C) evaluates regular expressions against the full path."
+    },
+    "mnemonic": {
+      "zh": "口诀：find 搜当前目录及子目录用【.】，按文件名用【-name】；通配符【?】代表【恰好 1 个字符】，三个字符就写【???】！",
+      "en": "Exam Tip: find . = current directory & subdirectories; -name \"???.dat\" = exactly three characters (?) before .dat."
+    }
   }
 ]
