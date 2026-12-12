@@ -7694,5 +7694,195 @@
       "zh": "口诀：CPU 理论内存寻址极限——【32 位 = 4 GB ($2^{32}$)】、【64 位 = 16 EB ($2^{64}$)】！128 GB 只是 Windows 家庭版系统的软件限制，远不是 64 位 CPU 的上限！",
       "en": "Exam Tip: Theoretical addressable RAM limit: 32-bit CPU = 4 GB (2^32) | 64-bit CPU = 16 Exabytes (2^64) -> None of the above."
     }
+  },
+  {
+    "id": 232,
+    "type": "multiple",
+    "stem": {
+      "zh": "以下哪些解决方案允许专为特定操作系统设计的应用程序在具有不同操作系统架构的设备上本地运行？（选择 2 项）",
+      "en": "Which of the following solutions allows an application designed for a specific operating system to run locally on a device within a different operating system architecture? (Select 2 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Emulator software"
+      },
+      {
+        "key": "B",
+        "text": "Multiboot environment"
+      },
+      {
+        "key": "C",
+        "text": "Virtualization"
+      },
+      {
+        "key": "D",
+        "text": "Application sandboxing"
+      },
+      {
+        "key": "E",
+        "text": "Compatibility mode"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：跨操作系统/跨架构本地运行软件的解决方案（模拟器 vs. 虚拟化）】\n正确答案是 A、C[cite: 113]。\n\n• 为什么选 A、C：\n  1. **Emulator software（模拟器软件，选 A，您漏选的项）**：模拟器通过软件实时翻译底层 CPU 指令集与硬件接口（例如在 x86 Windows 电脑上通过 Android 模拟器运行 ARM 架构的安卓 App，或通过 RetroPie 模拟游戏机硬件），从而让为某一种架构设计的程序在完全不同的硬件或操作系统架构上本地运行。\n  2. **Virtualization（虚拟化，选 C）**：借助 Hypervisor（虚拟机监控程序），可以在当前宿主操作系统中创建虚拟机（VM）并运行完整的目标客户机操作系统（Guest OS），使专为该操作系统设计的应用程序能够直接在本地设备上运行。\n\n• 为什么不选 Compatibility mode（兼容模式，您错选的项）：\n  - Windows 的**兼容模式（Compatibility mode）**仅能为**同一 Windows 架构下的旧版软件**模拟早期 Windows 版本的 API 行为或调整 DPI 缩放（例如让 Windows 7 程序在 Windows 11 上运行），它**无法**在完全不同的操作系统或指令集架构之间跨平台运行程序（例如无法用兼容模式在 Windows 上直接运行 macOS 或 Linux 软件）。\n\n• 为什么不选 Multiboot environment 或 Application sandboxing：\n  - **选项 B（Multiboot environment / 多系统启动环境）**：必须重启电脑并切换到另一个独立的操作系统，无法在当前宿主系统架构中直接本地运行目标应用。\n  - **选项 D（Application sandboxing / 应用程序沙盒）**：用于将程序与宿主系统文件和注册表隔离以保障安全测试，不提供跨操作系统架构运行的能力。",
+      "en": "The correct answers are A (Emulator software) and C (Virtualization). Both solutions allow applications built for one OS or hardware architecture to run locally on a host device running a different OS environment:\n1. Emulator software (A) translates hardware instructions and system calls between different CPU/OS architectures.\n2. Virtualization (C) uses a hypervisor to run a complete guest operating system inside a virtual machine on the host device.\n\n• Compatibility mode (E) only adjusts API behavior for older applications built for the same OS family (e.g., running older Windows apps on modern Windows) rather than across different OS architectures.\n• A multiboot environment (B) requires rebooting into a separate OS, and application sandboxing (D) isolates untrusted apps for security rather than providing cross-architecture execution."
+    },
+    "mnemonic": {
+      "zh": "口诀：跨不同操作系统/不同架构在本地跑软件，靠两大法宝——【模拟器软件 (Emulator software)】和【虚拟化 (Virtualization)】！Windows 兼容模式 (Compatibility mode) 只能在自家 Windows 家族内部向后兼容！",
+      "en": "Exam Tip: Run apps across different OS architectures locally = Emulator software + Virtualization (Compatibility mode only works within the same OS family)."
+    }
+  },
+  {
+    "id": 233,
+    "type": "single",
+    "stem": {
+      "zh": "正在 64 位 Windows 11 系统上安装一个 32 位应用程序。预期的行为是什么？",
+      "en": "A 32-bit application is being installed on a 64-bit Windows 11 system. What is the expected behavior?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "The application will fail to install due to architecture mismatch"
+      },
+      {
+        "key": "B",
+        "text": "The user will be prompted to switch OS versions to complete the installation"
+      },
+      {
+        "key": "C",
+        "text": "The application will install and run using WOW64"
+      },
+      {
+        "key": "D",
+        "text": "The system will create a sandbox environment for the application"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：64 位 Windows 运行 32 位程序的兼容机制（WOW64）】\n正确答案是 C（The application will install and run using WOW64 / 应用程序将使用 WOW64 进行安装和运行，您答对了！）[cite: 114]。\n\n• 为什么选 Option C（您做对了！）：\n  - 64 位 Windows 11 内置了 **WOW64（Windows 32-bit on Windows 64-bit）**兼容子系统。当安装或运行 32 位（x86）程序时，WOW64 会自动介入，将程序放入 C:\\Program Files (x86) 目录，把系统库调用重定向至 `SysWOW64`，并在 32 位进程与 64 位 Windows 内核之间自动完成指针和系统调用转换，使程序无缝安装运行。\n\n• 为什么不选其它选项：\n  - **选项 A（因架构不匹配而安装失败）**：只有古老的 **16 位**应用程序才会在 64 位 Windows 上因缺乏 NTVDM 支持而无法安装运行；标准 **32 位**应用完全兼容。\n  - **选项 B（提示切换操作系统版本）**和 **选项 D（创建沙盒环境）**：均不是 Windows 处理 32 位软件的默认机制。",
+      "en": "The correct answer is C (The application will install and run using WOW64). 64-bit editions of Windows 11 include the WOW64 (Windows 32-bit on Windows 64-bit) subsystem, which translates 32-bit API calls, memory pointers, and file/registry paths (such as Program Files (x86) and SysWOW64) so 32-bit x86 applications install and run seamlessly.\n\n• Only legacy 16-bit applications fail due to architecture incompatibility on 64-bit Windows (A), and Windows does not prompt to switch OS versions (B) or automatically create a security sandbox (D) for 32-bit installers."
+    },
+    "mnemonic": {
+      "zh": "口诀：64 位 Windows 装 32 位软件，全靠内置翻译官【WOW64 (Windows 32-bit on Windows 64-bit)】自动无缝运行！只有 16 位古董软件才会报错不兼容！",
+      "en": "Exam Tip: 32-bit app on 64-bit Windows = Installs and runs via WOW64 (16-bit apps are unsupported)."
+    }
+  },
+  {
+    "id": 234,
+    "type": "single",
+    "stem": {
+      "zh": "一名技术人员正在为用户配置基于云的电子邮件账户。用户需要从多台设备访问其电子邮件，并确保所有更改（例如将邮件标记为已读或将其移动到文件夹）在所有设备之间同步。哪种协议是最佳选择？",
+      "en": "A technician is configuring a cloud-based email account for a user. The user needs to access their email from multiple devices and ensure that all changes, such as marking an email as read or moving it to a folder, are synchronized across all devices. Which protocol is the best choice?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "POP3"
+      },
+      {
+        "key": "B",
+        "text": "HTTPS"
+      },
+      {
+        "key": "C",
+        "text": "SMTP"
+      },
+      {
+        "key": "D",
+        "text": "IMAP4"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：电子邮件收发协议对比（IMAP4 vs. POP3 vs. SMTP）】\n正确答案是 D（IMAP4 / Internet Message Access Protocol version 4）[cite: 115]。\n\n• 为什么选 IMAP4：\n  - **IMAP4**（默认端口 143，加密 IMAPS 端口 993）将所有邮件、文件夹结构和邮件状态（已读/未读、旗标、删除状态）保留在云端邮件服务器上，并与用户的所有登录设备保持**实时双向同步**。无论用户在手机、平板还是电脑上整理文件夹或标记已读，其他设备都会立即同步更新。\n\n• 为什么不选 SMTP（Simple Mail Transfer Protocol / 简单邮件传输协议，您错选的项）：\n  - **SMTP**（端口 25 / 465 / 587）是**纯发信协议（Send mail）**，仅负责将用户写好的邮件从客户端发送到邮件服务器，以及在邮件服务器之间投递转发邮件，它**不负责**接收邮件，也不管理或同步收件箱文件夹状态。\n\n• 为什么不选 POP3 或 HTTPS：\n  - **选项 A（POP3 / Post Office Protocol v3）**：端口 110（POP3S 为 995），设计初衷是将邮件一次性下载到单台本地设备并通常从服务器删除，**不支持多设备间的文件夹与已读状态同步**。\n  - **选项 B（HTTPS）**：用于通过浏览器访问网页版邮箱（Webmail）的加密 Web 传输协议，而非专用的多设备邮件客户端同步协议。",
+      "en": "The correct answer is D (IMAP4). IMAP4 keeps email messages, folder hierarchies, and read/unread flags stored centrally on the mail server and synchronizes all changes across every connected device in real time.\n\n• SMTP (C) is used strictly for sending and relaying outbound emails (ports 25, 465, 587), not retrieving or synchronizing mailbox folders.\n• POP3 (A) downloads messages to a single local device (typically removing them from the server) without syncing folder or read states across devices, and HTTPS (B) is a web transport protocol."
+    },
+    "mnemonic": {
+      "zh": "口诀：邮件三大协议分工明确——【SMTP】只管“发信”；【POP3】下载到单机删云端（不同步）；【IMAP4】云端存储、多设备实时同步已读和文件夹！",
+      "en": "Exam Tip: Multi-device email & folder synchronization = IMAP4 | Single-device download = POP3 | Outbound sending = SMTP."
+    }
+  },
+  {
+    "id": 235,
+    "type": "single",
+    "stem": {
+      "zh": "一名用户希望仅将云存储中的特定文件夹保存在笔记本电脑本地以供访问。哪项功能用于控制下载到本地访问的单个文件夹？",
+      "en": "A user wants only a specific folder from their cloud storage to be available locally on a laptop. What feature controls individual folders that are downloaded for local access?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Offline access"
+      },
+      {
+        "key": "B",
+        "text": "Folder mirroring"
+      },
+      {
+        "key": "C",
+        "text": "Local caching"
+      },
+      {
+        "key": "D",
+        "text": "Selective sync"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：云存储客户端同步管理功能（选择性同步 / Selective Sync）】\n正确答案是 D（Selective sync / 选择性同步）[cite: 116]。\n\n• 为什么选 Selective sync（选择性同步）：\n  - **选择性同步（Selective sync）**是 OneDrive、Google Drive、Dropbox 等主流云盘桌面客户端的核心配置功能。它允许用户在客户端设置中勾选云端目录树里的**特定单个文件夹（Individual folders）**下载并同步到笔记本电脑本地硬盘，而未勾选的云端文件夹则不会占用本地宝贵的 SSD 存储空间。\n\n• 为什么不选 Offline access（脱机访问，您错选的项）：\n  - **脱机访问（Offline access）**通常指在浏览器或移动端将单个已打开的文档标记为“离线可用”，以便在断网时临时查看；而题干明确提问的是“**控制哪些单个文件夹被下载到本地访问的配置功能（controls individual folders that are downloaded for local access）**”，在 CompTIA A+ 考纲中对应的标准术语是 **Selective sync**。\n\n• 为什么不选 Folder mirroring 或 Local caching：\n  - **选项 B（Folder mirroring / 文件夹镜像）**：通常指将整个指定本地目录与云端进行完整一对一镜像备份，而非从云端目录树中按需挑选个别子文件夹。\n  - **选项 C（Local caching / 本地缓存）**：是系统自动临时缓存近期访问数据以加速读取的底层机制，不由用户手动指定同步哪些特定文件夹。",
+      "en": "The correct answer is D (Selective sync). Selective sync is a cloud storage client feature that lets users choose specific individual folders from their cloud drive to download and synchronize onto a local device, conserving local disk space by leaving unselected folders in the cloud.\n\n• Offline access (A) generally refers to making individual files or web pages temporarily viewable without an Internet connection rather than managing folder-level sync selection.\n• Folder mirroring (B) replicates entire folder structures wholesale, and local caching (C) is an automated performance buffer."
+    },
+    "mnemonic": {
+      "zh": "口诀：笔记本硬盘小、只想挑云盘里的【特定几个文件夹 (Specific/individual folders)】下载到本地，在云盘设置里开启【选择性同步 (Selective sync)】！",
+      "en": "Exam Tip: Choosing specific individual cloud folders to download locally = Selective sync."
+    }
+  },
+  {
+    "id": 236,
+    "type": "single",
+    "stem": {
+      "zh": "某设施在入口门处安装了门禁刷卡器，要求员工出示 RFID 卡才能解锁门禁。这种设置属于哪种类型安全措施的示例？",
+      "en": "A facility implements badge readers at entry doors, requiring staff to present RFID cards to unlock them. This setup is an example of which type of security measure?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Logical security control"
+      },
+      {
+        "key": "B",
+        "text": "Administrative security control"
+      },
+      {
+        "key": "C",
+        "text": "Physical security control"
+      },
+      {
+        "key": "D",
+        "text": "Technical security control"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：信息安全控制措施三大分类（物理控制 Physical vs. 技术/逻辑控制 Technical/Logical vs. 管理控制 Administrative）】\n正确答案是 C（Physical security control / 物理安全控制）[cite: 117]。\n\n• 为什么选 Physical security control（物理安全控制）：\n  - 凡是用于限制、监控或阻止人员**在现实物理空间中接触建筑物、机房或硬件设备**的实体安全措施，统称为**物理安全控制（Physical security controls）**。典型例子包括大门锁具、**RFID 门禁刷卡器（Badge readers）**、双门互锁门禁（Mantrap/Access control vestibule）、围墙、保安人员及监控摄像头（CCTV）。\n\n• 为什么不选 Technical security control（技术安全控制，您错选的项）和 Logical security control（逻辑安全控制）：\n  - 在 CompTIA 安全考纲体系中，**技术安全控制（Technical control）**和**逻辑安全控制（Logical control）**是**完全同义的概念**（这也从侧面说明单选题里不可能二选一），它们专门指通过**软件、操作系统或网络设备**实施的数字安全机制（如防火墙、杀毒软件、磁盘加密、访问控制列表 ACL、系统密码认证），而**不**包括现实大门上的门禁刷卡器。\n\n• 为什么不选 Administrative security control（管理安全控制）：\n  - **管理安全控制**是指组织制定的规章制度、安全策略、员工安全培训、入职背景调查及可接受使用政策（AUP）等非硬件/非软件流程规范。",
+      "en": "The correct answer is C (Physical security control). Physical security controls are tangible mechanisms that restrict or monitor physical entry into buildings, rooms, and hardware areas—such as door locks, RFID badge readers, access control vestibules (mantraps), fences, guards, and security cameras.\n\n• Technical security controls (D) and Logical security controls (A) are synonymous terms referring to software, OS, and network mechanisms (such as firewalls, encryption, antivirus, and ACLs) that protect digital systems rather than physical doorways.\n• Administrative security controls (B) consist of policies, procedures, background checks, and security awareness training."
+    },
+    "mnemonic": {
+      "zh": "口诀：摸得着、挡在实体大门外的门锁、围墙和【RFID 门禁刷卡器 (Badge readers)】，统统属于【物理安全控制 (Physical security control)】！防火墙、加密、杀毒软件才叫技术/逻辑控制（Technical/Logical 是同义词）！",
+      "en": "Exam Tip: Door locks, fences, cameras, and RFID badge readers = Physical security control (Technical and Logical are synonyms for software/network controls)."
+    }
   }
 ]
