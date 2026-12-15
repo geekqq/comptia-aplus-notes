@@ -7884,5 +7884,190 @@
       "zh": "口诀：摸得着、挡在实体大门外的门锁、围墙和【RFID 门禁刷卡器 (Badge readers)】，统统属于【物理安全控制 (Physical security control)】！防火墙、加密、杀毒软件才叫技术/逻辑控制（Technical/Logical 是同义词）！",
       "en": "Exam Tip: Door locks, fences, cameras, and RFID badge readers = Physical security control (Technical and Logical are synonyms for software/network controls)."
     }
+  },
+  {
+    "id": 237,
+    "type": "single",
+    "stem": {
+      "zh": "某安全系统使用红外光扫描用户眼球后部独特的血管分布图案以授予访问权限。这属于哪种生物识别技术的示例？",
+      "en": "A security system uses infrared light to scan the unique pattern of blood vessels at the back of a user's eye to grant access. This is an example of what type of biometric technology?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Iris scanner"
+      },
+      {
+        "key": "B",
+        "text": "Facial recognition technology"
+      },
+      {
+        "key": "C",
+        "text": "Eye-tracking authentication"
+      },
+      {
+        "key": "D",
+        "text": "Retina scanner"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：眼部生物识别技术区分（视网膜扫描 Retina Scanner vs. 虹膜扫描 Iris Scanner）】\n正确答案是 D（Retina scanner / 视网膜扫描仪）[cite: 84]。\n\n• 为什么选 Retina scanner（视网膜扫描仪）：\n  - **视网膜（Retina）**位于**眼球后部（Back of the eye）**的内壁上，布满了极其复杂且因人而异的毛细血管网（Blood vessels）。视网膜扫描仪通过发射低强度红外光穿过瞳孔，读取眼球后部视网膜血管的独特分布图案来进行高安全级别的身份验证。\n\n• 为什么不选 Iris scanner（虹膜扫描仪，您错选的项）：\n  - **虹膜（Iris）**位于**眼球前部**，是瞳孔周围带有色素和复杂沟壑纹理的彩色圆环（Colored ring around the pupil）。虹膜扫描仪拍摄的是眼球前表面的纹理图案，而不是眼球后部的血管网络。\n\n• 为什么不选 Facial recognition technology 或 Eye-tracking authentication：\n  - **选项 B（面部识别技术）**：分析人脸五官与骨骼几何特征。\n  - **选项 C（眼动追踪认证）**：追踪眼睛注视位置与移动轨迹，并非扫描眼球后部血管。",
+      "en": "The correct answer is D (Retina scanner). A retina scanner directs a low-energy infrared light beam through the pupil to read the unique pattern of blood vessels located on the retina at the back of the user's eye.\n\n• Iris scanner (A) analyzes the colored, textured ring surrounding the pupil at the front of the eye rather than blood vessels at the back of the eye.\n• Facial recognition (B) maps facial geometry, and eye-tracking authentication (C) monitors gaze movement rather than vascular patterns."
+    },
+    "mnemonic": {
+      "zh": "口诀：眼部双雄抓位置——扫描【眼球后部血管 (blood vessels at the back of eye)】叫【视网膜扫描 (Retina scanner)】；扫描【眼球前部彩色纹理】叫【虹膜扫描 (Iris scanner)】！",
+      "en": "Exam Tip: Blood vessels at the back of the eye = Retina scanner | Colored ring pattern at the front of the eye = Iris scanner."
+    }
+  },
+  {
+    "id": 238,
+    "type": "single",
+    "stem": {
+      "zh": "哪种生物识别技术因其成本低廉且易于集成而广泛用于移动设备身份验证？",
+      "en": "Which biometric technology is widely used for mobile device authentication due to low cost and ease of integration?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Fingerprint scanner"
+      },
+      {
+        "key": "B",
+        "text": "Retina scanner"
+      },
+      {
+        "key": "C",
+        "text": "Voice recognition"
+      },
+      {
+        "key": "D",
+        "text": "Palm print scanner"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": {
+      "zh": "【考点：消费级移动设备主流生物识别方案（指纹扫描仪 / Fingerprint Scanner）】\n正确答案是 A（Fingerprint scanner / 指纹扫描仪）[cite: 85]。\n\n• 为什么选 Fingerprint scanner（指纹扫描仪）：\n  - 现代电容式、光学式和超声波**指纹传感器**模块体积小巧、单颗制造成本低廉（Low cost），且极易集成（Ease of integration）到智能手机、平板电脑的电源键、Home 键或显示屏下方，因此成为移动设备身份验证最普及的生物识别技术。\n\n• 为什么不选 Palm print scanner（掌纹扫描仪，您错选的项）：\n  - **掌纹扫描仪**需要较大的采集面板来读取整只手掌的纹路或静脉，硬件体积庞大且成本较高，通常用于大型企业大厦或高安全设施的固定门禁系统，不适合集成到随身携带的轻薄移动设备中。\n\n• 为什么不选 Retina scanner 或 Voice recognition：\n  - **选项 B（视网膜扫描仪）**：光学硬件昂贵，且要求用户近距离对准目镜扫描，体验差、成本高，仅用于军事或核设施等极高密级场所。\n  - **选项 C（语音识别）**：容易受到环境背景噪音干扰或录音重放欺骗，安全可靠性与便捷性远不如指纹识别。",
+      "en": "The correct answer is A (Fingerprint scanner). Compact capacitive, optical, and ultrasonic fingerprint sensors are inexpensive to manufacture and easy to integrate into smartphones, tablets, and laptops, making them the most widely deployed biometric technology on mobile devices.\n\n• Palm print scanners (D) require large sensor surfaces and higher hardware costs suited for fixed facility access control rather than compact mobile devices.\n• Retina scanners (B) are costly and intrusive for consumer devices, and voice recognition (C) is susceptible to background noise and replay spoofing."
+    },
+    "mnemonic": {
+      "zh": "口诀：移动设备（手机/平板）追求【成本低 + 体积小易集成 (low cost and ease of integration)】，首选【指纹扫描仪 (Fingerprint scanner)】！",
+      "en": "Exam Tip: Mobile device biometric authentication (low cost + easy integration) = Fingerprint scanner."
+    }
+  },
+  {
+    "id": 239,
+    "type": "single",
+    "stem": {
+      "zh": "一家大型企业需要为其受限服务器机房部署生物识别解决方案。该方案必须提供高安全性且难以伪造。在可用选项中，哪种物理访问控制方法是最佳选择？",
+      "en": "A large corporation needs a biometric solution for a restricted server farm. The solution must provide strong security and be difficult to spoof. Of the available options, which physical access control method would be the best choice?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Fingerprint scanner"
+      },
+      {
+        "key": "B",
+        "text": "Voiceprint authentication system"
+      },
+      {
+        "key": "C",
+        "text": "Facial recognition terminal"
+      },
+      {
+        "key": "D",
+        "text": "Palm print scanner"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：高安全物理门禁生物识别防欺骗对比（Palm Print Scanner 优势）】\n正确答案是 D（Palm print scanner / 掌纹扫描仪）[cite: 86]。\n\n• 为什么选 Palm print scanner（掌纹扫描仪）：\n  - 在本题给出的四个选项中，手掌表面积远大于单根手指，包含极其丰富的掌纹脊线、主线、褶皱以及皮下特征（现代企业级掌纹/掌静脉设备还结合红外活体检测），特征数据维度远高于指纹，且难以通过日常触碰完整复制，因此**安全性高且极难伪造（Difficult to spoof）**，非常适用于受限服务器机房（Restricted server farm）的物理门禁。\n\n• 为什么不选 Facial recognition terminal（面部识别终端，您错选的项）：\n  - 常规**面部识别终端**在面对高分辨率照片、高清视频回放或 3D 仿真面具时存在较高的被欺骗风险（Spoofing vulnerability），且识别准确率易受机房走廊光照变化影响，防伪造能力弱于掌纹扫描仪。\n\n• 为什么不选 Fingerprint scanner 或 Voiceprint authentication system：\n  - **选项 A（指纹扫描仪）**：人手日常接触门把手或玻璃杯容易留下潜伏指纹，可能被制模复制伪造。\n  - **选项 B（声纹认证系统）**：易受高保真录音重放攻击，且在噪音较大的服务器机房门口识别率下降。",
+      "en": "The correct answer is D (Palm print scanner). Compared to the other listed options, a palm print scanner captures a much larger surface area with dense ridge patterns, principal lines, creases, and often subsurface vascular features—providing higher entropy and stronger resistance against spoofing for restricted server farm access.\n\n• Facial recognition terminals (C) can be vulnerable to photo, video, or 3D mask spoofing attacks and lighting variations.\n• Fingerprint scanners (A) can be fooled by lifted/molded prints, and voiceprint systems (B) are vulnerable to audio replay attacks and server room ambient noise."
+    },
+    "mnemonic": {
+      "zh": "口诀：跟上一题形成对比——消费手机省钱用【指纹】；大型企业受限机房要求【高安全、难伪造 (strong security and difficult to spoof)】，在人脸、声纹、指纹、掌纹里选最难伪造的【掌纹扫描仪 (Palm print scanner)】！",
+      "en": "Exam Tip: Restricted server farm needing strong, spoof-resistant access control (among fingerprint, voice, face, palm) = Palm print scanner."
+    }
+  },
+  {
+    "id": 240,
+    "type": "single",
+    "stem": {
+      "zh": "在多层物理安全系统中，磁力计（金属探测门）通常放置在什么位置？",
+      "en": "In a multi-layered physical security system, where would a magnetometer typically be placed?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "At the final access point, just before the secure room"
+      },
+      {
+        "key": "B",
+        "text": "On the perimeter fence to detect intruders"
+      },
+      {
+        "key": "C",
+        "text": "At the building's main entrance as a primary screening point"
+      },
+      {
+        "key": "D",
+        "text": "Inside the secure room to prevent theft"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：多层物理纵深防御布局与磁力计（Magnetometer）部署位置】\n正确答案是 C（At the building's main entrance as a primary screening point / 在建筑物主入口处作为初级筛查点）[cite: 87]。\n\n• 为什么选 Option C：\n  - **磁力计（Magnetometer）**即常见的步行通过式金属探测安检门（Walk-through metal detector），通过检测磁场扰动来筛查人员是否携带金属武器、未经授权的存储介质或违禁金属物品。\n  - 根据多层物理安全（纵深防御 / Defense-in-depth）原则，危险品与违禁金属筛查必须尽早在外围人员集散处拦截，因此磁力计通常设置在**建筑物主入口处作为第一道初级安全筛查点（At the building's main entrance as a primary screening point）**。\n\n• 为什么不选 Option A（在安全室前的最后一道访问点，您错选的项）：\n  - 在机房或保密室（Secure room）门口的最后一道访问点，通常部署的是**双门互锁门禁（Access control vestibule / Mantrap）**搭配**生物识别或智能卡读卡器**来防止尾随（Tailgating）并核验精确权限；而金属安检门需要在人员进入大楼公共区域之前（主入口）就完成初级筛查。\n\n• 为什么不选 Option B 或 Option D：\n  - **选项 B（在周界围栏上）**：周界围栏用于物理阻隔翻越，不会安装人员安检金属探测门。\n  - **选项 D（在安全室内部）**：安全室内部防盗通常依赖设备防盗钢缆、上锁机柜或 RFID 资产标签，而非在房间内部才放置磁力计安检门。",
+      "en": "The correct answer is C (At the building's main entrance as a primary screening point). A magnetometer (walk-through metal detector) screens individuals for concealed weapons or unauthorized metallic items and is placed at a facility's main entrance as a primary screening checkpoint before visitors or staff enter interior zones.\n\n• The final access point just before a secure room (A) typically uses an access control vestibule (mantrap) and biometric/badge authentication to prevent tailgating rather than primary metal screening.\n• Magnetometers are not mounted on perimeter fences (B) or placed inside secure rooms (D)."
+    },
+    "mnemonic": {
+      "zh": "口诀：磁力计【Magnetometer = 金属安检门】，就像机场和写字楼安检一样，放在【建筑物主入口作为第一道初级筛查点 (Building's main entrance as a primary screening point)】！",
+      "en": "Exam Tip: Magnetometer (walk-through metal detector) placement = At the building's main entrance as a primary screening point."
+    }
+  },
+  {
+    "id": 241,
+    "type": "single",
+    "stem": {
+      "zh": "在输入密码后，登录系统提示用户输入发送到账户关联收件箱的一次性验证码。这里使用的是哪种多因素身份验证（MFA）方法？",
+      "en": "After typing in a password, a login system prompts the user to enter a one-time verification code sent to the account's associated inbox. Which MFA method is being used?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "TOTP"
+      },
+      {
+        "key": "B",
+        "text": "SMS"
+      },
+      {
+        "key": "C",
+        "text": "Email"
+      },
+      {
+        "key": "D",
+        "text": "PIN code"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：多因素身份验证（MFA）常见令牌传递渠道辨析（Email vs. TOTP vs. SMS）】\n正确答案是 C（Email / 电子邮件）[cite: 88]。\n\n• 为什么选 Email（电子邮件）：\n  - 题干明确说明系统将一次性验证码“**发送到账户关联的收件箱（sent to the account's associated inbox）**”。“收件箱（Inbox）”指的就是用户的**电子邮箱收件箱**，因此该 MFA 验证方式属于基于 Email 的一次性验证码验证。\n\n• 为什么不选 TOTP（Time-based One-Time Password / 基于时间的一次性密码，您错选的项）：\n  - TOTP 是通过手机或电脑上的**身份验证器应用（Authenticator app，如 Google Authenticator、Microsoft Authenticator）**利用共享密钥和当前时间在本地离线自动生成、每 30 秒刷新一次的 6 位动态数字，它**不需要也不通过邮件发送到收件箱（inbox）**。\n\n• 为什么不选 SMS 或 PIN code：\n  - **选项 B（SMS / 手机短信）**：是将验证码通过蜂窝网络短信发送到手机号码，而不是发送到邮箱收件箱（inbox）。\n  - **选项 D（PIN code / 个人识别码）**：是用户预先设定的固定数字密码（属于“你知道的东西 / Something you know”），并非系统临时发送到收件箱的一次性验证码。",
+      "en": "The correct answer is C (Email). Because the one-time verification code is sent directly to the user's associated email inbox, the system is using Email-based multi-factor authentication.\n\n• TOTP (Time-based One-Time Password, A) generates rotating codes locally inside an authenticator app (such as Google or Microsoft Authenticator) every 30 seconds rather than sending a code to an inbox.\n• SMS (B) delivers codes via cellular text message to a phone number, and a PIN code (D) is a static user-memorized number rather than a sent one-time code."
+    },
+    "mnemonic": {
+      "zh": "口诀：抓题眼【inbox（收件箱）】——验证码发到邮箱收件箱就是【Email】！发到手机短信叫【SMS】！验证器 App 本地每 30 秒自动跳数字的才叫【TOTP】！",
+      "en": "Exam Tip: One-time code sent to an 'inbox' = Email MFA (TOTP = local authenticator app; SMS = text message)."
+    }
   }
 ]
