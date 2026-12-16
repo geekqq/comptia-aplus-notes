@@ -8069,5 +8069,313 @@
       "zh": "口诀：抓题眼【inbox（收件箱）】——验证码发到邮箱收件箱就是【Email】！发到手机短信叫【SMS】！验证器 App 本地每 30 秒自动跳数字的才叫【TOTP】！",
       "en": "Exam Tip: One-time code sent to an 'inbox' = Email MFA (TOTP = local authenticator app; SMS = text message)."
     }
+  },
+  {
+    "id": 242,
+    "type": "single",
+    "stem": {
+      "zh": "在网络环境中，目录服务（Directory service）的主要目的是什么？",
+      "en": "What is the primary purpose of a directory service in a network environment?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Network file system storage and retrieval"
+      },
+      {
+        "key": "B",
+        "text": "Hosting and synchronization of data between devices"
+      },
+      {
+        "key": "C",
+        "text": "Centralized management of users and network objects"
+      },
+      {
+        "key": "D",
+        "text": "Storage and delivery of web-based content"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：网络环境中的目录服务（Directory Service / Active Directory）核心作用】\n正确答案是 C（Centralized management of users and network objects / 集中管理用户和网络对象）[cite: 89]。\n\n• 为什么选 Centralized management of users and network objects：\n  - **目录服务（Directory service）**（例如 Microsoft Active Directory 域服务、OpenLDAP、Microsoft Entra ID）本质上是一个分层的集中式身份与资源数据库，用于统一存储、验证身份（Authentication）和集中管理全网的**用户账户、用户组、计算机、打印机及组策略（GPO）等网络对象**。\n\n• 为什么不选 Network file system storage and retrieval（网络文件系统存储与检索，您错选的项）：\n  - 网络文件的集中存储与读取属于**文件服务器（File server）**及 SMB/CIFS、NFS 等文件共享协议的职责，而不是目录服务的主要目的。\n\n• 为什么不选 Hosting and synchronization of data between devices 或 Storage and delivery of web-based content：\n  - **选项 B（设备间数据托管与同步）**：这是云存储同步服务（如 OneDrive、Google Drive）的功能。\n  - **选项 D（基于 Web 内容的存储与分发）**：这是 **Web 服务器（HTTP/HTTPS）**或内容分发网络（CDN）的功能。",
+      "en": "The correct answer is C (Centralized management of users and network objects). A directory service—such as Microsoft Active Directory Domain Services (AD DS) or OpenLDAP—provides a centralized hierarchical database to authenticate and manage user accounts, groups, computers, printers, and security policies across a network.\n\n• Network file system storage and retrieval (A) describes file servers and protocols like SMB or NFS rather than directory services.\n• Hosting and synchronization of data between devices (B) describes cloud storage platforms, and storage and delivery of web-based content (D) describes web servers or CDNs."
+    },
+    "mnemonic": {
+      "zh": "口诀：目录服务（如 Active Directory）就像企业的“人事与资产总花名册”，核心功能就是【集中管理用户和网络对象 (Centralized management of users and network objects)】！",
+      "en": "Exam Tip: Directory service (e.g., Active Directory) = Centralized management of users and network objects."
+    }
+  },
+  {
+    "id": 243,
+    "type": "single",
+    "stem": {
+      "zh": "在 Windows 10 和 Windows 11 中，“Windows 安全中心”（Windows Security）应用的哪个部分用于开启或关闭 Microsoft Defender 防病毒软件？",
+      "en": "In Windows 10 and 11, which section of the Windows Security app is used to turn Microsoft Defender Antivirus on or off?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Firewall & network protection"
+      },
+      {
+        "key": "B",
+        "text": "App & browser control"
+      },
+      {
+        "key": "C",
+        "text": "Device security"
+      },
+      {
+        "key": "D",
+        "text": "Virus & threat protection"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：Windows 安全中心（Windows Security）各模块功能定位——防病毒开关】\n正确答案是 D（Virus & threat protection / 病毒和威胁防护）[cite: 90]。\n\n• 为什么选 Virus & threat protection（病毒和威胁防护）：\n  - 在 Windows 10/11 的“Windows 安全中心（Windows Security）”应用中，**Virus & threat protection** 专门管理 Microsoft Defender Antivirus**。进入 `Virus & threat protection > Virus & threat protection settings > Manage settings` 后，即可找到 **Real-time protection（实时保护）**开关来开启或临时关闭防病毒功能。\n\n• 为什么不选 Firewall & network protection（防火墙和网络保护，您错选的项）：\n  - **Firewall & network protection 用于管理**Windows 防火墙**的域网络、专用网络和公用网络配置及入站/出站流量规则，不包含防病毒软件（Antivirus）的开关。\n\n• 为什么不选 App & browser control 或 Device security：\n  - **选项 B（App & browser control / 应用和浏览器控制）**：用于配置 Microsoft Defender SmartScreen 筛选器和漏洞利用保护（Exploit protection）。\n  - **选项 C（Device security / 设备安全性）**：用于管理内核隔离（内存完整性）、TPM 安全处理器和安全启动（Secure Boot）等硬件级安全功能。",
+      "en": "The correct answer is D (Virus & threat protection). Inside the Windows Security app in Windows 10 and 11, navigating to Virus & threat protection > Virus & threat protection settings > Manage settings provides the Real-time protection toggle used to turn Microsoft Defender Antivirus on or off.\n\n• Firewall & network protection (A) controls Windows Defender Firewall network profiles rather than antivirus scanning.\n• App & browser control (B) configures SmartScreen and Exploit protection, and Device security (C) manages hardware-based features like Core isolation and TPM."
+    },
+    "mnemonic": {
+      "zh": "口诀：Windows 安全中心各管一摊——【Antivirus（防病毒开关与病毒库）】全部归【Virus & threat protection（病毒和威胁防护）】管；【Firewall（防火墙）】才归【Firewall & network protection】管！",
+      "en": "Exam Tip: Turn Microsoft Defender Antivirus on/off = Windows Security > Virus & threat protection."
+    }
+  },
+  {
+    "id": 244,
+    "type": "single",
+    "stem": {
+      "zh": "在 Windows 10 和 Windows 11 中，“Windows 安全中心”（Windows Security）应用的哪个部分提供手动更新 Microsoft Defender 防病毒定义库（病毒库）的选项？",
+      "en": "In Windows 10 and Windows 11, which section of the Windows Security app provides the option to manually update Microsoft Defender Antivirus definitions?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Virus & threat protection"
+      },
+      {
+        "key": "B",
+        "text": "Firewall & network protection"
+      },
+      {
+        "key": "C",
+        "text": "App & browser control"
+      },
+      {
+        "key": "D",
+        "text": "Device performance & health"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": {
+      "zh": "【考点：Windows 安全中心手动更新防病毒特征库（Virus & Threat Protection Updates）】\n正确答案是 A（Virus & threat protection / 病毒和威胁防护）[cite: 91]。\n\n• 为什么选 Virus & threat protection（病毒和威胁防护）：\n  - 在 Virus & threat protection 页面中向下滚动至 Virus & threat protection updates（病毒和威胁防护更新）**，点击 **Check for updates（检查更新）**，即可手动下载并安装最新的 Microsoft Defender Antivirus 安全智能（病毒定义库 / Definitions）。\n\n• 为什么不选 App & browser control（应用和浏览器控制，您错选的项）：\n  - **App & browser control 负责管理针对恶意网站和未签名下载文件的 SmartScreen 筛选以及系统漏洞防护（Exploit protection），不提供更新防病毒定义库的入口。\n\n• 为什么不选 Firewall & network protection 或 Device performance & health：\n  - **选项 B（Firewall & network protection）**：管理防火墙网络配置。\n  - **选项 D（Device performance & health / 设备性能和运行状况）**：显示存储容量、电池寿命、应用与软件以及 Windows 时间服务的健康报告，并提供“全新启动（Fresh start）”功能。",
+      "en": "The correct answer is A (Virus & threat protection). Within the Virus & threat protection section of the Windows Security app, selecting 'Check for updates' under Virus & threat protection updates manually downloads the latest Microsoft Defender Antivirus security intelligence definitions.\n\n• App & browser control (C) manages SmartScreen filtering and Exploit protection settings rather than antivirus definitions.\n• Firewall & network protection (B) controls firewall profiles, and Device performance & health (D) reports on battery, storage, and time service health."
+    },
+    "mnemonic": {
+      "zh": "口诀：无论是【开关 Defender 防病毒】还是【手动更新病毒定义库 (Antivirus definitions)】，全都在【Virus & threat protection（病毒和威胁防护）】里！",
+      "en": "Exam Tip: Manually update Microsoft Defender Antivirus definitions = Windows Security > Virus & threat protection."
+    }
+  },
+  {
+    "id": 245,
+    "type": "multiple",
+    "stem": {
+      "zh": "Windows 中的哪些控制面板（Control Panel）路径可以访问并开启或关闭 Windows Defender 防火墙？（选择 2 项）",
+      "en": "Which Control Panel paths in Windows provide access to turn Windows Defender Firewall on or off? (Select 2 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Control Panel (category view) > Network and Internet > Windows Defender Firewall"
+      },
+      {
+        "key": "B",
+        "text": "Control Panel (icon view) > System and Security > Windows Defender Firewall"
+      },
+      {
+        "key": "C",
+        "text": "Control Panel (category view) > Security and Maintenance > Windows Defender Firewall"
+      },
+      {
+        "key": "D",
+        "text": "Control Panel (icon view) > Windows Defender Firewall"
+      },
+      {
+        "key": "E",
+        "text": "Control Panel (category view) > System and Security > Windows Defender Firewall"
+      }
+    ],
+    "answer": [
+      "D",
+      "E"
+    ],
+    "explanation": {
+      "zh": "【考点：Windows 控制面板（Control Panel）两种视图下防火墙的导航路径】\n正确答案是 D、E[cite: 92]。\n\n• 为什么选 D、E：\n  1. 图标视图（Icon view — 大图标或小图标，选 D）**：在图标视图下，控制面板所有小程序直接平铺展示，无需经过任何大类文件夹，因此路径为 **`Control Panel (icon view) > Windows Defender Firewall`**。\n  2. **类别视图（Category view，选 E，您漏选的项）**：在默认的类别视图下，防火墙归属于第一大类 **System and Security（系统和安全）**，因此路径为 **`Control Panel (category view) > System and Security > Windows Defender Firewall`**，进入后点击左侧的“启用或关闭 Windows Defender 防火墙”即可。\n\n• 为什么不选 Option A（您错选的项）：\n  - 在类别视图下，**Network and Internet（网络和 Internet）**下面放的是“网络和共享中心”与“Internet 选项”，**Windows Defender 防火墙并不在 Network and Internet 里**，而是在 **System and Security 里。\n\n• 为什么不选 Option B 或 Option C：\n  - **选项 B**：图标视图（Icon view）下不存在 System and Security 这一中间分类层级。\n  - **选项 C**：`Security and Maintenance（安全性和维护）` 是 System and Security 下面的子项，并非顶级分类。",
+      "en": "The correct answers are D and E:\n1. In Icon view (Large or Small icons), all applets appear directly at the top level: Control Panel (icon view) > Windows Defender Firewall (D).\n2. In Category view, the firewall is located under the System and Security category: Control Panel (category view) > System and Security > Windows Defender Firewall (E).\n\n• Network and Internet (A) contains Network and Sharing Center and Internet Options rather than Windows Defender Firewall.\n• Icon view does not use category folders like System and Security (B), and Security and Maintenance (C) is a sub-item inside System and Security."
+    },
+    "mnemonic": {
+      "zh": "口诀：控制面板找防火墙两条路——【Icon view（图标视图）】直接点【Windows Defender Firewall】；【Category view（类别视图）】必须进【System and Security（系统和安全）】（千万别进 Network and Internet）！",
+      "en": "Exam Tip: Control Panel firewall paths: Icon view > Windows Defender Firewall | Category view > System and Security > Windows Defender Firewall."
+    }
+  },
+  {
+    "id": 246,
+    "type": "single",
+    "stem": {
+      "zh": "Windows 10 和 11 的“Windows 安全中心”（Windows Security）应用中，哪个部分包含开启或关闭防火墙的选项？",
+      "en": "Which section of the Windows Security app in Windows 10 and 11 contains the option to turn the firewall on or off?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Windows Defender Firewall"
+      },
+      {
+        "key": "B",
+        "text": "Virus & threat protection settings"
+      },
+      {
+        "key": "C",
+        "text": "Device security"
+      },
+      {
+        "key": "D",
+        "text": "Firewall & network protection"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：Windows 安全中心（Windows Security）应用内的防火墙模块命名】\n正确答案是 D（Firewall & network protection / 防火墙和网络保护）[cite: 93]。\n\n• 为什么选 Firewall & network protection（防火墙和网络保护）：\n  - 在现代 Windows 安全中心（Windows Security）**应用的主界面中，管理防火墙的板块名称叫做 **Firewall & network protection**。点击其中的“域网络（Domain network）”、“专用网络（Private network）”或“公用网络（Public network）”，即可看到开启或关闭 Microsoft Defender 防火墙的滑块开关。\n\n• 为什么不选 Windows Defender Firewall（您错选的项）：\n  - **Windows Defender Firewall 是传统**控制面板（Control Panel）**里的小程序名称，而不是新版 **Windows Security 应用**里的分区标题。\n\n• 为什么不选 Virus & threat protection settings 或 Device security：\n  - **选项 B（Virus & threat protection settings）**：用于管理防病毒实时保护开关。\n  - **选项 C（Device security）**：用于管理内核隔离、TPM 和安全启动。",
+      "en": "The correct answer is D (Firewall & network protection). Inside the Windows Security app in Windows 10 and 11, the section named Firewall & network protection lets you select Domain, Private, or Public network profiles to toggle Microsoft Defender Firewall on or off.\n\n• Windows Defender Firewall (A) is the name of the legacy Control Panel applet rather than the section heading inside the Windows Security app.\n• Virus & threat protection settings (B) controls antivirus protection, and Device security (C) manages hardware security features."
+    },
+    "mnemonic": {
+      "zh": "口诀：区分两个地方的名字——传统【控制面板】里叫【Windows Defender Firewall】；现代【Windows Security 应用】里叫【Firewall & network protection】！",
+      "en": "Exam Tip: In the Windows Security app, firewall on/off toggles live under 'Firewall & network protection' (Control Panel calls it 'Windows Defender Firewall')."
+    }
+  },
+  {
+    "id": 247,
+    "type": "single",
+    "stem": {
+      "zh": "哪种 Windows 身份验证方法具有设备无关性（device-independent），允许用户使用同一套凭据登录不同的系统？",
+      "en": "Which Windows authentication method is device-independent, allowing users to log into different systems with the same set of credentials?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "PIN"
+      },
+      {
+        "key": "B",
+        "text": "Username and password"
+      },
+      {
+        "key": "C",
+        "text": "Windows Hello"
+      },
+      {
+        "key": "D",
+        "text": "Fingerprint"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "zh": "【考点：Windows 身份验证机制对比——设备无关凭据（Username and Password）vs. 设备绑定凭据（Windows Hello / PIN / 生物识别）】\n正确答案是 B（Username and password / 用户名和密码）[cite: 94]。\n\n• 为什么选 Username and password（用户名和密码）：\n  - 传统的**用户名和密码（Username and password）**（例如 Active Directory 域账户或 Microsoft 账户）存储在中央目录服务器或云端身份提供商中，不与任何单台计算机的硬件绑定，因此具有**设备无关性（Device-independent）**——用户走到任何一台加入域或联网的 Windows 设备前，都可以直接用同一组用户名和密码登录。\n\n• 为什么不选 Windows Hello（您错选的项）、PIN 或 Fingerprint：\n  - **Windows Hello（选项 C）**及其包含的 **PIN 码（选项 A）**和 **指纹识别（选项 D）**均采用非对称密钥加密，其私钥直接生成并锁定在**当前这台特定电脑的 TPM（受信任的平台模块）安全芯片**中，永远不会通过网络传输到服务器。因此，Windows Hello、PIN 和指纹都是**强绑定特定单台设备（Device-specific / Device-bound）**的，换一台电脑无法直接用同一个 PIN 登录（必须在另一台电脑上重新单独设置）。",
+      "en": "The correct answer is B (Username and password). A traditional username and password (such as an Active Directory domain account or Microsoft account) is verified against a central directory or identity provider rather than tied to local hardware, making it device-independent across different systems.\n\n• Windows Hello (C)—including both a Windows Hello PIN (A) and Fingerprint biometrics (D)—cryptographically binds asymmetric keys to a specific device's TPM chip, making those credentials device-specific rather than portable across different machines."
+    },
+    "mnemonic": {
+      "zh": "口诀：【用户名和密码 (Username and password)】存服务器、走遍天下都能登（设备无关 / Device-independent）；【Windows Hello / PIN / 指纹】锁死在本机 TPM 芯片里（只认单台设备 / Device-specific）！",
+      "en": "Exam Tip: Username and password = Device-independent across systems | Windows Hello (PIN & biometrics) = Bound to a single device's TPM."
+    }
+  },
+  {
+    "id": 248,
+    "type": "multiple",
+    "stem": {
+      "zh": "以下列出的哪些答案属于 Windows 10 和 Windows 11 中可用的内置生物识别身份验证选项？（选择所有适用项）",
+      "en": "Which of the answers listed below refer(s) to built-in biometric authentication options available in Windows 10 and Windows 11? (Select all that apply)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Fingerprint"
+      },
+      {
+        "key": "B",
+        "text": "Smart card sign-in"
+      },
+      {
+        "key": "C",
+        "text": "Voice recognition"
+      },
+      {
+        "key": "D",
+        "text": "Retina scan"
+      },
+      {
+        "key": "E",
+        "text": "Facial recognition"
+      }
+    ],
+    "answer": [
+      "A",
+      "E"
+    ],
+    "explanation": {
+      "zh": "【考点：Windows 10/11 内置生物识别登录选项（Windows Hello 指纹与面部识别）】\n正确答案是 A、E[cite: 95]。\n\n• 为什么选 A、E：\n  - 在 Windows 10 和 Windows 11 的 Windows Hello 架构中，系统原生内置（Built-in）支持的生物识别（Biometric）登录方式只有两种：\n    1. **Fingerprint（指纹识别，选 A）**：配合指纹识别传感器（Windows Hello Fingerprint）进行快速登录。\n    2. **Facial recognition（面部识别，选 E）**：配合支持红外（IR）深度检测的摄像头（Windows Hello Face）进行刷脸登录。\n\n• 为什么不选 Voice recognition（语音识别，您错选的项）：\n  - Windows 10/11 虽然内置了用于无障碍操作和听写的“语音识别/语音访问（Voice access）”功能，但**并不支持通过声纹/语音识别来进行系统登录身份验证**。\n\n• 为什么不选 Smart card sign-in 或 Retina scan：\n  - **选项 B（Smart card sign-in / 智能卡登录）**：智能卡属于物理硬件令牌（“你拥有的东西 / Something you have”），不是生物识别特征（“你自身具备的特征 / Something you are”）。\n  - **选项 D（Retina scan / 视网膜扫描）**：Windows 10/11 并未内置视网膜扫描登录功能。",
+      "en": "The correct answers are A (Fingerprint) and E (Facial recognition). Windows Hello in Windows 10 and Windows 11 natively provides two built-in biometric sign-in options: Windows Hello Fingerprint and Windows Hello Face (using an IR camera).\n\n• Voice recognition (C) is used in Windows for dictation and accessibility commands, not built-in biometric sign-in authentication.\n• Smart card sign-in (B) is a physical possession factor rather than a biometric, and Retina scan (D) is not a built-in Windows authentication feature."
+    },
+    "mnemonic": {
+      "zh": "口诀：Windows 10/11 内置生物识别登录就认准两样——【指纹 (Fingerprint)】和【面部识别 (Facial recognition)】！系统不支持语音声纹登录！",
+      "en": "Exam Tip: Built-in Windows 10/11 biometric authentication options = Fingerprint + Facial recognition (no voice or retina sign-in)."
+    }
+  },
+  {
+    "id": 249,
+    "type": "multiple",
+    "stem": {
+      "zh": "Windows Hello 是 Windows 10 和 Windows 11 中的内置身份验证系统，允许用户无需仅依赖传统密码即可登录设备、应用和在线服务。相反，它提供以下无密码登录选项：（选择所有适用项）",
+      "en": "Windows Hello is a built-in authentication system in Windows 10 and Windows 11 that lets users sign in to devices, apps, and online services without relying solely on a traditional password. Instead, it provides passwordless sign-in options such as: (Select all that apply)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "PIN-based sign-in"
+      },
+      {
+        "key": "B",
+        "text": "Fingerprint scan"
+      },
+      {
+        "key": "C",
+        "text": "Voice recognition"
+      },
+      {
+        "key": "D",
+        "text": "Facial recognition"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：Windows Hello 全部三种内置无密码登录方式（PIN + 指纹 + 面部识别）】\n正确答案是 A、B、D[cite: 96]。\n\n• 为什么选 A、B、D：\n  - 请注意本题与上一题的细微差别：上一题只问“**生物识别**选项”（所以不含 PIN），而本题问的是 **Windows Hello 提供的所有无密码（Passwordless）登录选项**！Windows Hello 在本地 TPM 芯片支持下共提供以下三种原生登录方式：\n    1. **PIN-based sign-in（基于 PIN 码的登录，选 A，您漏选的项）**：`Windows Hello PIN` 是所有 Windows Hello 生物识别设置的前提基础，也是核心无密码登录选项之一。\n    2. **Fingerprint scan（指纹扫描，选 B）**：`Windows Hello Fingerprint`。\n    3. **Facial recognition（面部识别，选 D）**：`Windows Hello Face`。\n\n• 为什么不选 Voice recognition（语音识别，您错选的项）：\n  - Windows Hello **不包含**语音识别登录方式。",
+      "en": "The correct answers are A (PIN-based sign-in), B (Fingerprint scan), and D (Facial recognition). Unlike the previous question that asked only for biometric options, Windows Hello as a whole supports three built-in passwordless sign-in methods backed by the device's TPM: Windows Hello PIN, Windows Hello Fingerprint, and Windows Hello Face.\n\n• Voice recognition (C) is not a supported sign-in option in Windows Hello."
+    },
+    "mnemonic": {
+      "zh": "口诀：区分两道兄弟题——问【Built-in biometric（内置生物识别）】选 2 项（指纹 + 人脸）；问【Windows Hello 无密码登录选项】选 3 项（PIN 码 + 指纹 + 人脸），坚决排除语音识别！",
+      "en": "Exam Tip: Windows Hello sign-in options (3 total) = PIN-based sign-in + Fingerprint scan + Facial recognition (no Voice recognition)."
+    }
   }
 ]
