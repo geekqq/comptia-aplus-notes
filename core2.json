@@ -8377,5 +8377,259 @@
       "zh": "口诀：区分两道兄弟题——问【Built-in biometric（内置生物识别）】选 2 项（指纹 + 人脸）；问【Windows Hello 无密码登录选项】选 3 项（PIN 码 + 指纹 + 人脸），坚决排除语音识别！",
       "en": "Exam Tip: Windows Hello sign-in options (3 total) = PIN-based sign-in + Fingerprint scan + Facial recognition (no Voice recognition)."
     }
+  },
+  {
+    "id": 250,
+    "type": "multiple",
+    "stem": {
+      "zh": "以下关于 Microsoft Windows 中共享权限（Share permissions）的陈述，哪两项是正确的？（选择 2 项）",
+      "en": "Which of the following statements describing share permissions in Microsoft Windows are true? (Select 2 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Apply exclusively to network users"
+      },
+      {
+        "key": "B",
+        "text": "Can be set only at the file level"
+      },
+      {
+        "key": "C",
+        "text": "Apply to both network and local users"
+      },
+      {
+        "key": "D",
+        "text": "Can be set only at the folder level"
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：Windows 共享权限（Share Permissions）的作用范围与设置层级】\n正确答案是 A、D[cite: 86]。\n\n• 为什么选 A、D：\n  1. **Apply exclusively to network users（仅适用于网络用户，选 A，您漏选的项）**：Windows 共享权限（SMB 共享权限）只在用户**通过网络远程访问共享文件夹**时才会生效；如果用户直接登录到存放该文件夹的本地电脑上访问，共享权限完全不起作用。\n  2. **Can be set only at the folder level（只能在文件夹级别设置，选 D）**：在 Windows 中只能针对**整个文件夹**创建网络共享并分配共享权限（Read / Change / Full Control），无法针对单个独立文件单独设置共享权限。\n\n• 为什么不选 Option C（同时适用于网络和本地用户，您错选的项）和 Option B（只能在文件级别设置）：\n  - **同时适用于本地和网络用户**，并且**既能设置在文件夹级别也能精确设置到单个文件级别**的权限，是 **NTFS 文件系统权限（NTFS permissions）**，而不是共享权限（Share permissions）。",
+      "en": "The correct answers are A and D. Windows Share permissions:\n1. Apply exclusively to users accessing the shared resource over the network (A)—they have no effect when a user logs in locally at the host computer.\n2. Can only be configured at the folder level (D), as Windows shares folders rather than individual standalone files.\n\n• Applying to both local and network users (C) and setting permissions at the individual file level (B) are characteristics of NTFS permissions, not Share permissions."
+    },
+    "mnemonic": {
+      "zh": "口诀：【共享权限 (Share permissions)】两大铁律——①【只管网络访问不管本地 (Exclusively network users)】；②【只能设在文件夹级别 (Only folder level)】！本地+网络全管、能管到单个文件的是 NTFS 权限！",
+      "en": "Exam Tip: Share permissions = Network users ONLY + Folder level ONLY (NTFS permissions apply locally and remotely at both folder and file levels)."
+    }
+  },
+  {
+    "id": 251,
+    "type": "multiple",
+    "stem": {
+      "zh": "某 Windows 文件夹的共享权限授予“读取（Read）”访问权限，而 NTFS 权限授予“修改（Modify）”访问权限。该用户的有效权限级别是什么？（选择 2 项）",
+      "en": "The share permissions on a Windows folder grant Read access, while the NTFS permissions grant Modify access. What are the user’s effective permission levels? (Select 2 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Read when accessing the share remotely"
+      },
+      {
+        "key": "B",
+        "text": "Modify when accessing the folder locally"
+      },
+      {
+        "key": "C",
+        "text": "Read when accessing the folder locally"
+      },
+      {
+        "key": "D",
+        "text": "Modify when accessing the share remotely"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "explanation": {
+      "zh": "【考点：共享权限与 NTFS 权限叠加时的最终有效权限计算（本地访问 vs. 网络远程访问）】\n正确答案是 A、B[cite: 87]。\n\n• 为什么选 A、B：\n  1. **Read when accessing the share remotely（远程访问共享时为“读取”，选 A）**：当用户通过网络远程访问共享文件夹时，共享权限（Read）和 NTFS 权限（Modify）会同时生效，Windows 采用**最严格限制原则（Most restrictive / 取两者交集）**。因为 Read 比 Modify 权限更小，所以远程访问时的最终有效权限为 **Read**。\n  2. **Modify when accessing the folder locally（本地访问文件夹时为“修改”，选 B，您漏选的项）**：当用户直接登录到本机访问该文件夹时，共享权限完全不参与计算，**仅由 NTFS 权限决定**。由于 NTFS 权限授予了 `Modify`，因此本地访问时的有效权限就是 **Modify**。\n\n• 为什么不选 Option C（本地访问文件夹时为“读取”，您错选的项）和 Option D（远程访问共享时为“修改”）：\n  - 本地访问不受共享权限（Read）的限制，所以不是 Read（排除 C）；远程访问受共享权限（Read）的上限卡死，无法达到 Modify（排除 D）。",
+      "en": "The correct answers are A and B:\n1. When accessing the share remotely over the network (A), both Share (Read) and NTFS (Modify) permissions apply, and Windows enforces the most restrictive permission—resulting in Read access.\n2. When accessing the folder locally (B), Share permissions do not apply at all; only NTFS permissions take effect—resulting in Modify access.\n\n• Local access is not restricted by the Read share permission (ruling out C), and remote access cannot exceed the Read share permission (ruling out D)."
+    },
+    "mnemonic": {
+      "zh": "口诀：算有效权限分两步——【本地访问 (Locally)】无视共享权限，直接看【NTFS 权限】；【远程网络访问 (Remotely)】把共享和 NTFS 放一起，谁更小（最严格）听谁的！",
+      "en": "Exam Tip: Local access = NTFS permission only | Remote share access = Most restrictive combination of Share and NTFS permissions."
+    }
+  },
+  {
+    "id": 252,
+    "type": "multiple",
+    "stem": {
+      "zh": "某 Windows 文件夹的共享权限授予用户“完全控制（Full Control）”访问权限，而 NTFS 权限授予“读取（Read）”访问权限。以下列出的哪些答案代表该用户的有效权限级别？（选择 2 项）",
+      "en": "The share permissions on a Windows folder grant the user Full Control access, while the NTFS permissions grant Read access. Which of the answers listed below represent the user’s effective permission levels? (Select 2 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Read when accessing the share remotely"
+      },
+      {
+        "key": "B",
+        "text": "Full Control when accessing the folder locally"
+      },
+      {
+        "key": "C",
+        "text": "Read when accessing the folder locally"
+      },
+      {
+        "key": "D",
+        "text": "Full Control when accessing the share remotely"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：共享权限为 Full Control 且 NTFS 权限为 Read 时的有效权限计算】\n正确答案是 A、C[cite: 88]。\n\n• 为什么选 A、C：\n  1. **Read when accessing the share remotely（远程访问共享时为“读取”，选 A，您漏选的项）**：远程通过网络访问共享时，将共享权限（Full Control）与 NTFS 权限（Read）合并计算并取**最严格（最小）权限**——两者取交集后，最终有效权限为 **Read**（这也是微软推荐的最佳安全实践：共享权限设 Full Control，用精细的 NTFS 权限来统一管控）。\n  2. **Read when accessing the folder locally（本地访问文件夹时为“读取”，选 C）**：在本地直接打开文件夹时，共享权限不生效，仅看 NTFS 权限（Read），因此本地有效权限同样是 **Read**。\n\n• 为什么不选 Option B（本地访问文件夹时为“完全控制”，您错选的项）和 Option D（远程访问共享时为“完全控制”）：\n  - Full Control 只是共享权限，无论在本地（只看 NTFS 的 Read）还是远程（取 Full Control 与 Read 的最严格交集 Read），该用户都**不可能**获得 Full Control 权限。",
+      "en": "The correct answers are A and C:\n1. When accessing the share remotely (A), combining Share (Full Control) and NTFS (Read) permissions using the most restrictive rule yields Read access.\n2. When accessing the folder locally (C), only NTFS permissions (Read) apply, also yielding Read access.\n\n• Full Control is never granted locally (where only NTFS Read applies, ruling out 😎 or remotely (where NTFS Read restricts the Full Control share permission, ruling out D)."
+    },
+    "mnemonic": {
+      "zh": "口诀：跟上一题套用同一条黄金法则——【本地】只看 NTFS（Read）；【远程】取共享（Full Control）和 NTFS（Read）里更小的那个（还是 Read），所以本地和远程全都是【Read】！",
+      "en": "Exam Tip: Share = Full Control + NTFS = Read -> Effective permission is Read both locally (NTFS only) and remotely (most restrictive)."
+    }
+  },
+  {
+    "id": 253,
+    "type": "single",
+    "stem": {
+      "zh": "在 NTFS 文件系统中，在同一卷（分区）内从一个位置复制到另一个位置的文件夹或文件会保留其原始权限。",
+      "en": "In NTFS, a folder or file copied from one location to another on the same volume retains its original permissions."
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "True"
+      },
+      {
+        "key": "B",
+        "text": "False"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "zh": "【考点：NTFS 复制（Copy）与移动（Move）操作对文件权限继承的影响】\n正确答案是 B（False / 错误）[cite: 89]。\n\n• 为什么选 False：\n  - 在 NTFS 文件系统中，**复制（Copy）**操作（无论是**在同一卷内复制**，还是跨不同卷复制）都会在目标位置创建一个全新的文件/文件夹副本，因此它**不会保留原始权限，而是自动继承目标文件夹的权限（Inherits destination folder permissions）**。\n  - 只有**在同一 NTFS 卷（分区）内进行“移动（Move）”**操作时，系统仅仅修改主文件表（MFT）中的指针路径而不重新创建对象，文件或文件夹才会**保留其原始权限（Retains original permissions）**（而跨不同卷“移动”本质上是先复制再删除，同样会继承目标文件夹权限）。\n\n• 为什么不选 True（您错选的项）：\n  - 题干将“同卷**移动（Moved）**保留原权限”的规则张冠李戴到了“同卷**复制（Copied）**”上，因此陈述为假。",
+      "en": "The correct answer is B (False). In NTFS, copying a file or folder—whether on the same volume or across different volumes—creates a brand-new object that inherits the permissions of the destination folder rather than retaining its original permissions.\n\n• Retaining original permissions only occurs when a file or folder is MOVED within the same NTFS volume (because only its MFT pointer changes)."
+    },
+    "mnemonic": {
+      "zh": "口诀：NTFS 权限变化四字口诀——【同卷移动保留原权限 (Same-volume MOVE retains)】；【任何复制（哪怕同卷复制）和跨卷移动，全都是新文件、继承目标文件夹权限】！题干说是 Copied（复制），所以是 False！",
+      "en": "Exam Tip: NTFS permissions: Same-volume MOVE = Retains original permissions | ANY COPY (same or different volume) or cross-volume MOVE = Inherits destination permissions (False)."
+    }
+  },
+  {
+    "id": 254,
+    "type": "single",
+    "stem": {
+      "zh": "哪个 Windows 工具允许管理员验证计算机是否已成功加入域（Domain）？",
+      "en": "Which Windows tool allows administrators to verify that a computer is successfully joined to a domain?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Group Policy Editor"
+      },
+      {
+        "key": "B",
+        "text": "Windows Security app"
+      },
+      {
+        "key": "C",
+        "text": "Computer Management"
+      },
+      {
+        "key": "D",
+        "text": "System Properties"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：验证与配置 Windows 计算机加域状态的工具（System Properties / sysdm.cpl）】\n正确答案是 D（System Properties / 系统属性）[cite: 90]。\n\n• 为什么选 System Properties（系统属性）：\n  - 打开 **系统属性（System Properties，命令 `sysdm.cpl`）**并切换到 **计算机名（Computer Name）**选项卡，即可直接查看当前计算机的完整计算机名以及所属的**域（Domain）**或工作组（Workgroup）名称，从而验证计算机是否已成功加入 Active Directory 域（点击“更改 / Change”按钮也可执行加域或退域操作）。\n\n• 为什么不选 Computer Management（计算机管理，您错选的项）：\n  - **计算机管理（Computer Management，命令 `compmgmt.msc`）**集成的是任务计划程序、事件查看器、共享文件夹、本地用户和组、设备管理器以及磁盘管理等本机运维工具，**不用于**查看或配置计算机的域成员身份。\n\n• 为什么不选 Group Policy Editor 或 Windows Security app：\n  - **选项 A（Group Policy Editor / 组策略编辑器，`gpedit.msc`）**：用于编辑本地组策略配置，不显示加域状态。\n  - **选项 B（Windows Security app / Windows 安全中心应用）**：用于管理防病毒、防火墙和设备硬件安全，与域成员身份无关。",
+      "en": "The correct answer is D (System Properties). Opening System Properties (sysdm.cpl) and viewing the Computer Name tab displays the computer's full name and its current Domain or Workgroup membership, allowing administrators to verify that the machine is joined to a domain.\n\n• Computer Management (C, compmgmt.msc) contains local administrative consoles such as Disk Management, Device Manager, Event Viewer, and Local Users and Groups rather than domain join status.\n• Group Policy Editor (A) manages local policies, and the Windows Security app (B) manages antivirus and firewall settings."
+    },
+    "mnemonic": {
+      "zh": "口诀：查看或修改电脑有没有加入【域 (Domain)】或工作组，打开【系统属性 (System Properties / sysdm.cpl)】看“计算机名”选项卡！",
+      "en": "Exam Tip: Verify or change domain membership = System Properties (sysdm.cpl) > Computer Name tab."
+    }
+  },
+  {
+    "id": 255,
+    "type": "single",
+    "stem": {
+      "zh": "一家公司雇佣了一名新员工，IT 管理员需要确保在员工的初始桌面设置中自动映射网络驱动器并提供共享打印机。管理员应使用哪项 Active Directory 功能来配置此初始桌面环境？",
+      "en": "A company hires a new employee, and the IT administrator needs to ensure that the employee’s network drives are mapped and shared printers are available as part of their desktop setup. Which Active Directory feature should the administrator use to configure this initial desktop environment?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Task Scheduler"
+      },
+      {
+        "key": "B",
+        "text": "Local Security Policy"
+      },
+      {
+        "key": "C",
+        "text": "User Profile"
+      },
+      {
+        "key": "D",
+        "text": "Log-in script"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：Active Directory 登录脚本（Log-in / Logon Script）自动化配置桌面环境】\n正确答案是 D（Log-in script / 登录脚本）[cite: 91]。\n\n• 为什么选 Log-in script（登录脚本）：\n  - 在 Active Directory 用户账户属性（Profile 选项卡）或组策略（GPO）中配置的**登录脚本（Log-in script / Logon script）**（如 .bat`、.vbs` 或 PowerShell .ps1 脚本），会在新员工每次登录域内计算机时自动运行，执行诸如 net use 等命令自动**映射网络驱动器（Map network drives）**并**连接共享打印机（Connect shared printers）**，快速完成初始桌面环境部署。\n\n• 为什么不选 User Profile（用户配置文件，您错选的项）：\n  - **用户配置文件（User Profile）**是用来保存用户个人文件夹（桌面、文档、下载）以及个人应用偏好的存储容器（例如漫游配置文件 Roaming Profile），它本身**不会主动执行脚本指令去动态连接共享打印机或映射新的网络盘符**。\n\n• 为什么不选 Task Scheduler 或 Local Security Policy：\n  - **选项 A（Task Scheduler / 任务计划程序）**：是单台 Windows 本机的定时任务工具，并非集中管理新员工域桌面环境的 Active Directory 功能。\n  - **选项 B（Local Security Policy / 本地安全策略，`secpol.msc`）**：用于配置单机的密码策略、账户锁定策略和本地安全选项。",
+      "en": "The correct answer is D (Log-in script). An Active Directory log-in (logon) script runs automatically whenever a user signs into a domain workstation, executing commands to map network drives, attach shared printers, and standardize the user's initial desktop environment.\n\n• A User Profile (C) stores a user's personal directories and application settings rather than running automated startup tasks to map network drives and printers.\n• Task Scheduler (A) and Local Security Policy (B) are local workstation utilities rather than Active Directory user-provisioning features."
+    },
+    "mnemonic": {
+      "zh": "口诀：新员工一登录域电脑就自动【映射网络驱动器 + 连共享打印机 (map network drives & shared printers)】，在 Active Directory 里靠【登录脚本 (Log-in script)】！",
+      "en": "Exam Tip: Automatically map network drives and connect shared printers upon domain sign-in = Active Directory Log-in script."
+    }
+  },
+  {
+    "id": 256,
+    "type": "single",
+    "stem": {
+      "zh": "一名管理员需要将一个用户账户从 Sales（销售）组织单位（OU）移动到 Marketing（市场）组织单位（OU）。使用哪个 Active Directory 工具来执行此操作？",
+      "en": "An administrator needs to move a user account from the Sales Organizational Unit (OU) to the Marketing OU. Which Active Directory tool is used to perform this action?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Active Directory Domains and Trusts"
+      },
+      {
+        "key": "B",
+        "text": "Active Directory Migration Tool"
+      },
+      {
+        "key": "C",
+        "text": "Active Directory Users and Computers"
+      },
+      {
+        "key": "D",
+        "text": "Active Directory Sites and Services"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：Active Directory 核心管理工具分工（ADUC vs. ADMT / Domains and Trusts / Sites and Services）】\n正确答案是 C（Active Directory Users and Computers / Active Directory 用户和计算机）[cite: 92]。\n\n• 为什么选 Active Directory Users and Computers（ADUC）：\n  - **Active Directory Users and Computers（简称 ADUC，命令 dsa.msc`）**是管理员日常管理域内对象最核心的控制台，专门用于创建、编辑、禁用、重置密码以及**在不同组织单位（OU）之间移动用户账户、用户组和计算机对象**（例如右键点击用户账户选择“Move”，将其从 `Sales OU 移至 Marketing OU）。\n\n• 为什么不选 Active Directory Migration Tool（ADMT，您错选的项）：\n  - **Active Directory 迁移工具（ADMT）**是用于**在不同的 Active Directory 域（Domain）或林（Forest）之间**跨边界迁移用户、组和服务器的专用迁移工具（例如公司并购时的跨域迁移），而**不是**在同一个域内部的两个 OU 之间移动用户。\n\n• 为什么不选 Active Directory Domains and Trusts 或 Active Directory Sites and Services：\n  - **选项 A（Active Directory Domains and Trusts / AD 域和信任）**：用于管理不同域或林之间的信任关系（Trust relationships）以及配置 UPN 后缀。\n  - **选项 D（Active Directory Sites and Services / AD 站点和服务）**：用于配置物理网络拓扑、子网划分以及不同站点间域控制器（DC）的复制时间表。",
+      "en": "The correct answer is C (Active Directory Users and Computers). ADUC (dsa.msc) is the primary administrative console used to create, modify, and move user accounts, groups, and computer objects between Organizational Units (OUs) within a domain.\n\n• Active Directory Migration Tool (ADMT, 😎 is used to migrate accounts across separate Active Directory domains or forests rather than moving users between OUs in the same domain.\n• Active Directory Domains and Trusts (A) manages domain trust relationships, and Active Directory Sites and Services (D) manages physical network subnets and domain controller replication."
+    },
+    "mnemonic": {
+      "zh": "口诀：域内建用户、改密码、把用户从一个【OU】移到另一个【OU】，全用【Active Directory Users and Computers (ADUC)】！ADMT 迁移工具是跨不同域名/林搬家才用的！",
+      "en": "Exam Tip: Manage or move users between OUs within a domain = Active Directory Users and Computers (ADUC) (ADMT is for cross-domain migrations)."
+    }
   }
 ]
