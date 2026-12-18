@@ -8631,5 +8631,227 @@
       "zh": "口诀：域内建用户、改密码、把用户从一个【OU】移到另一个【OU】，全用【Active Directory Users and Computers (ADUC)】！ADMT 迁移工具是跨不同域名/林搬家才用的！",
       "en": "Exam Tip: Manage or move users between OUs within a domain = Active Directory Users and Computers (ADUC) (ADMT is for cross-domain migrations)."
     }
+  },
+  {
+    "id": 257,
+    "type": "single",
+    "stem": {
+      "zh": "以下列出的哪种加密算法最不容易受到攻击（安全性最高）？",
+      "en": "Which of the cryptographic algorithms listed below is the least vulnerable to attacks?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "AES"
+      },
+      {
+        "key": "B",
+        "text": "DES"
+      },
+      {
+        "key": "C",
+        "text": "RC4"
+      },
+      {
+        "key": "D",
+        "text": "3DES"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": {
+      "zh": "【考点：常见对称加密算法安全性对比（AES vs. DES / 3DES / RC4）】\n正确答案是 A（AES / Advanced Encryption Standard）[cite: 93]。\n\n• 为什么选 AES（高级加密标准）：\n  - AES 是现代最安全、最主流的对称分组加密标准，支持 128 位、192 位和 256 位**密钥长度，目前广泛用于 WPA2/WPA3 无线加密、TLS 通信和 BitLocker 全盘加密中。在本题四个选项中，AES 抗攻击能力最强、最不容易被破解（Least vulnerable to attacks）。\n\n• 为什么不选 DES（Data Encryption Standard，您错选的项）：\n  - **DES 是非常古老的加密算法，有效密钥长度仅 **56 位**，早已因密钥空间过小而在现代算力下可被暴力破解秒破，属于极不安全、已被淘汰的算法。\n\n• 为什么不选 RC4 或 3DES：\n  - **选项 C（RC4）**：是一种过时的流密码，存在严重的密钥调度偏差和已知密码学漏洞（曾用于脆弱的 WEP 和早期 SSL/TLS），现已被现代安全标准禁用。\n  - **选项 D（3DES / Triple DES）**：虽然通过执行三次 DES 提升了安全性，但仍受限于较短的 64 位分组长度（易受 Sweet32 等生日攻击影响），且性能低，现已逐步弃用并由 AES 全面取代。",
+      "en": "The correct answer is A (AES). The Advanced Encryption Standard (AES) is the modern symmetric block cipher supporting 128-, 192-, and 256-bit keys and is widely used across WPA2/WPA3, TLS, and full-disk encryption, making it by far the most secure and least vulnerable algorithm listed.\n\n• DES (B) uses an obsolete 56-bit effective key length that is easily broken by brute-force attacks.\n• RC4 (C) is a deprecated stream cipher with known cryptographic biases and vulnerabilities, and 3DES (D) is a legacy transitional algorithm with a small 64-bit block size that has been deprecated in favor of AES."
+    },
+    "mnemonic": {
+      "zh": "口诀：加密算法选最强——【AES】是现代霸主（128/192/256 位密钥）；【DES】只有 56 位早已淘汰最脆弱，【RC4】和【3DES】都是老古董！",
+      "en": "Exam Tip: Strongest / least vulnerable symmetric algorithm = AES (DES = obsolete 56-bit; RC4 & 3DES = deprecated legacy ciphers)."
+    }
+  },
+  {
+    "id": 258,
+    "type": "single",
+    "stem": {
+      "zh": "以下列出的哪项答案指黑客用于掩盖入侵痕迹并在计算机或网络上获取管理员级别访问权限的软件工具集合？",
+      "en": "Which of the answers listed below refers to a collection of software tools used by a hacker to mask intrusion and obtain administrator-level access on a computer or network?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Rootkit"
+      },
+      {
+        "key": "B",
+        "text": "Spyware"
+      },
+      {
+        "key": "C",
+        "text": "Backdoor"
+      },
+      {
+        "key": "D",
+        "text": "Trojan"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": {
+      "zh": "【考点：恶意软件类型辨析——Rootkit（工具包）vs. Backdoor（后门）】\n正确答案是 A（Rootkit / 根工具包）[cite: 94]。\n\n• 为什么选 Rootkit：\n  - Rootkit 这个词本身就是由 Root（最高管理员权限） + Kit（工具集合 / Collection of software tools） 组合而成。它的核心特征正是作为一套**隐蔽的软件工具集合**深入操作系统底层（甚至内核态），一边**隐藏/掩盖入侵痕迹**（骗过系统进程列表和杀毒软件），一边**获取并维持管理员/超级用户级别的控制权限**。\n\n• 为什么不选 Backdoor（后门，您错选的项）：\n  - **后门（Backdoor）**指的是绕过正常身份验证机制、方便攻击者再次秘密进入系统的隐藏**入口或机制**（例如隐藏账号或监听端口），它侧重的是“绕过登录的秘密通道”，而不是“用于掩盖入侵并获取管理员权限的软件工具集合（collection of software tools）”。\n\n• 为什么不选 Spyware 或 Trojan：\n  - **选项 B（Spyware / 间谍软件）**：主要用于偷偷收集用户的隐私信息、浏览记录或键盘输入，不以隐藏提权为核心定义。\n  - **选项 D（Trojan / 特洛伊木马）**：伪装成正常有用程序以诱骗用户主动安装执行的恶意软件，重在“欺骗伪装投递”。",
+      "en": "The correct answer is A (Rootkit). Literally combining 'root' (administrator/superuser privilege) and 'kit' (a collection of software tools), a rootkit is specifically designed to conceal its presence and mask intrusion while granting and maintaining privileged administrator-level access.\n\n• A backdoor (C) is a covert entry mechanism or flaw that bypasses normal authentication to grant future access, rather than a suite of tools designed to mask intrusion at the admin/kernel level.\n• Spyware (B) covertly gathers user activity and data, and a Trojan (D) disguises itself as legitimate software to trick users into installing it."
+    },
+    "mnemonic": {
+      "zh": "口诀：抓两个词拆分记——题干出现【collection of software tools（软件工具包）+ mask intrusion（掩盖入侵）+ administrator-level access（管理员权限）】，直接对应【Root（管理员）+ kit（工具包）= Rootkit】！",
+      "en": "Exam Tip: Collection of software tools + mask intrusion + administrator-level access = Rootkit (Backdoor = hidden auth-bypass entry point)."
+    }
+  },
+  {
+    "id": 259,
+    "type": "single",
+    "stem": {
+      "zh": "以下列出的哪项答案描述了跟踪软件（Stalkerware）的关键特征？（选择最佳答案）",
+      "en": "Which of the answers listed below describes the key characteristics of stalkerware? (Select best answer)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Provides hidden remote access while transmitting user activity to an external party"
+      },
+      {
+        "key": "B",
+        "text": "Captures on-screen output and periodic screenshots to reveal user activity"
+      },
+      {
+        "key": "C",
+        "text": "Installs tracking cookies and monitors user activity across websites for profiling"
+      },
+      {
+        "key": "D",
+        "text": "Collects location data, call logs, messages, and app usage for continuous monitoring"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：跟踪软件（Stalkerware）的定义与核心监视特征】\n正确答案是 D（Collects location data, call logs, messages, and app usage for continuous monitoring / 收集位置数据、通话记录、短信和应用使用情况以进行持续监控）[cite: 95]。\n\n• 为什么选 Option D：\n  - **跟踪软件（Stalkerware）**是一种通常在受害者不知情且未经同意的情况下安装在手机等设备上的隐蔽监视应用（有时伪装成“家长控制”或“员工监控”软件）。它的核心特征就是**持续跟踪并窃取个人日常行踪与通讯数据**，典型包括 **GPS 位置信息、通话记录、短信/聊天消息以及应用使用情况**。\n\n• 为什么不选 Option B（捕获屏幕输出并定期截屏，您错选的项）：\n  - 定时截取屏幕画面属于**截屏类间谍软件（Screenlogger）**的单一功能特征，无法准确概括 Stalkerware 对位置、通话、短信和应用使用进行全方位持续人身跟踪的本质特点。\n\n• 为什么不选 Option A 或 Option C：\n  - **选项 A（提供隐藏的远程访问并向外传输活动）**：更贴近**远程访问木马（RAT）**的定义。\n  - **选项 C（安装跟踪 Cookie 并跨网站监控以建立用户画像）**：描述的是网页广告与商业分析领域的**追踪 Cookie / 广告软件（Tracking cookies / Adware）**。",
+      "en": "The correct answer is D (Collects location data, call logs, messages, and app usage for continuous monitoring). Stalkerware is covert monitoring software typically installed without the target's consent (often on mobile devices) to continuously track an individual's movements and communications, including GPS location, call history, text messages, and app usage.\n\n• Capturing on-screen output and periodic screenshots (B) describes a narrow screenlogging spyware function rather than the hallmark profiling behavior of stalkerware.\n• Providing hidden remote access (A) describes a Remote Access Trojan (RAT), and installing tracking cookies across websites (C) describes web tracking/adware profiling."
+    },
+    "mnemonic": {
+      "zh": "口诀：Stalkerware（跟踪软件）就像安在手机里的隐形跟踪器，死盯四大个人隐私——【定位（location）+ 通话记录（call logs）+ 短信（messages）+ 应用使用（app usage）】！",
+      "en": "Exam Tip: Stalkerware = Continuous covert tracking of location data, call logs, messages, and app usage."
+    }
+  },
+  {
+    "id": 260,
+    "type": "single",
+    "stem": {
+      "zh": "在 Windows 10 和 11 中，Windows 恢复环境（WinRE）是用于取代以下哪项旧版工具的现代恢复与故障排除环境：",
+      "en": "In Windows 10 and 11, Windows Recovery Environment (WinRE) is the modern recovery and troubleshooting environment that replaces the legacy:"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Startup Repair"
+      },
+      {
+        "key": "B",
+        "text": "Windows Boot Manager"
+      },
+      {
+        "key": "C",
+        "text": "System Restore"
+      },
+      {
+        "key": "D",
+        "text": "Recovery Console"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：Windows 恢复环境（WinRE）的历史演进（取代 Recovery Console）】\n正确答案是 D（Recovery Console / 恢复控制台）[cite: 96]。\n\n• 为什么选 Recovery Console（恢复控制台）：\n  - 在早期 Windows 2000 和 Windows XP 时代，官方提供的故障修复工具叫做**恢复控制台（Recovery Console）**，它是一个功能有限的纯命令行界面。\n  - 从 Windows Vista 开始一直延续到如今的 Windows 10 和 Windows 11，微软推出了具备图形化界面、基于 Windows PE 的 **Windows 恢复环境（WinRE）**，正式全面取代了旧版的 **Recovery Console**。\n\n• 为什么不选 Startup Repair（启动修复，您错选的项）、Windows Boot Manager 或 System Restore：\n  - **选项 A（Startup Repair / 启动修复）**和 **选项 C（System Restore / 系统还原）**都不是被 WinRE 淘汰的“旧版工具”，它们恰恰是**目前内置在 WinRE 高级选项里面的现行子工具**！\n  - **选项 B（Windows Boot Manager）**：是现代 Windows 引导管理器（`bootmgr`），目前仍在正常运行并负责启动 Windows 或在失败时拉起 WinRE，并没有被取代。",
+      "en": "The correct answer is D (Recovery Console). The Recovery Console was the legacy command-line troubleshooting tool used in Windows 2000 and Windows XP; starting with Windows Vista and continuing in Windows 10 and 11, Microsoft replaced it with the graphical Windows Recovery Environment (WinRE).\n\n• Startup Repair (A) and System Restore (C) are current recovery utilities located inside WinRE rather than legacy environments replaced by it.\n• Windows Boot Manager (B) is still actively used to load Windows and launch WinRE."
+    },
+    "mnemonic": {
+      "zh": "口诀：XP 年代的纯命令行老古董叫【Recovery Console（恢复控制台）】，被现代 Win 10/11 的【WinRE（Windows 恢复环境）】正式取代！Startup Repair 和 System Restore 只是 WinRE 里面装的子工具！",
+      "en": "Exam Tip: WinRE replaces the legacy Windows 2000/XP Recovery Console (Startup Repair and System Restore are tools inside WinRE)."
+    }
+  },
+  {
+    "id": 261,
+    "type": "single",
+    "stem": {
+      "zh": "以下列出的哪项答案指在设备（终端）级别提供网络威胁检测、分析、响应和实时监控能力的安全解决方案？",
+      "en": "Which of the answers listed below refers to a security solution that provides the capability for detection, analysis, response, and real-time monitoring of cyber threats at the device level?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "DLP"
+      },
+      {
+        "key": "B",
+        "text": "IDS"
+      },
+      {
+        "key": "C",
+        "text": "UTM"
+      },
+      {
+        "key": "D",
+        "text": "EDR"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：企业级安全解决方案缩写辨析（EDR vs. IDS / DLP / UTM）】\n正确答案是 D（EDR / Endpoint Detection and Response，端点检测与响应）[cite: 97]。\n\n• 为什么选 EDR：\n  - EDR（端点检测与响应）**直接部署在单个**设备/终端级别（Endpoint / Device level，如电脑、笔记本和服务器）**，能够对终端上的进程行为、文件变动和网络活动进行**实时监控、威胁检测、深度调查分析以及主动隔离响应（Response）**，是现代终端安全防护的核心方案。\n\n• 为什么不选 IDS（Intrusion Detection System / 入侵检测系统，您错选的项）：\n  - **IDS 是一种被动监控工具，核心职责仅限于**“检测（Detection）并发送告警”**，它**不具备主动拦截或终端事件响应（Response）能力**，且最常见于网络流量监测层面（NIDS）。题干同时强调了 device level（设备级） + **detection, analysis, response（检测、分析、响应）**，精确对应的就是 **EDR**。\n\n• 为什么不选 DLP 或 UTM：\n  - **选项 A（DLP / Data Loss Prevention，数据防泄漏）**：专门用于识别和阻止敏感数据（如身份证号、商业机密）被违规复制或外发。\n  - **选项 C（UTM / Unified Threat Management，统一威胁管理）**：是部署在网络边界的一体化网络安全硬件设备（集成防火墙、IPS、VPN、网页过滤等），并非设备端检测响应代理。",
+      "en": "The correct answer is D (EDR). Endpoint Detection and Response (EDR) operates directly at the device (endpoint) level to provide continuous real-time monitoring, threat detection, forensic analysis, and active incident response (such as isolating compromised hosts).\n\n• An Intrusion Detection System (IDS, 😎 passively monitors traffic or host activity and generates alerts without providing active response capabilities.\n• DLP (A) prevents unauthorized exfiltration of sensitive data, and UTM (C) is an all-in-one perimeter network security appliance rather than a device-level threat-response agent."
+    },
+    "mnemonic": {
+      "zh": "口诀：拆字母秒杀——【device level（设备/端点级）= E (Endpoint)】+【detection（检测）= D】+【response（响应）= R】= 【EDR】！IDS 只是被动报警，不负责响应！",
+      "en": "Exam Tip: Device-level monitoring, detection, analysis, and RESPONSE = EDR (Endpoint Detection and Response); IDS only detects and alerts."
+    }
+  },
+  {
+    "id": 262,
+    "type": "single",
+    "stem": {
+      "zh": "哪种专门的网络安全服务提供持续监控、威胁检测和事件响应，且通常由外部提供商交付？",
+      "en": "Which dedicated cybersecurity service offers continuous monitoring, threat detection, and incident response typically delivered by an external provider?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "SIEM"
+      },
+      {
+        "key": "B",
+        "text": "MSP"
+      },
+      {
+        "key": "C",
+        "text": "MDR"
+      },
+      {
+        "key": "D",
+        "text": "SaaS"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：托管安全服务缩写辨析（MDR vs. SIEM / MSP / SaaS）】\n正确答案是 C（MDR / Managed Detection and Response，托管检测与响应，您答对了！）[cite: 98]。\n\n• 为什么选 MDR（您做对了！）：\n  - **MDR（托管检测与响应）**是一种由**外部专业安全提供商（External provider / 托管安全运营中心 SOC 团队）**交付的**专门网络安全服务（Dedicated cybersecurity service）**。它结合自动化工具（如 EDR/SIEM）和全天候安全专家团队，为企业提供持续监控、威胁检测/狩猎和主动事件响应服务。\n\n• 为什么不选其它选项：\n  - **选项 A（SIEM / Security Information and Event Management，安全信息和事件管理）**：是指汇总、关联分析日志并触发告警的**软件/平台工具**，通常由企业内部团队部署运维，本身并不是由外部提供商交付的托管响应服务。\n  - **选项 B（MSP / Managed Service Provider，托管服务提供商）**：主要负责常规外包 **IT 运维管理**（如技术支持台、补丁更新、网络和设备日常维护），而非专注于网络安全威胁检测与事件响应的专属服务。\n  - **选项 D（SaaS / Software as a Service，软件即服务）**：是一种通用的云端软件订阅交付模式（如在线办公软件、CRM），不是专门的网络安全检测与响应服务。",
+      "en": "The correct answer is C (MDR). Managed Detection and Response (MDR) is an outsourced, dedicated cybersecurity service delivered by an external provider that combines security technology and human analysts to deliver 24/7 continuous monitoring, threat detection, and incident response.\n\n• SIEM (A) is a log aggregation and correlation software platform rather than an outsourced response service.\n• An MSP (B) handles general IT operations and infrastructure management rather than dedicated threat response, and SaaS (D) is a general cloud software delivery model."
+    },
+    "mnemonic": {
+      "zh": "口诀：区分两兄弟——自己在电脑终端上装的检测响应工具叫【EDR (Endpoint)】；花钱外包给【外部安全服务商 (External provider)】替你 24 小时监控响应的叫【MDR (Managed / 托管)】！",
+      "en": "Exam Tip: External provider delivering dedicated continuous monitoring, threat detection, and incident response = MDR (Managed Detection and Response)."
+    }
   }
 ]
