@@ -8853,5 +8853,243 @@
       "zh": "口诀：区分两兄弟——自己在电脑终端上装的检测响应工具叫【EDR (Endpoint)】；花钱外包给【外部安全服务商 (External provider)】替你 24 小时监控响应的叫【MDR (Managed / 托管)】！",
       "en": "Exam Tip: External provider delivering dedicated continuous monitoring, threat detection, and incident response = MDR (Managed Detection and Response)."
     }
+  },
+  {
+    "id": 263,
+    "type": "single",
+    "stem": {
+      "zh": "以下哪种类型的防火墙专门设计用于保护单个物理终端用户设备？",
+      "en": "Which of the following firewall types is specifically designed to protect a single physical end-user device?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Hardware firewall"
+      },
+      {
+        "key": "B",
+        "text": "Application-layer firewall"
+      },
+      {
+        "key": "C",
+        "text": "Next-generation firewall"
+      },
+      {
+        "key": "D",
+        "text": "Software firewall"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：防火墙类型区分（软件/主机防火墙 vs. 硬件/网络边界防火墙）】\n正确答案是 D（Software firewall / 软件防火墙）[cite: 99]。\n\n• 为什么选 Software firewall（软件防火墙）：\n  - **软件防火墙**（又称基于主机的防火墙 / Host-based firewall，如 Windows Defender 防火墙、macOS 内置防火墙或 Linux 的 UFW）直接安装在**单台物理终端设备（如个人电脑、笔记本或服务器）**上，专门监控和过滤该设备自身的入站与出站网络流量。\n\n• 为什么不选 Hardware firewall（硬件防火墙，您错选的项）：\n  - **硬件防火墙**是独立部署在网络边界（如路由器或专用安全设备）的物理硬件，用于集中保护**整个局域网及其背后的所有设备**，而不是专门针对某一台单独的终端用户设备。\n\n• 为什么不选 Application-layer firewall 或 Next-generation firewall：\n  - **选项 B（Application-layer firewall / 应用层防火墙）**：工作在 OSI 第 7 层，主要过滤特定应用协议内容（如保护 Web 服务器的 WAF），并非特指保护单个物理终端设备的防火墙类型。\n  - **选项 C（Next-generation firewall / 下一代防火墙 NGFW）**：融合深度包检测（DPI）、IPS 与应用识别的企业级网络防火墙，主要用于保护整个网络边界，而非单个终端用户设备。",
+      "en": "The correct answer is D (Software firewall). Also known as a host-based firewall (e.g., Windows Defender Firewall), a software firewall is installed directly on an individual operating system to monitor and filter inbound and outbound traffic for that single physical end-user device.\n\n• A hardware firewall (A) is a dedicated physical appliance placed at the network perimeter to protect an entire network of devices rather than a single endpoint.\n• An application-layer firewall (B) filters traffic at Layer 7 for specific applications (such as web servers), and a next-generation firewall (NGFW, C) is an advanced perimeter security appliance protecting enterprise networks."
+    },
+    "mnemonic": {
+      "zh": "口诀：防火墙分清楚——保护【单台终端设备 (single end-user device)】靠装在系统里的【软件防火墙 (Software firewall)】；保护【整个网络】靠放在边界的【硬件/下一代防火墙 (Hardware firewall / NGFW)】！",
+      "en": "Exam Tip: Single physical end-user device = Software (host-based) firewall | Entire network perimeter = Hardware firewall / NGFW."
+    }
+  },
+  {
+    "id": 264,
+    "type": "single",
+    "stem": {
+      "zh": "一名 Windows 技术人员确定某台感染了顽固恶意软件的系统无法使用防病毒工具清除。接下来应执行以下哪项操作以确保系统完整性？",
+      "en": "A Windows technician determines that a system infected with persistent malware cannot be cleaned using antivirus tools. Which of the actions listed below should be performed next to ensure system integrity?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Reboot the system in Safe Mode"
+      },
+      {
+        "key": "B",
+        "text": "Run a disk defragmentation"
+      },
+      {
+        "key": "C",
+        "text": "Roll back the system to a restore point"
+      },
+      {
+        "key": "D",
+        "text": "Reinstall the operating system"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：顽固恶意软件无法清除时的终极处置方案（重装操作系统）】\n正确答案是 D（Reinstall the operating system / 重新安装操作系统）[cite: 100]。\n\n• 为什么选 Reinstall the operating system（重新安装操作系统）：\n  - 当系统感染了深度潜伏或顽固的恶意软件（如内核级 Rootkit），且已经**确定无法通过杀毒工具清除（cannot be cleaned using antivirus tools）**时，唯一能彻底铲除后门、恢复完全可信且**确保系统完整性（ensure system integrity）**的方法，就是格式化磁盘并执行**纯净重装操作系统（Clean OS reinstall / Reimage）**。\n\n• 为什么不选 Reboot the system in Safe Mode（重启进入安全模式，您错选的项）：\n  - 进入**安全模式（Safe Mode）**是恶意软件清除流程中**配合杀毒软件扫描的中间排障步骤**（防止恶意程序随开机加载）；但题干已明确前提是“已确定杀毒工具无法清除”，并询问下一步如何**确保系统完整性**，单纯重启进安全模式既无法清除顽固恶意软件，也不能保证系统完整可信。\n\n• 为什么不选 Run a disk defragmentation 或 Roll back the system to a restore point：\n  - **选项 B（运行磁盘碎片整理）**：仅用于优化机械硬盘文件连续读取性能，对病毒查杀与系统安全毫无作用。\n  - **选项 C（回滚到系统还原点）**：顽固恶意软件经常会感染或破坏系统还原点（因此杀毒标准流程中反而要求先禁用系统还原），回滚无法保证清除感染。",
+      "en": "The correct answer is D (Reinstall the operating system). When persistent malware cannot be removed by antivirus tools, wiping the drive and performing a clean OS reinstallation (or reimaging from a known-good image) is the only way to guarantee complete eradication and ensure system integrity.\n\n• Rebooting into Safe Mode (A) is an earlier troubleshooting step used to run antivirus scans with minimal drivers loaded—it does not resolve an infection that antivirus tools have already failed to clean.\n• Disk defragmentation (B) only optimizes mechanical hard drive file layout, and rolling back to a restore point (C) cannot guarantee removal because malware often persists inside or infects restore points."
+    },
+    "mnemonic": {
+      "zh": "口诀：顽固病毒杀不掉（cannot be cleaned）+ 要确保系统完整性（ensure system integrity），别再纠结安全模式或还原点了，直接格式化【重装系统 (Reinstall the operating system)】！",
+      "en": "Exam Tip: Persistent malware that antivirus cannot clean + ensure system integrity = Clean reinstall of the operating system."
+    }
+  },
+  {
+    "id": 265,
+    "type": "single",
+    "stem": {
+      "zh": "以下哪个答案指的是针对特定个人或群体的网络钓鱼攻击？",
+      "en": "Which of the following answers refers to a phishing attack aimed at specific individuals or groups?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Email spoofing"
+      },
+      {
+        "key": "B",
+        "text": "Whaling"
+      },
+      {
+        "key": "C",
+        "text": "Spear phishing"
+      },
+      {
+        "key": "D",
+        "text": "Watering hole attack"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：定向钓鱼攻击分类辨析（鱼叉式钓鱼 Spear Phishing vs. 鲸钓 Whaling）】\n正确答案是 C（Spear phishing / 鱼叉式网络钓鱼）[cite: 101]。\n\n• 为什么选 Spear phishing（鱼叉式网络钓鱼）：\n  - 与广撒网式的普通钓鱼（Phishing）不同，**鱼叉式网络钓鱼（Spear phishing）**是一种高度定制的钓鱼攻击，专门瞄准**特定的个人、部门或群体（specific individuals or groups）**（如某公司的财务专员或特定项目组），通常会结合提前搜集的个人信息以提高欺骗成功率。\n\n• 为什么不选 Whaling（鲸钓，您错选的项）：\n  - **鲸钓（Whaling）**是鱼叉式钓鱼的一个更窄的子类，它专指针对**企业高层管理人员或高价值大人物（如 CEO、CFO、高级副总裁）**的钓鱼攻击（把高管比喻成“大鲸鱼”）。题干泛指“特定个人或群体（specific individuals or groups）”，并未限定为公司高管，因此应选 **Spear phishing**。\n\n• 为什么不选 Email spoofing 或 Watering hole attack：\n  - **选项 A（Email spoofing / 邮件伪造）**：指篡改邮件发件人地址以冒充可信来源的技术手段，常作为钓鱼攻击的辅助手法，而非定向钓鱼的分类名称。\n  - **选项 D（Watering hole attack / 水坑攻击）**：指攻陷目标群体经常访问的某个合法网站并植入恶意代码等待目标“主动上门喝水”中毒，不属于钓鱼邮件攻击。",
+      "en": "The correct answer is C (Spear phishing). Spear phishing is a targeted phishing attack customized for specific individuals, departments, or groups rather than sent indiscriminately to the general public.\n\n• Whaling (B) is a narrower subset of spear phishing directed exclusively at high-profile senior executives (such as CEOs or CFOs).\n• Email spoofing (A) is the technique of forging sender headers rather than the targeted phishing category itself, and a watering hole attack (D) compromises a legitimate website frequently visited by the target group."
+    },
+    "mnemonic": {
+      "zh": "口诀：钓鱼三兄弟分对象——广撒网是普通【Phishing】；瞄准【特定个人或群体 (specific individuals or groups)】叫【鱼叉式钓鱼 (Spear phishing)】；专钓【公司高管大鱼 (senior executive)】才叫【鲸钓 (Whaling)】！",
+      "en": "Exam Tip: Targeted phishing aimed at specific individuals or groups = Spear phishing | Specifically targeting senior executives = Whaling."
+    }
+  },
+  {
+    "id": 266,
+    "type": "single",
+    "stem": {
+      "zh": "一家公司的高级主管收到一封定制电子邮件，看似来自外部律师事务所，要求紧急了结一起虚构的法律纠纷。这种类型的网络钓鱼攻击是以下哪项的示例：",
+      "en": "A senior company executive receives a personalized email, appearing to be from an external law firm, demanding urgent settlement of a fictitious legal matter. This type of phishing attack is an example of:"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Spear phishing"
+      },
+      {
+        "key": "B",
+        "text": "Business email compromise"
+      },
+      {
+        "key": "C",
+        "text": "Impersonation attack"
+      },
+      {
+        "key": "D",
+        "text": "Whaling"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：针对高管的定制钓鱼攻击（鲸钓 / Whaling vs. BEC 商业邮件入侵）】\n正确答案是 D（Whaling / 鲸钓）[cite: 102]。\n\n• 为什么选 Whaling（鲸钓）：\n  - 题干明确点出受害者是 senior company executive（公司高级主管）**，收到的是高度定制（personalized）、冒充外部律所施压紧急和解虚构法律诉讼的**钓鱼邮件（This type of phishing attack）**。针对高管层（“大鲸鱼”）且常以法律传票、监管调查或紧急和解为诱饵的钓鱼攻击，正是 **Whaling（鲸钓） 的经典教科书案例。\n\n• 为什么不选 Business email compromise（商业邮件入侵 / BEC，您错选的项）：\n  - BEC 侧重于攻击者**入侵或仿冒企业内部/合作方邮箱账户**（最常见的是冒充老板或供应商发邮件给财务员工），诱骗对方完成欺诈性电汇转账或支付虚假发票。而本题明确提问“**这种钓鱼攻击类型（This type of phishing attack）**”，且核心靶标是 senior company executive（高管）**，精确匹配 **Whaling**。\n\n• 为什么不选 Spear phishing 或 Impersonation attack：\n  - **选项 A（Spear phishing / 鱼叉式钓鱼）**：虽然 Whaling 广义上属于 Spear phishing，但在明确指明目标为“高级主管”且选项中同时出现 **Whaling 时，必须选择更精确的 **Whaling**。\n  - **选项 C（Impersonation attack / 冒充攻击）**：属于泛化的社会工程学手段大类，不如 Whaling 精准。",
+      "en": "The correct answer is D (Whaling). Whaling is a specialized form of spear phishing aimed directly at high-profile targets such as senior company executives, often using urgent legal threats, subpoenas, or fictitious settlement demands to pressure the victim into responding.\n\n• Business email compromise (BEC, 😎 specifically centers on compromising or spoofing corporate/vendor email accounts to trick employees or finance teams into authorizing fraudulent wire transfers or invoice payments.\n• Because a senior executive is explicitly targeted and Whaling is available, Whaling is more precise than Spear phishing (A) or the broad Impersonation attack category (C)."
+    },
+    "mnemonic": {
+      "zh": "口诀：紧接上一题抓关键词——只要看到【senior executive / CEO / CFO（公司高管）】+【钓鱼邮件 (phishing attack)】，哪怕有 Spear phishing 或 BEC 干扰，果断秒选【鲸钓 (Whaling)】！",
+      "en": "Exam Tip: Personalized phishing attack targeting a senior company executive (often with legal threats) = Whaling."
+    }
+  },
+  {
+    "id": 267,
+    "type": "multiple",
+    "stem": {
+      "zh": "以下列出的哪些陈述描述了在途攻击（On-path attack / 中间人攻击）？（选择 3 项）",
+      "en": "Which of the statements listed below describe an on-path attack? (Select 3 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Attackers intercept and modify the packets sent between two communicating devices"
+      },
+      {
+        "key": "B",
+        "text": "Attackers must have physical access to the network infrastructure to execute an on-path attack"
+      },
+      {
+        "key": "C",
+        "text": "Attackers can impersonate one of the communicating parties to alter the communication"
+      },
+      {
+        "key": "D",
+        "text": "An on-path attack may succeed only if at least one of the communicating devices has been compromised"
+      },
+      {
+        "key": "E",
+        "text": "Attackers place themselves on the communication route between two devices"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "E"
+    ],
+    "explanation": {
+      "zh": "【考点：在途攻击（On-path attack，旧称中间人攻击 MitM）的核心特征】\n正确答案是 A、C、E[cite: 103]。\n\n• 为什么选 A、C、E：\n  1. **Attackers intercept and modify the packets sent between two communicating devices（拦截并篡改两个通信设备之间的数据包，选 A）**：攻击者在截获流量后不仅能窃听，还能实时修改传输中的数据包内容。\n  2. **Attackers can impersonate one of the communicating parties to alter the communication（冒充通信方之一以篡改通信，选 C）**：攻击者常分别向两端冒充对方（如向客户端冒充服务器、向服务器冒充客户端），从而双向中继并篡改通信。\n  3. **Attackers place themselves on the communication route between two devices（将自己插入两台设备的通信路径之间，选 E，您漏选的项）**：这正是“**在途（On-path）**”名字的字面定义——攻击者把自己安插在通信双方的数据传输路由正中间。\n\n• 为什么不选 Option D（只有至少一台通信设备被攻陷攻击才会成功，您错选的项）：\n  - **错误**！在途攻击（例如局域网内的 ARP 欺骗/毒化、伪造 Wi-Fi 热点 Evil Twin、DNS 欺骗或路由器劫持）完全可以在**通信链路层或网络层**直接实施，**根本不需要**事先入侵或攻陷通信双方的任意一台终端设备。\n\n• 为什么不选 Option B（攻击者必须拥有物理访问权限才能执行攻击）：\n  - **错误**！攻击者完全可以通过无线网络（邪恶双胞胎热点）或远程路由劫持、ARP 毒化等逻辑手段发起在途攻击，无需物理接触网络线缆或交换机。",
+      "en": "The correct answers are A, C, and E. In an on-path attack (formerly known as a man-in-the-middle/MitM attack), attackers:\n1. Intercept and modify packets exchanged between two communicating devices (A).\n2. Impersonate one or both communicating parties to alter the conversation (C).\n3. Position themselves directly along the communication route between the two devices (E).\n\n• An on-path attack does NOT require compromising either endpoint device first (ruling out D), nor does it require physical access to the network infrastructure (ruling out B)—techniques such as ARP poisoning, DNS spoofing, and rogue Wi-Fi access points can redirect traffic logically or wirelessly."
+    },
+    "mnemonic": {
+      "zh": "口诀：在途攻击（On-path = 旧称 MitM）抓三大动作——①【卡在路径中间 (place themselves on the route)】、②【冒充通信一方 (impersonate)】、③【拦截篡改数据包 (intercept and modify)】！既不需要物理接触，也不需要先攻破端点设备！",
+      "en": "Exam Tip: On-path attack = Position on route + Impersonate party + Intercept/modify packets (no physical access or compromised endpoint required)."
+    }
+  },
+  {
+    "id": 268,
+    "type": "multiple",
+    "stem": {
+      "zh": "以下哪些答案可以用来描述跨站脚本（XSS）攻击的特征？（选择 3 项）",
+      "en": "Which of the following answers can be used to describe the characteristics of an XSS attack? (Select 3 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "A user unknowingly submits a forged request to a trusted website"
+      },
+      {
+        "key": "B",
+        "text": "An attack that exploits the trust a website has in the user's web browser"
+      },
+      {
+        "key": "C",
+        "text": "The trusted website executes an action on behalf of the user without their consent"
+      },
+      {
+        "key": "D",
+        "text": "An attacker injects a malicious script into a trusted website"
+      },
+      {
+        "key": "E",
+        "text": "An attack that exploits the trust a user's web browser has in a website"
+      },
+      {
+        "key": "F",
+        "text": "The attacker’s script is executed in the user’s browser"
+      }
+    ],
+    "answer": [
+      "D",
+      "E",
+      "F"
+    ],
+    "explanation": {
+      "zh": "【考点：跨站脚本攻击（XSS）与跨站请求伪造（CSRF）核心原理对比】\n正确答案是 D、E、F[cite: 104]。\n\n• 为什么选 D、E、F（全部描述 XSS / Cross-Site Scripting**）：\n  1. **An attacker injects a malicious script into a trusted website（攻击者向受信任的网站注入恶意脚本，选 D，您漏选的项）**：XSS 的第一步就是把恶意脚本（如 JavaScript）注入到受信任网站的网页代码、评论区或 URL 参数中。\n  2. **An attack that exploits the trust a user's web browser has in a website（利用用户浏览器对网站的信任，选 E）**：浏览器因为信任该正规网站，所以毫不设防地把网页里夹带的恶意脚本也当作合法代码加载。\n  3. **The attacker’s script is executed in the user’s browser（攻击者的脚本在用户浏览器中执行，选 F）**：最终恶意脚本直接在受害者的浏览器端运行（例如窃取会话 Cookie 或重定向到钓鱼页）。\n\n• 为什么不选 Option B（利用网站对用户浏览器的信任，您错选的项）、Option A 和 Option C：\n  - **A、B、C 这三项正好全部是 CSRF（跨站请求伪造 / Cross-Site Request Forgery）的标准特征**！\n    - **CSRF 利用的是 **“网站对用户浏览器的信任”（Option B）**：诱导已登录用户在不知情下向受信任网站提交伪造请求（Option A），让受信任网站在未经用户同意的情况下以用户身份执行敏感操作（Option C，例如偷偷转账或改密码）。",
+      "en": "The correct answers are D, E, and F—all three define Cross-Site Scripting (XSS):\n1. An attacker injects a malicious script (such as JavaScript) into a trusted website (D).\n2. XSS exploits the trust that a user's web browser places in that website (E).\n3. The injected script executes directly inside the user's browser (F).\n\n• Options A, B, and C describe Cross-Site Request Forgery (CSRF), NOT XSS: CSRF exploits the trust a website has in the user's authenticated browser (B) so that the user unknowingly submits a forged request (A) and the website executes an unauthorized action on the user's behalf (C)."
+    },
+    "mnemonic": {
+      "zh": "口诀：XSS 和 CSRF 别搞反信任方向——【XSS】= 注入脚本进网站 -> 在【用户浏览器】里运行 -> 利用的是【浏览器对网站的信任 (browser trusts website)】；【CSRF】= 伪造请求 -> 让网站替你办事 -> 利用的是【网站对浏览器的信任 (website trusts browser)】！",
+      "en": "Exam Tip: XSS = Inject malicious script + Executes in user's browser + Exploits BROWSER's trust in a website | CSRF = Forged request + Exploits WEBSITE's trust in a user's browser."
+    }
   }
 ]
