@@ -9091,5 +9091,202 @@
       "zh": "口诀：XSS 和 CSRF 别搞反信任方向——【XSS】= 注入脚本进网站 -> 在【用户浏览器】里运行 -> 利用的是【浏览器对网站的信任 (browser trusts website)】；【CSRF】= 伪造请求 -> 让网站替你办事 -> 利用的是【网站对浏览器的信任 (website trusts browser)】！",
       "en": "Exam Tip: XSS = Inject malicious script + Executes in user's browser + Exploits BROWSER's trust in a website | CSRF = Forged request + Exploits WEBSITE's trust in a user's browser."
     }
+  },
+  {
+    "id": 269,
+    "type": "single",
+    "stem": {
+      "zh": "一名网络管理员正在使用资产清查报告（asset inventory report）来识别运行着存在近期已披露严重安全漏洞的 Web 服务器软件的系统。此任务属于管理哪种类型漏洞的示例？",
+      "en": "A network administrator is using an asset inventory report to identify systems running web server software with recently disclosed critical security flaws. This task is an example of managing which type of vulnerability?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Unpatched systems"
+      },
+      {
+        "key": "B",
+        "text": "Zero-day exploits"
+      },
+      {
+        "key": "C",
+        "text": "Non-compliant systems"
+      },
+      {
+        "key": "D",
+        "text": "Configuration drift"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": {
+      "zh": "【考点：漏洞管理类型辨析（未打补丁系统 Unpatched Systems vs. 零日漏洞 Zero-day Exploits）】\n正确答案是 A（Unpatched systems / 未打补丁的系统）[cite: 105]。\n\n• 为什么选 Unpatched systems（未打补丁的系统）：\n  - 题干的关键前提是“**近期已披露的严重安全漏洞（recently disclosed critical security flaws）**”。当漏洞已经被公开披露后，它就属于**已知漏洞**；管理员对照资产清查报告找出仍运行受影响软件版本的机器，核心目的就是识别并修补尚未更新修复补丁的 **未打补丁系统（Unpatched systems）**。\n\n• 为什么不选 Zero-day exploits（零日漏洞利用，您错选的项）：\n  - **零日漏洞（Zero-day）**指的是厂商和公众尚**不知情、尚未公开披露且暂无补丁可用**的未知漏洞。本题漏洞已经“近期披露（recently disclosed）”，不再属于未公开的零日漏洞范畴。\n\n• 为什么不选 Non-compliant systems 或 Configuration drift：\n  - **选项 C（Non-compliant systems / 不合规系统）**：指未能满足行业法规或组织安全策略标准（如 PCI-DSS、HIPAA、密码或加密策略要求）的系统。\n  - **选项 D（Configuration drift / 配置漂移）**：指系统配置因日常零散的手动修改或变更，逐渐偏离最初设定的标准安全基线的现象。",
+      "en": "The correct answer is A (Unpatched systems). Because the critical security flaw has already been 'recently disclosed,' it is a known vulnerability. Using an asset inventory report to locate systems still running affected web server software is a core step in identifying and remediating unpatched systems.\n\n• Zero-day exploits (B) target previously unknown vulnerabilities before public disclosure and before vendor patches exist.\n• Non-compliant systems (C) fail to meet regulatory or policy standards, and configuration drift (D) occurs when system settings gradually deviate from an approved baseline over time."
+    },
+    "mnemonic": {
+      "zh": "口诀：漏洞已经【公开披露 (recently disclosed)】+ 查资产清单找受影响机器 = 管的是【未打补丁系统 (Unpatched systems)】！还没公开、厂商都不知道且没补丁的才叫【零日漏洞 (Zero-day)】！",
+      "en": "Exam Tip: Recently disclosed critical flaw + checking asset inventory = Unpatched systems (Zero-day = undisclosed flaw with no patch yet)."
+    }
+  },
+  {
+    "id": 270,
+    "type": "multiple",
+    "stem": {
+      "zh": "以下列出的哪些步骤属于恶意软件清除流程中的“修复阶段（remediation phase）”？（选择 3 项）",
+      "en": "Which of the steps listed below are part of the remediation phase in the malware removal process? (Select 3 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Quarantining the infected system"
+      },
+      {
+        "key": "B",
+        "text": "Malware scanning and removal"
+      },
+      {
+        "key": "C",
+        "text": "Updating the anti-malware software"
+      },
+      {
+        "key": "D",
+        "text": "Disabling system restore points"
+      },
+      {
+        "key": "E",
+        "text": "Reimaging/reinstalling the system"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "E"
+    ],
+    "explanation": {
+      "zh": "【考点：CompTIA A+ 七步恶意软件清除流程——第 4 步“修复阶段（Remediate）”包含的具体动作】\n正确答案是 B、C、E[cite: 106]。\n\n• 为什么选 B、C、E（全部归入第 4 步 **Remediate infected systems / 修复受感染系统**）：\n  1. **Updating the anti-malware software（更新反恶意软件，选 C）**：扫描前必须先更新病毒库引擎，确保能识别最新威胁。\n  2. **Malware scanning and removal（恶意软件扫描与清除，选 B，您漏选的项）**：在安全模式或预安装环境中执行全面扫描并应用清除工具。\n  3. **Reimaging/reinstalling the system（重新镜像/重装系统，选 E）**：若恶意软件过于顽固无法彻底清除，则通过恢复干净镜像或重装系统完成彻底修复。\n\n• 为什么不选 Disabling system restore points（禁用系统还原点，您错选的项）和 Quarantining the infected system（隔离受感染系统）：\n  - 按照 CompTIA 官方 7 步标准流程，这两项是**进入第 4 步“修复阶段”之前的独立前置步骤**：\n    - **第 2 步**：隔离受感染系统（`Quarantining the infected system`，选项 A）\n    - **第 3 步**：在 Windows 中禁用系统还原（`Disabling system restore points`，选项 D）\n    - **第 4 步**：修复受感染系统（更新 -> 扫描清除 -> 必要时重装）",
+      "en": "The correct answers are B, C, and E. Under Step 4 (Remediate infected systems) of the CompTIA malware removal process, remediation encompasses:\n1. Updating anti-malware software and definitions (C).\n2. Scanning for and removing malware using Safe Mode or pre-installation tools (B).\n3. Reimaging or reinstalling the system if the infection cannot be reliably removed (E).\n\n• Quarantining the infected system (A) is Step 2, and disabling System Restore (D) is Step 3—both precede the remediation phase."
+    },
+    "mnemonic": {
+      "zh": "口诀：杀毒七步法背顺序——【1 查症状 -> 2 隔离 (Quarantine) -> 3 关还原 (Disable Restore) -> 4 修复 (更新 + 扫描清除 + 实在不行重装) -> 5 计划扫描更新 -> 6 重开还原建新点 -> 7 教育用户】！",
+      "en": "Exam Tip: Step 4 (Remediation) = Update anti-malware + Scan & remove + Reimage/reinstall (Quarantine = Step 2; Disable System Restore = Step 3)."
+    }
+  },
+  {
+    "id": 271,
+    "type": "single",
+    "stem": {
+      "zh": "在成功清除客户 Windows 电脑上的恶意软件后，技术人员接下来应执行哪一步以维持持续的系统防护？",
+      "en": "After successfully removing malware from a client’s Windows PC, which step should a technician perform next to maintain ongoing system protection?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Reimage the system"
+      },
+      {
+        "key": "B",
+        "text": "Create a restore point"
+      },
+      {
+        "key": "C",
+        "text": "Schedule scans and run updates"
+      },
+      {
+        "key": "D",
+        "text": "Educate the user"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：CompTIA A+ 七步恶意软件清除流程——第 4 步之后的紧接步骤（第 5 步）】\n正确答案是 C（Schedule scans and run updates / 计划定期扫描并运行更新）[cite: 107]。\n\n• 为什么选 Schedule scans and run updates：\n  - 题干明确说明“**在成功清除恶意软件后（即完成第 4 步修复后），接下来应执行哪一步以维持持续的系统防护**”。按照标准 7 步流程，第 4 步之后紧接的**第 5 步**就是**计划定期扫描并运行系统/安全更新（Schedule scans and run updates）**，通过自动化扫描和保持补丁最新来实现持续防护。\n\n• 为什么不选 Educate the user（教育最终用户，您错选的项）：\n  - **教育最终用户（Educate the user）**是整个流程的**最后一步（第 7 步）**，侧重于事后防范培训（如识别钓鱼邮件），而不是紧接第 4 步清除完成后用于自动化维持系统持续防护的技术步骤。\n\n• 为什么不选 Create a restore point 或 Reimage the system：\n  - **选项 B（Create a restore point / 创建系统还原点）**：属于**第 6 步**（需在第 5 步计划扫描并运行更新完成之后，再重新启用系统还原并创建干净还原点）。\n  - **选项 A（Reimage the system / 重新制作镜像重装）**：仅在恶意软件**无法清除**时使用，题干已说明成功清除了恶意软件。",
+      "en": "The correct answer is C (Schedule scans and run updates). In the CompTIA 7-step malware removal process, immediately following remediation/removal (Step 4) comes Step 5: Schedule scans and run updates to maintain ongoing system protection.\n\n• Educate the user (D) is Step 7 (the final step) rather than the immediate technical step after malware removal.\n• Re-enabling System Restore and creating a restore point (B) is Step 6, and reimaging (A) is only necessary when malware cannot be successfully removed."
+    },
+    "mnemonic": {
+      "zh": "口诀：清完病毒（第 4 步）紧接着的【第 5 步】是【计划扫描并运行更新 (Schedule scans and run updates)】！之后第 6 步才是【建新还原点】，最后第 7 步才是【教育用户 (Educate the user)】！",
+      "en": "Exam Tip: After malware removal (Step 4) -> Step 5: Schedule scans and run updates (Step 6 = Restore point; Step 7 = Educate user)."
+    }
+  },
+  {
+    "id": 272,
+    "type": "multiple",
+    "stem": {
+      "zh": "哪些 Microsoft Windows 功能提供静态数据加密（data-at-rest encryption）？（选择所有适用项）",
+      "en": "Which Microsoft Windows feature(s) provide(s) data-at-rest encryption? (Select all that apply)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "FDE"
+      },
+      {
+        "key": "B",
+        "text": "BitLocker"
+      },
+      {
+        "key": "C",
+        "text": "SED"
+      },
+      {
+        "key": "D",
+        "text": "BitLocker-To-Go"
+      },
+      {
+        "key": "E",
+        "text": "EFS"
+      }
+    ],
+    "answer": [
+      "B",
+      "D",
+      "E"
+    ],
+    "explanation": {
+      "zh": "【考点：Microsoft Windows 原生静态数据加密三大功能（BitLocker、BitLocker-To-Go、EFS）】\n正确答案是 B、D、E[cite: 108]。\n\n• 为什么选 B、D、E：\n  - 题干专门限定为 **Microsoft Windows 功能（Microsoft Windows feature(s)）**，Windows 系统原生内置以下三大静态数据加密（保护存储在磁盘上的数据）功能：\n    1. **BitLocker（选 B）**：微软内置的全盘加密功能，用于保护内置操作系统卷和固定数据驱动器。\n    2. **BitLocker-To-Go（选 D）**：BitLocker 的扩展功能，专门用于加密可移动存储设备（如 U 盘和移动硬盘）。\n    3. **EFS（Encrypting File System / 加密文件系统，选 E，您漏选的项）**：微软 Windows 在 NTFS 分区上内置的文件/文件夹级加密功能，允许用户单独加密特定文件或文件夹（保护静态文件不被其他用户读取）。\n\n• 为什么不选 FDE 或 SED：\n  - **选项 A（FDE / Full Disk Encryption，全盘加密）**：是通用的加密**概念/技术类别**，而不是某项具体的 Microsoft Windows 功能名称（BitLocker 才是微软对 FDE 的具体实现）。\n  - **选项 C（SED / Self-Encrypting Drive，自加密驱动器）**：是由硬盘/SSD 内部主控芯片实现的**硬件级加密技术**，而非 Windows 操作系统提供的软件功能。",
+      "en": "The correct answers are B (BitLocker), D (BitLocker-To-Go), and E (EFS). All three are built-in Microsoft Windows features providing data-at-rest encryption:\n1. BitLocker (B) encrypts internal OS and fixed data volumes.\n2. BitLocker-To-Go (D) encrypts removable drives such as USB flash drives and external hard drives.\n3. Encrypting File System (EFS, E) provides file- and folder-level encryption on NTFS volumes.\n\n• FDE (Full Disk Encryption, A) is a general encryption concept rather than a specific Windows feature name, and SED (Self-Encrypting Drive, C) is a hardware-based drive technology rather than a Windows OS feature."
+    },
+    "mnemonic": {
+      "zh": "口诀：问【Microsoft Windows 原生加密功能】，认准微软三件套——整盘用【BitLocker】、U 盘移动硬盘用【BitLocker-To-Go】、单个 NTFS 文件/文件夹用【EFS】！别选 FDE（通用概念）和 SED（硬件硬盘）！",
+      "en": "Exam Tip: Microsoft Windows data-at-rest encryption features (3) = BitLocker + BitLocker-To-Go + EFS (FDE = generic term; SED = hardware drive feature)."
+    }
+  },
+  {
+    "id": 273,
+    "type": "single",
+    "stem": {
+      "zh": "密码历史策略（password history policy）通常被设置为一个较高的值（例如 24 个密码），这是为了强制执行哪项主要安全考量？",
+      "en": "A password history policy is typically configured to a high value (e.g., 24 passwords) to enforce which primary security consideration?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Complexity"
+      },
+      {
+        "key": "B",
+        "text": "Expiration"
+      },
+      {
+        "key": "C",
+        "text": "Length"
+      },
+      {
+        "key": "D",
+        "text": "Uniqueness"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：Windows/Active Directory 密码策略各项参数的作用（密码历史 -> 唯一性 Uniqueness）】\n正确答案是 D（Uniqueness / 唯一性）[cite: 109]。\n\n• 为什么选 Uniqueness（唯一性）：\n  - 强制密码历史（Enforce password history）**策略用于记录用户最近使用过的旧密码数量（例如记住最近 24 个密码）。在修改密码时，系统会拒绝用户重复使用这 24 个旧密码中的任何一个，从而确保每次新密码的**唯一性（Uniqueness）**，防止用户靠反复轮换旧密码绕过安全要求。\n\n• 为什么不选 Expiration（过期期限，您错选的项）：\n  - **密码过期（Expiration）**是由 **最长密码使用期限（Maximum password age） 策略控制的（例如每 90 天强制改一次密），它只决定“多久必须更换密码”，并不阻止用户换回刚用过的旧密码。\n\n• 为什么不选 Complexity 或 Length：\n  - **选项 A（Complexity / 复杂性）**：由“密码必须符合复杂性要求”策略控制（要求包含大小写字母、数字和特殊符号）。\n  - **选项 C（Length / 长度）**：由“密码长度最小值（Minimum password length）”策略控制。",
+      "en": "The correct answer is D (Uniqueness). Configuring a high password history value (such as remembering the last 24 passwords) prevents users from reusing recent passwords, directly enforcing password uniqueness.\n\n• Expiration (B) is enforced by the maximum password age policy rather than password history.\n• Complexity (A) is controlled by complexity requirements (character types), and Length (C) is controlled by the minimum password length policy."
+    },
+    "mnemonic": {
+      "zh": "口诀：四大密码策略一一对应——记住最近 24 个旧密码不准复用【Password history】= 保【唯一性 (Uniqueness)】；最长使用期限【Max password age】= 管【过期 (Expiration)】；最小长度 = Length；字符组合 = Complexity！",
+      "en": "Exam Tip: Password history (e.g., 24 passwords) = Uniqueness (prevents reuse) | Max password age = Expiration."
+    }
   }
 ]
