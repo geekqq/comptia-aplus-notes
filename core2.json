@@ -9512,5 +9512,317 @@
       "zh": "口诀：移动设备【端点安全防威胁软件】三剑客——【防病毒 (Antivirus)】+【反恶意软件 (Anti-malware)】+【内容过滤器 (Content filters)】！密码管理器【Password managers】管密码，不算查杀拦截威胁的端点安全软件！",
       "en": "Exam Tip: Mobile endpoint security threat-protection apps (3) = Antivirus software + Anti-malware software + Content filters (exclude Password managers)."
     }
+  },
+  {
+    "id": 280,
+    "type": "single",
+    "stem": {
+      "zh": "一名移动设备安全管理员需要确保在原设备永久丢失后，用户的企业数据能够恢复到替换设备上。哪种解决方案提供此功能？",
+      "en": "A mobile device security administrator needs to ensure that a user's corporate data can be restored to a replacement device after the original device is permanently lost. Which solution provides this capability?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Configuration profiles"
+      },
+      {
+        "key": "B",
+        "text": "Device provisioning"
+      },
+      {
+        "key": "C",
+        "text": "Containerization"
+      },
+      {
+        "key": "D",
+        "text": "Remote backup applications"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：移动设备企业数据备份与丢失恢复（Remote Backup Applications）】\n正确答案是 D（Remote backup applications / 远程备份应用程序）[cite: 116]。\n\n• 为什么选 Remote backup applications（远程备份应用程序）：\n  - 远程备份应用会将用户的企业数据定期同步或备份到安全的远程云端或公司服务器。一旦原设备永久丢失或损坏，管理员或用户可以直接在新替换设备（Replacement device）上登录并完整恢复这些企业数据。\n\n• 为什么不选 Configuration profiles（配置文件，您错选的项）：\n  - **配置文件**主要用于通过 MDM 向设备统一下发策略与参数设置（如 Wi-Fi、VPN、邮件账户、密码策略和功能限制），它本身**不负责**备份和恢复用户保存的企业业务数据。\n\n• 为什么不选 Device provisioning 或 Containerization：\n  - **选项 B（Device provisioning / 设备预置）**：指新设备启用时的自动化初始化、注册和软件部署流程，不包含历史数据备份恢复。\n  - **选项 C（Containerization / 容器化）**：用于在单台设备内部逻辑隔离企业数据与个人数据以防泄露，但原设备一旦永久丢失，仅靠本地容器无法把数据还原到新设备上。",
+      "en": "The correct answer is D (Remote backup applications). Remote backup applications regularly copy corporate data to remote cloud or enterprise servers, enabling full restoration onto a replacement device if the original device is permanently lost or destroyed.\n\n• Configuration profiles (A) push device settings and security policies (such as Wi-Fi, VPN, and passcode rules) via MDM rather than backing up user data.\n• Device provisioning (B) automates initial setup and enrollment of new devices, and containerization (C) separates corporate and personal data on a device without providing off-device backup recovery."
+    },
+    "mnemonic": {
+      "zh": "口诀：设备永久丢了要把企业数据【恢复到新设备 (restored to a replacement device)】，靠的一定是【远程备份应用 (Remote backup applications)】！配置文件只管下发策略参数！",
+      "en": "Exam Tip: Restoring corporate data to a replacement device after permanent loss = Remote backup applications (Configuration profiles only push settings/policies)."
+    }
+  },
+  {
+    "id": 281,
+    "type": "multiple",
+    "stem": {
+      "zh": "与 BYOD（自带设备）策略相比，企业自有（Corporate-owned）移动设备部署模式在组织和管理上有哪些优势？（选择 3 项）",
+      "en": "What are the organizational and administrative advantages of a corporate-owned mobile device deployment model over a BYOD policy? (Select 3 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Full administrative control over the entire device"
+      },
+      {
+        "key": "B",
+        "text": "Separation of personal and corporate data via containerization"
+      },
+      {
+        "key": "C",
+        "text": "Less restrictive usage policies for non-work activities"
+      },
+      {
+        "key": "D",
+        "text": "Standardization of hardware, software, and configuration"
+      },
+      {
+        "key": "E",
+        "text": "Centralized device policy enforcement through MDM"
+      }
+    ],
+    "answer": [
+      "A",
+      "D",
+      "E"
+    ],
+    "explanation": {
+      "zh": "【考点：企业自有设备（Corporate-owned）相对 BYOD 的管理优势】\n正确答案是 A、D、E[cite: 117]。\n\n• 为什么选 A、D、E：\n  1. Full administrative control over the entire device（对整台设备拥有完全的管理控制权，选 A，您漏选的项）**：因为设备产权归公司所有，IT 部门可以直接管控整台设备（含整机远程擦除、禁止安装特定应用等），无需像 BYOD 那样顾虑员工个人隐私边界。\n  2. **Standardization of hardware, software, and configuration（硬件、软件和配置的标准化，选 D，您漏选的项）**：公司可以统一采购相同型号与系统版本的设备并套用标准配置，显著降低兼容性问题与日常 IT 运维排障成本。\n  3. **Centralized device policy enforcement through MDM（通过 MDM 集中强制执行设备策略，选 E）**：可以借助 MDM（移动设备管理）平台对全公司配发设备进行统一策略下发、合规审计和强制更新。\n\n• 为什么不选 Option B（通过容器化隔离个人和企业数据，您错选的项）：\n  - **容器化隔离**主要是 **BYOD**（或允许公私混用的 COPE）模式下，为了在员工个人手机上同时保护企业机密与员工个人隐私而采取的折中手段，不是企业自有（Corporate-owned）模式相对于 BYOD 的固有优势。\n\n• 为什么不选 Option C（对非工作活动实施限制更少的使用策略，您错选的项）：\n  - 恰好说反了！**BYOD 因为属于员工私人设备，非工作活动限制更少；**企业自有设备**出于安全与合规考量，对非工作用途通常限制得**更严格**。",
+      "en": "The correct answers are A, D, and E. Because the organization owns the hardware in a corporate-owned deployment model, IT gains:\n1. Full administrative control over the entire device (A).\n2. Standardization of hardware models, software versions, and configurations (D), simplifying support and security.\n3. Centralized device policy enforcement through MDM (E).\n\n• Containerization separating personal and corporate data (B) is primarily a workaround used in BYOD (or COPE) models to protect employee privacy on personal hardware rather than a unique advantage of corporate-owned models.\n• Less restrictive non-work usage policies (C) describe personal BYOD devices, not corporate-owned devices (which typically enforce stricter controls)."
+    },
+    "mnemonic": {
+      "zh": "口诀：公司发手机（Corporate-owned）三大管理爽点——【整机全控制 (Full control)】+【软硬件标准化 (Standardization)】+【MDM 集中强管 (Centralized MDM)】！容器隔离和宽松私用是 BYOD 的特征！",
+      "en": "Exam Tip: Corporate-owned advantages over BYOD = Full control + Standardization + Centralized MDM policy enforcement."
+    }
+  },
+  {
+    "id": 282,
+    "type": "single",
+    "stem": {
+      "zh": "哪种数据净化（sanitization）方法能够安全清除存储设备上的所有可恢复信息，同时保持设备仍可正常供未来使用？",
+      "en": "Which data sanitization method securely removes all recoverable information from a storage device while keeping the device operational for future use?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Standard format"
+      },
+      {
+        "key": "B",
+        "text": "Degaussing"
+      },
+      {
+        "key": "C",
+        "text": "Low-level format"
+      },
+      {
+        "key": "D",
+        "text": "Erasing/wiping"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：数据净化方法对比（擦除/覆写 Erasing/wiping vs. 消磁 / 低格 / 标准格式化）】\n正确答案是 D（Erasing/wiping / 擦除或覆写）[cite: 118]。\n\n• 为什么选 Erasing/wiping（擦除/覆写）：\n  - **擦除/覆写（Erasing/wiping）**使用专用工具向存储设备的所有可用空间重复写入零或随机二进制数据（覆写原有数据痕迹），从而**彻底消除所有可恢复信息**，且不会损坏硬件物理结构，使设备可以安全地**继续保持正常使用（operational for future use）**或重新分配。\n\n• 为什么不选 Low-level format（低级格式化，您错选的项）：\n  - **低级格式化**用于重新初始化驱动器的物理扇区结构并使其回到类似出厂状态（紧接着的下一题就是该定义），并非专门用于彻底覆写销毁敏感数据痕迹的数据净化标准术语。\n\n• 为什么不选 Standard format 或 Degaussing：\n  - **选项 A（Standard format / 标准格式化）**：只建立新的文件系统索引结构，旧数据仍留在盘片上且极易被恢复工具还原（见第 284 题）。\n  - **选项 B（Degaussing / 消磁）**：使用强磁场清除磁性介质上的数据，会同时摧毁机械硬盘的底层伺服定位信息，导致设备**永久报废无法继续使用**（且对 SSD 无效）。",
+      "en": "The correct answer is D (Erasing/wiping). Erasing or wiping overwrites storage sectors with zeros or random patterns so previous data cannot be recovered, while keeping the drive completely intact and operational for reuse or redeployment.\n\n• Low-level format (C) reinitializes a drive's physical sector layout to a factory-like state rather than serving as the standard data-sanitization overwriting method.\n• Standard format (A) leaves existing data intact and recoverable, and degaussing (B) destroys magnetic servo tracks on hard drives, rendering the device unusable."
+    },
+    "mnemonic": {
+      "zh": "口诀：三兄弟别混——彻底抹除数据防恢复+【硬盘还要继续用】选【Erasing/wiping（擦除/覆写）】；强磁场销毁会导致硬盘报废选【Degaussing（消磁）】；重建物理扇区回出厂状态选【Low-level format（低格）】！",
+      "en": "Exam Tip: Remove all recoverable data + keep device operational = Erasing/wiping (Degaussing renders HDDs unusable)."
+    }
+  },
+  {
+    "id": 283,
+    "type": "single",
+    "stem": {
+      "zh": "以下列出的哪个答案指的是重新初始化驱动器的物理扇区结构并将设备恢复到类似出厂状态，以便重新安装或改变用途的过程？",
+      "en": "Which of the answers listed below refers to a process that reinitializes the physical sector structure of a drive and returns the device to a factory-like state, preparing it for reinstallation or repurposing?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Low-level format"
+      },
+      {
+        "key": "B",
+        "text": "Erasing/wiping"
+      },
+      {
+        "key": "C",
+        "text": "Full format"
+      },
+      {
+        "key": "D",
+        "text": "Standard format"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": {
+      "zh": "【考点：驱动器低级格式化（Low-level Format）的核心定义】\n正确答案是 A（Low-level format / 低级格式化）[cite: 118]。\n\n• 为什么选 Low-level format（低级格式化）：\n  - 题干的标志性关键词是“**重新初始化驱动器的物理扇区结构（reinitializes the physical sector structure）**”以及“**恢复到类似出厂状态（returns the device to a factory-like state）**”。在 CompTIA A+ 考纲的格式化分类中，只有 Low-level format（低级格式化） 对应直接在物理底层重建磁道/扇区结构的操作。\n\n• 为什么不选 Full format（完全格式化，您错选的项）：\n  - **完全格式化（Full format）**属于逻辑层面的高级格式化：它会重建文件系统、扫描坏扇区并在现代 Windows 中执行清零覆写，但**不会重新初始化驱动器的底层物理扇区结构**。\n\n• 为什么不选 Erasing/wiping 或 Standard format：\n  - **选项 B（Erasing/wiping / 擦除覆写）**：专注于通过覆写数据让旧文件无法恢复，不负责重新划分物理扇区结构。\n  - **选项 D（Standard format / 标准格式化）**：仅快速写入新的逻辑文件系统目录表，保留原有底层数据与物理结构。",
+      "en": "The correct answer is A (Low-level format). Low-level formatting is defined as the process that reinitializes a drive's physical sector structure and returns it to a factory-like baseline prior to partitioning, reinstallation, or repurposing.\n\n• Full format (C) operates at the logical level to build a file system, check for bad sectors, and zero-fill partitions (on modern Windows), but it does not rebuild the underlying physical sector structure.\n• Erasing/wiping (B) overwrites user data for sanitization, and standard format (D) merely applies a new logical file system structure."
+    },
+    "mnemonic": {
+      "zh": "口诀：抓题眼【physical sector structure（物理扇区结构）+ factory-like state（出厂状态）】，直接秒选【低级格式化 (Low-level format)】！Full format 和 Standard format 都只管逻辑文件系统层！",
+      "en": "Exam Tip: Reinitialize physical sector structure + factory-like state = Low-level format."
+    }
+  },
+  {
+    "id": 284,
+    "type": "single",
+    "stem": {
+      "zh": "哪种格式化类型会为存储设备应用新的文件系统结构，但使现有数据保持完整且易于通过数据恢复工具找回？",
+      "en": "Which formatting type applies a new file system structure to a storage device, leaving the existing data intact and easily recoverable by data recovery tools?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Standard format"
+      },
+      {
+        "key": "B",
+        "text": "Full format"
+      },
+      {
+        "key": "C",
+        "text": "Erasing/wiping"
+      },
+      {
+        "key": "D",
+        "text": "Low-level format"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": {
+      "zh": "【考点：标准/快速格式化（Standard Format）的数据残留特性】\n正确答案是 A（Standard format / 标准格式化）[cite: 119]。\n\n• 为什么选 Standard format（标准格式化）：\n  - **标准格式化**（又称快速格式化 / Quick format）仅仅在磁盘上重新写入一份新的文件系统索引表/结构（如 NTFS 或 FAT32 元数据），告诉操作系统“所有空间现已空闲可写”。它**不会覆写或擦除旧数据的实际字节内容**，因此原有数据依然完整保留在磁盘上，非常容易被数据恢复软件找回。\n\n• 为什么不选 Low-level format（低级格式化，您错选的项）：\n  - **低级格式化**用于重置物理扇区结构（如上一题所述），并非只重建文件系统而保留原有文件数据的快速操作。\n\n• 为什么不选 Full format 或 Erasing/wiping：\n  - **选项 B（Full format / 完全格式化）**：会扫描坏扇区，并且在现代 Windows 系统中会向整个卷写入零，不再使旧数据“轻松恢复”。\n  - **选项 C（Erasing/wiping / 擦除覆写）**：专门用于彻底销毁可恢复数据，结果正好与题干相反。",
+      "en": "The correct answer is A (Standard format). A standard (quick) format writes a fresh file system table so the OS treats disk space as available without overwriting the actual underlying data blocks, leaving existing data intact and easily recoverable by data recovery utilities.\n\n• Low-level format (D) reinitializes physical sector structures rather than simply replacing logical file system tables.\n• Full format (B) scans for bad sectors and writes zeros on modern Windows versions, and erasing/wiping (C) specifically prevents data recovery."
+    },
+    "mnemonic": {
+      "zh": "口诀：连续三道格式化题一次理清——①【留旧数据易恢复 + 只建新文件系统】= Standard format（标准格式化）；②【安全清数据 + 还能用】= Erasing/wiping；③【重建物理扇区回出厂】= Low-level format！",
+      "en": "Exam Tip: New file system + leaves data intact & easily recoverable = Standard format."
+    }
+  },
+  {
+    "id": 285,
+    "type": "multiple",
+    "stem": {
+      "zh": "以下哪些是 SOHO 路由器上 IP 过滤（IP filtering）功能的直接应用场景？（选择 2 项）",
+      "en": "Which of the following are direct use cases for IP filtering on a SOHO router? (Select 2 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Blocking websites containing inappropriate content"
+      },
+      {
+        "key": "B",
+        "text": "Allowing only specific internal devices to access the internet"
+      },
+      {
+        "key": "C",
+        "text": "Preventing users from downloading and installing unauthorized applications"
+      },
+      {
+        "key": "D",
+        "text": "Allowing external hosts to connect to a specific internal service"
+      },
+      {
+        "key": "E",
+        "text": "Blocking traffic from specific external IP addresses"
+      }
+    ],
+    "answer": [
+      "B",
+      "E"
+    ],
+    "explanation": {
+      "zh": "【考点：SOHO 路由器 IP 过滤（IP Filtering）的直接用途】\n正确答案是 B、E[cite: 120]。\n\n• 为什么选 B、E：\n  - **IP 过滤**直接基于数据包的**源 IP 地址或目的 IP 地址**来决定允许（Allow）或拦截（Block）流量：\n    1. **Allowing only specific internal devices to access the internet（仅允许特定内部设备访问互联网，选 B，您漏选的项）**：通过控制内部源 IP 白名单，直接决定局域网内哪些设备能出网。\n    2. **Blocking traffic from specific external IP addresses（拦截来自特定外部 IP 地址的流量，选 E）**：通过外部 IP 黑名单规则，直接拒收可疑或不需要的公网 IP 流量。\n\n• 为什么不选 Option A（屏蔽包含不当内容的网站，您错选的项）：\n  - 根据网页“**内容是否不当（inappropriate content）**”进行屏蔽，属于**内容过滤 / 家长控制（Content filtering / Parental controls）**功能（按域名分类或应用层内容检查），而不是单纯基于 IP 地址规则的 IP 过滤。\n\n• 为什么不选 Option C 或 Option D：\n  - **选项 C（防止用户下载和安装未授权应用程序）**：属于终端操作系统权限控制或应用白名单/MDM 管理功能，而非 SOHO 路由器 IP 过滤。\n  - **选项 D（允许外部主机连接到特定的内部服务）**：描述的是**端口转发（Port forwarding）**的功能，而不是 IP 过滤。",
+      "en": "The correct answers are B and E. IP filtering evaluates packet source and destination IP addresses directly to permit or deny traffic—either restricting outbound internet access to specific internal device IP addresses (B) or blocking inbound traffic from specific external IP addresses (E).\n\n• Blocking inappropriate websites (A) is handled by content filtering/parental controls (URL and category inspection) rather than raw IP filtering.\n• Preventing unauthorized application installs (C) is an endpoint/OS management task, and exposing an internal service to external hosts (D) describes port forwarding."
+    },
+    "mnemonic": {
+      "zh": "口诀：SOHO【IP 过滤】只认 IP 地址——①管内网【指定内部设备才能上网】；②管外网【屏蔽指定外部 IP 流量】！拦不良网站叫内容过滤，开外网连内网服务叫端口转发！",
+      "en": "Exam Tip: SOHO IP filtering = Allowing specific internal device IPs online + Blocking specific external IPs (inappropriate websites = content filtering; internal service exposure = port forwarding)."
+    }
+  },
+  {
+    "id": 286,
+    "type": "multiple",
+    "stem": {
+      "zh": "以下哪些是在 SOHO 路由器上保持禁用 UPnP（通用即插即用）的有效原因？（选择 2 项）",
+      "en": "Which of the following are valid reasons to leave UPnP disabled on a SOHO router? (Select 2 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "To reduce the risk of external access to internal devices"
+      },
+      {
+        "key": "B",
+        "text": "To minimize the chance of a successful port scanning attack"
+      },
+      {
+        "key": "C",
+        "text": "To prevent the router from broadcasting its external WAN IP address"
+      },
+      {
+        "key": "D",
+        "text": "To reduce the number of connected clients on the network"
+      },
+      {
+        "key": "E",
+        "text": "To prevent automatic port forwarding by unknown applications"
+      }
+    ],
+    "answer": [
+      "A",
+      "E"
+    ],
+    "explanation": {
+      "zh": "【考点：SOHO 路由器禁用 UPnP 的安全原因（防自动端口转发与外部访问）】\n正确答案是 A、E[cite: 121]。\n\n• 为什么选 A、E：\n  1. **To prevent automatic port forwarding by unknown applications（防止未知应用程序自动配置端口转发，选 E，您漏选的项）**：**UPnP（Universal Plug and Play）**允许内网中的软件或设备（包括潜伏的木马或恶意程序）**无需任何身份验证或人工确认**就自动在路由器上添加端口转发规则。禁用 UPnP 从根源上阻断了这一危险行为。\n  2. **To reduce the risk of external access to internal devices（降低外部访问内部设备的风险，选 A）**：阻止未知应用擅自把内网端口暴露到公网后，外部攻击者趁虚而入直接访问内网设备的风险也随之大幅降低。\n\n• 为什么不选 Option B（尽量减少端口扫描攻击成功的机会，您错选的项）：\n  - 攻击者是否发起端口扫描取决于公网探测行为，而防端口扫描主要依靠防火墙策略与关闭不必要的响应服务；相比之下，UPnP 最核心且直接的安全隐患是**“未知应用自动开端口转发”**从而**“导致外部可访问内网设备”**（即 E 与 A）。\n\n• 为什么不选 Option C 或 Option D：\n  - **选项 C（防止路由器广播外网 WAN IP）**：UPnP 并不向外网广播路由器的公网 WAN IP 地址。\n  - **选项 D（减少网络上连接的客户端数量）**：UPnP 与限制局域网接入设备数量毫无关系。",
+      "en": "The correct answers are A and E. UPnP allows internal devices and applications—including potentially malicious software—to dynamically create port-forwarding rules on a router without authentication or user approval. Leaving UPnP disabled prevents unknown applications from automatically forwarding ports (E) and directly reduces the risk of unauthorized external access to internal devices (A).\n\n• Port scanning (B) is an external reconnaissance technique mitigated primarily by firewall rules rather than the core mechanism of disabling UPnP.\n• UPnP does not broadcast the router's WAN IP address to the Internet (C) or control the number of connected clients (D)."
+    },
+    "mnemonic": {
+      "zh": "口诀：禁用路由器【UPnP】就是堵住两大直接漏洞——①防止未知程序【自动端口转发 (automatic port forwarding)】；②降低【外部直接访问内网设备】的风险！",
+      "en": "Exam Tip: Disable UPnP on SOHO router = Prevent automatic port forwarding by unknown apps + Reduce risk of external access to internal devices."
+    }
+  },
+  {
+    "id": 287,
+    "type": "single",
+    "stem": {
+      "zh": "一名技术人员正在为一台新的 SOHO 无线路由器配置加密设置，希望确保无线通信达到尽可能高的安全级别。应选择以下哪个选项？",
+      "en": "A technician is configuring encryption settings on a new SOHO wireless router and wants to ensure the strongest possible security levels for wireless communications. Which option should be selected?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "WPA-TKIP"
+      },
+      {
+        "key": "B",
+        "text": "WPA2-AES"
+      },
+      {
+        "key": "C",
+        "text": "WPA3-SAE"
+      },
+      {
+        "key": "D",
+        "text": "WPA3-Enterprise"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：SOHO 无线路由器最强加密协议选择（WPA3-SAE vs. WPA3-Enterprise）】\n正确答案是 C（WPA3-SAE）[cite: 122]。\n\n• 为什么选 WPA3-SAE（对等实体同时认证 / Simultaneous Authentication of Equals）：\n  - 题干明确限定设备为 **new SOHO wireless router（新型小型办公室/家庭无线路由器）**。**WPA3-SAE**（即 WPA3 个人版 / WPA3-Personal）取代了旧的 WPA2-PSK 四次握手，能够有效抵御离线字典暴力破解攻击并提供前向保密（Forward secrecy），且**无需额外搭建认证服务器**，正是现代 SOHO 无线路由器上支持的最强无线加密标准。\n\n• 为什么不选 WPA3-Enterprise（您错选的项）：\n  - **WPA3-Enterprise（企业版）**虽然提供了最高级别的企业身份验证框架（如 192 位安全套件），但它**需要配套部署独立的 802.1X / RADIUS 认证服务器基础设施**，面向的是大型企业网络，而不是典型的 SOHO（家庭/小型办公）无线路由器场景。\n\n• 为什么不选 WPA2-AES 或 WPA-TKIP：\n  - **选项 B（WPA2-AES）**：虽仍较安全且兼容性好，但安全强度不及更现代的 **WPA3-SAE**。\n  - **选项 A（WPA-TKIP）**：基于存在严重漏洞的老旧 RC4 加密算法，早已淘汰不安全。",
+      "en": "The correct answer is C (WPA3-SAE). For a new SOHO wireless router, WPA3-SAE (Simultaneous Authentication of Equals, used in WPA3-Personal) provides the strongest practical security without requiring external authentication infrastructure, defending against offline dictionary attacks and adding forward secrecy.\n\n• WPA3-Enterprise (D) requires an external 802.1X/RADIUS authentication server and enterprise identity infrastructure, which is outside typical SOHO wireless router deployments.\n• WPA2-AES (B) is older and less resilient than WPA3-SAE, and WPA-TKIP (A) is obsolete and insecure."
+    },
+    "mnemonic": {
+      "zh": "口诀：看清场景【SOHO wireless router（家用/小微无线路由）】没有 RADIUS 服务器，最强加密直接选【WPA3-SAE（个人版）】！别被企业级的 WPA3-Enterprise 骗了！",
+      "en": "Exam Tip: Strongest encryption on a SOHO wireless router = WPA3-SAE (WPA3-Enterprise requires a RADIUS/802.1X server)."
+    }
   }
 ]
