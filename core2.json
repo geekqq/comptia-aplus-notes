@@ -9824,5 +9824,195 @@
       "zh": "口诀：看清场景【SOHO wireless router（家用/小微无线路由）】没有 RADIUS 服务器，最强加密直接选【WPA3-SAE（个人版）】！别被企业级的 WPA3-Enterprise 骗了！",
       "en": "Exam Tip: Strongest encryption on a SOHO wireless router = WPA3-SAE (WPA3-Enterprise requires a RADIUS/802.1X server)."
     }
+  },
+  {
+    "id": 288,
+    "type": "single",
+    "stem": {
+      "zh": "一名用户报告称，在共享工作站上访问某个网站时，系统会自动登录到上一位用户的账户。执行哪项浏览器维护任务可以防止此问题再次发生？",
+      "en": "A user reports that a website automatically signs in under a previous user’s account on a shared workstation. Which browser maintenance task will prevent this issue from recurring?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Clear autofill form data"
+      },
+      {
+        "key": "B",
+        "text": "Clear browsing data"
+      },
+      {
+        "key": "C",
+        "text": "Clear saved passwords"
+      },
+      {
+        "key": "D",
+        "text": "Clear the browser cache"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "zh": "【考点：浏览器缓存（Cache）与浏览数据（Browsing data / Cookies 会话）的区别】\n正确答案是 B（Clear browsing data / 清除浏览数据）[cite: 123]。\n\n• 为什么选 Clear browsing data（清除浏览数据）：\n  - 网站之所以在打开时“自动保持上一位用户的登录状态”，靠的是保存在浏览器中的 **Cookies 和会话令牌（Session tokens）**。清除浏览数据（Clear browsing data）涵盖历史记录、Cookies 及站点会话数据，能够彻底注销残留的自动登录会话。\n\n• 为什么不选 Clear the browser cache（清除浏览器缓存，您错选的项）：\n  - **浏览器缓存（Cache）**只存储网页的图片、CSS 样式表、JavaScript 脚本等静态资源，用于加快再次访问时的加载速度。仅清除缓存**不会删除 Cookies 或登录会话信息**，因此无法解决自动登录到他人账户的问题。\n\n• 为什么不选 Clear autofill form data 或 Clear saved passwords：\n  - **选项 A（清除自动填充表单数据）**：只清除姓名、地址、邮箱等曾经填过的表单文本建议，与活动登录会话无关。\n  - **选项 C（清除已保存的密码）**：仅删除浏览器密码管理器里保存的账密记录；只要残留的认证 Cookie 未清除，网站仍会自动登录到上一个活跃会话。",
+      "en": "The correct answer is B (Clear browsing data). Websites maintain automatic logins using session cookies and site data stored inside browsing data. Clearing browsing data removes those cookies and session identifiers so subsequent users on a shared workstation are not signed into the previous user's account.\n\n• Clearing the browser cache (D) only removes static cached files (images, stylesheets, scripts) used to speed up page loads; it does not delete authentication cookies or active sessions.\n• Clearing autofill form data (A) only deletes saved form inputs, and clearing saved passwords (C) removes stored credentials without terminating an active cookie-based session."
+    },
+    "mnemonic": {
+      "zh": "口诀：网页【自动登录他人账号 (automatically signs in)】是 Cookie 作祟！只清缓存【Cache】清不掉 Cookie，必须选范围包含 Cookie 的【清除浏览数据 (Clear browsing data)】！",
+      "en": "Exam Tip: Automatic login to previous user's account = cookies -> Clear browsing data (cache only holds static page assets)."
+    }
+  },
+  {
+    "id": 289,
+    "type": "multiple",
+    "stem": {
+      "zh": "安全 DNS（Secure DNS）实现使用哪些协议来加密和保护 DNS 查询？（选择 2 项）",
+      "en": "Which protocols are used by Secure DNS implementations to encrypt and protect DNS queries? (Select 2 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "IPsec"
+      },
+      {
+        "key": "B",
+        "text": "TLS"
+      },
+      {
+        "key": "C",
+        "text": "SFTP"
+      },
+      {
+        "key": "D",
+        "text": "VPN"
+      },
+      {
+        "key": "E",
+        "text": "HTTPS"
+      }
+    ],
+    "answer": [
+      "B",
+      "E"
+    ],
+    "explanation": {
+      "zh": "【考点：安全 DNS（Secure DNS）的两大加密协议——DoT 与 DoH】\n正确答案是 B、E[cite: 124]。\n\n• 为什么选 TLS 和 HTTPS：\n  - 传统 DNS 查询（UDP/TCP 53 端口）是明文传输的。现代 Secure DNS（安全 DNS） 主要通过以下两种加密协议标准来保护 DNS 查询免受窃听和篡改：\n    1. DNS over TLS（DoT，选 B）**：使用 **TLS 协议封装加密 DNS 流量（默认使用 TCP 853 端口）。\n    2. DNS over HTTPS（DoH，选 E）**：将 DNS 查询封装在 **HTTPS 加密流量中传输（默认使用 TCP 443 端口，易于穿透防火墙且与普通网页流量混在一起）。\n\n• 为什么不选 IPsec 和 VPN（您错选的项）：\n  - **IPsec（选项 A）**和 **VPN（选项 D）**是用于在网络层建立整条加密隧道以保护所有 IP 流量的通用安全方案，并非专门定义安全 DNS（Secure DNS）查询加密的协议标准。\n\n• 为什么不选 SFTP：\n  - **选项 C（SFTP）**：是基于 SSH 的安全文件传输协议（端口 22），专门用于加密传输文件，与 DNS 域名解析无关。",
+      "en": "The correct answers are B (TLS) and E (HTTPS). Modern Secure DNS implementations encrypt DNS queries using two standard protocols: DNS over TLS (DoT, port 853) and DNS over HTTPS (DoH, port 443).\n\n• IPsec (A) and VPN (D) tunnel general IP traffic at the network layer rather than being the specific Secure DNS encryption protocols.\n• SFTP (C) is a secure file transfer protocol over SSH (port 22), unrelated to DNS queries."
+    },
+    "mnemonic": {
+      "zh": "口诀：记住安全 DNS 双雄——【DoT（DNS over TLS）】+【DoH（DNS over HTTPS）】，协议直接认准【TLS】和【HTTPS】！IPsec/VPN 是建隧道，不叫 Secure DNS 协议！",
+      "en": "Exam Tip: Secure DNS protocols = TLS (DoT, TCP 853) + HTTPS (DoH, TCP 443)."
+    }
+  },
+  {
+    "id": 290,
+    "type": "single",
+    "stem": {
+      "zh": "哪项 Web 浏览器功能有助于防止 ISP（互联网服务提供商）和其他中间人查看用户正在访问哪些网站？",
+      "en": "Which web browser feature helps prevent ISPs and other intermediaries from viewing which websites are being accessed?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Proxy settings"
+      },
+      {
+        "key": "B",
+        "text": "Private-browsing mode"
+      },
+      {
+        "key": "C",
+        "text": "Do Not Track setting"
+      },
+      {
+        "key": "D",
+        "text": "Secure DNS"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：浏览器隐私功能——防止 ISP 查看访问网站（Secure DNS vs. 代理/无痕模式）】\n正确答案是 D（Secure DNS / 安全 DNS）[cite: 125]。\n\n• 为什么选 Secure DNS（安全 DNS）：\n  - 在普通浏览器设置下，即使访问的是 HTTPS 网站，初始域名解析（DNS 查询）依然可能是**明文**发送的，因此 ISP 或链路上的中间设备能够轻松看到你查询并访问了哪些域名。浏览器内置的 Secure DNS（DoH / DoT） 会加密 DNS 查询流量，从而有效防止 ISP 和其他中间人窥探你正在访问哪些网站。\n\n• 为什么不选 Proxy settings（代理设置，您错选的项）：\n  - 普通 **Proxy（代理服务器）**的作用是替客户端转发请求（主要用于向目标网站隐藏客户端真实 IP、缓存网页或做访问控制）。代理服务器本身就是**中间人**，若未额外配置加密隧道，流量和 DNS 请求依然可能对中间链路或代理方可见；针对“防 ISP 窥探域名查询”的浏览器隐私功能，精准答案是 **Secure DNS**。\n\n• 为什么不选 Private-browsing mode 或 Do Not Track setting：\n  - **选项 B（无痕/隐私浏览模式）**：仅阻止浏览器在**本地设备**上保存浏览历史、Cookies 和表单记录，完全**无法**隐藏网络流量，ISP 依然能看到所有访问记录。\n  - **选项 C（请勿追踪 Do Not Track）**：只是在 HTTP 请求头里礼貌性地发送一个“请别追踪我”的标记，没有任何加密效果，且网站完全可以忽略。",
+      "en": "The correct answer is D (Secure DNS). Standard DNS queries travel in plaintext, allowing ISPs and network intermediaries to see which domains a user looks up. Secure DNS (DoH/DoT) in the browser encrypts those DNS queries so ISPs and eavesdroppers cannot view the websites being queried.\n\n• Proxy settings (A) route traffic through an intermediary server (which can itself see requests and typically hides your IP from destination sites rather than serving as the browser's encrypted DNS lookup privacy feature).\n• Private-browsing mode (B) only stops local storage of history and cookies on your device—ISPs can still monitor traffic—and Do Not Track (C) merely sends an optional HTTP header that websites can ignore."
+    },
+    "mnemonic": {
+      "zh": "口诀：跟上一题联动记——防【ISP 和中间人】偷看你访问了哪个网站，浏览器靠【Secure DNS】加密域名查询！无痕模式只瞒本机不瞒 ISP；DNT 只是君子协定！",
+      "en": "Exam Tip: Prevent ISPs/intermediaries from viewing visited websites = Secure DNS (Private mode only hides data locally; DNT is a voluntary header)."
+    }
+  },
+  {
+    "id": 291,
+    "type": "single",
+    "stem": {
+      "zh": "以下哪个 Windows 恢复环境（WinRE）工具专门设计用于自动从操作系统启动故障中恢复？",
+      "en": "Which of the following Windows Recovery Environment (WinRE) tools is specifically designed to automatically recover from operating system boot failures?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "System Restore"
+      },
+      {
+        "key": "B",
+        "text": "Safe Mode"
+      },
+      {
+        "key": "C",
+        "text": "System Image Recovery"
+      },
+      {
+        "key": "D",
+        "text": "Startup Repair"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：Windows 恢复环境（WinRE）核心排障工具——启动修复（Startup Repair）】\n正确答案是 D（Startup Repair / 启动修复）[cite: 126]。\n\n• 为什么选 Startup Repair（启动修复）：\n  - Startup Repair 是 WinRE 中专门用于**自动诊断并修复操作系统启动故障（automatically recover from operating system boot failures）**的工具。它会自动扫描并修复损坏或丢失的引导文件、启动配置数据（BCD）及其他阻止 Windows 正常启动的问题。\n\n• 为什么不选 Safe Mode（安全模式，您错选的项）：\n  - **Safe Mode（安全模式）**是仅加载最精简驱动和核心服务的启动模式，供技术人员进入桌面后**手动排障**（例如卸载问题驱动或杀毒），它本身**不会自动检测和修复启动故障**。\n\n• 为什么不选 System Restore 或 System Image Recovery：\n  - **选项 A（系统还原 / System Restore）**：将系统文件、注册表和已安装程序回滚到先前创建的还原点（前提是存在可用还原点），属于手动选点回滚，而非专门自动修复启动引导故障的工具。\n  - **选项 C（系统映像恢复 / System Image Recovery）**：利用事先制作好的完整磁盘系统映像覆盖恢复整台电脑，前提是要有外部系统映像备份。",
+      "en": "The correct answer is D (Startup Repair). Within the Windows Recovery Environment (WinRE), Startup Repair is specifically built to automatically diagnose and repair common problems—such as missing or corrupted boot files—that prevent Windows from starting.\n\n• Safe Mode (B) boots Windows with minimal drivers and services for manual troubleshooting rather than automatically repairing boot failures.\n• System Restore (A) rolls system files and settings back to an earlier restore point, and System Image Recovery (C) restores the entire drive from a pre-made disk image backup."
+    },
+    "mnemonic": {
+      "zh": "口诀：看到【WinRE + 自动修复启动故障 (automatically recover from boot failures)】，直接对应【Startup Repair（启动修复）】！Safe Mode 是进系统手动排障的！",
+      "en": "Exam Tip: WinRE tool to automatically recover from OS boot failures = Startup Repair (Safe Mode = manual troubleshooting with minimal drivers)."
+    }
+  },
+  {
+    "id": 292,
+    "type": "single",
+    "stem": {
+      "zh": "在系统启动期间，用户收到 “Windows Boot Configuration Data file is missing some required information”（Windows 启动配置数据文件缺少某些必需信息）错误消息。技术人员应使用哪个命令行命令来排查此错误？",
+      "en": "During system boot, a user receives \"Windows Boot Configuration Data file is missing some required information\" error message. Which command-line command should a technician use to troubleshoot this error?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "bootrec /scanos"
+      },
+      {
+        "key": "B",
+        "text": "bootrec /rebuildbcd"
+      },
+      {
+        "key": "C",
+        "text": "bootrec /fixmbr"
+      },
+      {
+        "key": "D",
+        "text": "bootrec /fixboot"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "zh": "【考点：Windows 启动故障恢复命令 bootrec 四个核心参数对比】\n正确答案是 B（bootrec /rebuildbcd）[cite: 127]。\n\n• 为什么选 bootrec /rebuildbcd：\n  - 报错信息明确写着 Boot Configuration Data（启动配置数据，缩写 BCD） 文件缺少必需信息。`bootrec /rebuildbcd` 会扫描所有磁盘上与 Windows 兼容的系统安装，并允许技术人员将缺失的启动项**重新写入/重建到 BCD 存储库中**，直接对症解决 BCD 损坏或信息缺失报错。\n\n• 为什么不选 bootrec /fixmbr（您错选的项）：\n  - bootrec /fixmbr 用于向系统分区写入全新的**主引导记录（Master Boot Record, MBR）**以修复 MBR 损坏（不会覆盖分区表），它**不会**修改或重建 BCD 文件里的启动配置项。\n\n• 为什么不选 bootrec /scanos 或 bootrec /fixboot：\n  - **选项 A（bootrec /scanos）**：只扫描并**列出**未出现在 BCD 中的 Windows 系统安装信息，用于排查参考，但**本身不会修改或重建 BCD 文件**。\n  - **选项 D（bootrec /fixboot）**：向系统分区写入新的**启动扇区（Boot sector）**，解决的是引导扇区损坏或丢失（如 Bootmgr 问题），而非 BCD 配置数据缺失。",
+      "en": "The correct answer is B (bootrec /rebuildbcd). Because the error explicitly identifies missing information in the Windows Boot Configuration Data (BCD) file, running bootrec /rebuildbcd scans all disks for Windows installations and lets you rebuild the BCD store with the missing entries.\n\n• bootrec /fixmbr (C) writes a new Master Boot Record (MBR) to the system partition without modifying the BCD store.\n• bootrec /scanos (A) only searches for and displays installations missing from the BCD without repairing them, and bootrec /fixboot (D) writes a new boot sector rather than rebuilding BCD entries."
+    },
+    "mnemonic": {
+      "zh": "口诀：`bootrec` 四参数对号入座——报错看到【BCD】直接找带 bcd 的【`/rebuildbcd`】；修主引导记录用 `/fixmbr`；写引导扇区用 `/fixboot`；光看不修只扫描用 `/scanos`！",
+      "en": "Exam Tip: \"Boot Configuration Data\" (BCD) error = bootrec /rebuildbcd (/fixmbr = MBR; /fixboot = boot sector; /scanos = list only)."
+    }
   }
 ]
