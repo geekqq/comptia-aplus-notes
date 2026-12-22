@@ -9288,5 +9288,229 @@
       "zh": "口诀：四大密码策略一一对应——记住最近 24 个旧密码不准复用【Password history】= 保【唯一性 (Uniqueness)】；最长使用期限【Max password age】= 管【过期 (Expiration)】；最小长度 = Length；字符组合 = Complexity！",
       "en": "Exam Tip: Password history (e.g., 24 passwords) = Uniqueness (prevents reuse) | Max password age = Expiration."
     }
+  },
+  {
+    "id": 274,
+    "type": "single",
+    "stem": {
+      "zh": "当正在使用的工作站需要长时间无人看管时，哪项安全最佳实践能最有效地降低用户会话和数据遭到未授权访问的风险？",
+      "en": "Which security best practice most effectively reduces the risk of unauthorized access to the user’s session and data when a workstation that is in use must be left unattended for an extended period of time?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Log off when not in use"
+      },
+      {
+        "key": "B",
+        "text": "Use a screensaver lock"
+      },
+      {
+        "key": "C",
+        "text": "Set the system to standby mode"
+      },
+      {
+        "key": "D",
+        "text": "Apply a privacy filter"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": {
+      "zh": "【考点：工作站长时间无人值守时的安全处置（注销 Log off vs. 屏保锁屏 Screensaver lock）】\n正确答案是 A（Log off when not in use / 不使用时注销账户）[cite: 110]。\n\n• 为什么选 Log off when not in use：\n  - 题干强调的是“**长时间无人看管（extended period of time）**”。**注销（Log off）**会彻底终止当前用户的活动会话，关闭打开的程序并清除内存中的临时会话凭据，防止他人趁机接管活动会话或读取敏感数据，是安全程度最高、效果最彻底的措施。\n\n• 为什么不选 Use a screensaver lock（使用屏幕保护锁，您错选的项）：\n  - **屏幕保护锁**通常用于短暂离开座位（如接水、去洗手间）且依赖超时自动触发；如果处于等待触发期间仍可能被他人直接操作，而且用户会话和打开的敏感文档依然保持在内存中运行，防护力度不如长时间离开时彻底**注销**。\n\n• 为什么不选 Set the system to standby mode 或 Apply a privacy filter：\n  - **选项 C（使系统进入待机模式）**：待机（Standby）主要是省电功能，会话状态仍留在内存中，若未配合强制密码唤醒，并不能有效阻止未授权访问。\n  - **选项 D（加装防窥膜）**：防窥膜用于人在电脑前办公时防止旁人从侧面偷窥屏幕（防肩窥 / Shoulder surfing），对无人看管的工作站操作没有任何拦截作用。",
+      "en": "The correct answer is A (Log off when not in use). When a workstation must be left unattended for an extended period, logging off completely terminates the active user session, closes open applications, and clears session state—providing the strongest protection against unauthorized access.\n\n• Use a screensaver lock (B) leaves the user session active in memory and is better suited for brief absences rather than extended unattended periods.\n• Standby mode (C) primarily saves power and retains session state without necessarily requiring re-authentication, and a privacy filter (D) only blocks side-angle shoulder surfing while viewing the screen."
+    },
+    "mnemonic": {
+      "zh": "口诀：离开电脑看时间——短暂离开靠【锁屏/屏保锁 (Screensaver lock)】；【长时间无人值守 (extended period of time)】直接【注销账户 (Log off when not in use)】最彻底！",
+      "en": "Exam Tip: Extended unattended workstation = Log off when not in use (brief absence = screen lock; shoulder surfing = privacy filter)."
+    }
+  },
+  {
+    "id": 275,
+    "type": "single",
+    "stem": {
+      "zh": "将写有密码的便利贴放在用户工位的显眼位置，这违反了以下哪项策略？",
+      "en": "A sticky note with a password kept on sight in user's cubicle would be a violation of:"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Data labeling policy"
+      },
+      {
+        "key": "B",
+        "text": "Physical security policy"
+      },
+      {
+        "key": "C",
+        "text": "Clean desk policy"
+      },
+      {
+        "key": "D",
+        "text": "Acceptable use policy"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：企业常见安全策略辨析——桌面清洁策略（Clean Desk Policy）】\n正确答案是 C（Clean desk policy / 桌面清洁策略）[cite: 111]。\n\n• 为什么选 Clean desk policy（桌面清洁策略）：\n  - **桌面清洁策略**专门要求员工在工位上不得将敏感信息暴露在视野范围内（如纸质机密文件、未上锁的 U 盘、以及**贴在显示器或工位显眼处的密码便利贴**），离开时必须收好或锁入抽屉，防止路过人员偷窥或抄走凭据。\n\n• 为什么不选 Physical security policy（物理安全策略，您错选的项）：\n  - **物理安全策略**范围宽泛得多，主要涵盖大楼门禁、锁具、围墙、监控摄像头、访客登记以及服务器机房出入管控等宏观设施安全；而“工位桌面上明文放密码便利贴”这一具体行为，在 CompTIA A+ 考纲中精确对应的条款是 **Clean desk policy（桌面清洁策略）**。\n\n• 为什么不选 Data labeling policy 或 Acceptable use policy：\n  - **选项 A（数据分级标签策略）**：规定如何按敏感程度（如机密、内部、公开）给数据和文件打标签。\n  - **选项 D（可接受使用策略 AUP）**：规范员工使用公司电脑、网络及互联网资源的合法合规范围。",
+      "en": "The correct answer is C (Clean desk policy). A clean desk policy specifically requires employees to keep sensitive materials—including sticky notes with passwords, confidential paperwork, and removable media—out of plain sight and locked away when not actively in use.\n\n• Physical security policy (B) is a broader umbrella covering facility controls such as door locks, badges, cameras, and visitor logs rather than specifically addressing clutter and exposed notes at a desk.\n• Data labeling policy (A) governs classifying and marking information sensitivity, and an acceptable use policy (D) defines permitted use of company IT assets and networks."
+    },
+    "mnemonic": {
+      "zh": "口诀：工位桌面上贴【写着密码的便利贴 (sticky note with a password)】、乱放机密纸质文件，违反的专有名词叫【桌面清洁策略 (Clean desk policy)】！",
+      "en": "Exam Tip: Sticky note with a password left in plain sight in a cubicle = Clean desk policy violation."
+    }
+  },
+  {
+    "id": 276,
+    "type": "single",
+    "stem": {
+      "zh": "设置账户过期日期（account expiration dates）是一项主要用于以下哪类账户的安全控制措施？",
+      "en": "Setting account expiration dates is a security control primarily used for:"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Guest accounts"
+      },
+      {
+        "key": "B",
+        "text": "Shared user accounts"
+      },
+      {
+        "key": "C",
+        "text": "Temporary accounts"
+      },
+      {
+        "key": "D",
+        "text": "Service accounts"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：企业账户生命周期管理与账户过期日期的适用对象】\n正确答案是 C（Temporary accounts / 临时账户）[cite: 112]。\n\n• 为什么选 Temporary accounts（临时账户）：\n  - 为**临时账户**（例如短期合同工、实习生、季节性员工或临时项目顾问的账户）预设**账户过期日期（Account expiration date）**，可在其合同或项目结束后由系统**自动禁用该账户**，避免管理员遗忘回收权限而留下长期安全隐患（孤立账户/僵尸账户）。\n\n• 为什么不选 Shared user accounts（共享用户账户，您错选的项）：\n  - **共享用户账户**违反了“一人一户”的可追责原则（无法定位具体操作人），安全实践中通常应尽量禁用或避免，其本身并不以固定到期日为主要管控手段。\n\n• 为什么不选 Guest accounts 或 Service accounts：\n  - **选项 A（访客账户）**：通常用于极短期的临时访问且在企业环境中默认保持禁用状态；相比之下，明确规划入职与离职日期、需要自动失效控制的首要对象是 **Temporary accounts（临时账户）**。\n  - **选项 D（服务账户）**：供后台程序与系统服务长期持续运行使用，若给服务账户设置了过期日期，到期时会导致相关业务服务突然中断。",
+      "en": "The correct answer is C (Temporary accounts). Setting account expiration dates ensures that accounts created for short-term users—such as contractors, interns, or seasonal staff—automatically deactivate once their engagement ends, preventing forgotten orphaned accounts.\n\n• Shared user accounts (B) are discouraged in security best practices because they prevent individual accountability rather than relying on expiration dates.\n• Guest accounts (A) are generally disabled by default for walk-up access, and service accounts (D) run ongoing background processes that would break if set to expire unexpectedly."
+    },
+    "mnemonic": {
+      "zh": "口诀：给账户设【过期日期 (account expiration dates)】，核心是为了防“干完活忘了删号”——最主要用在合同工、实习生这类【临时账户 (Temporary accounts)】上！",
+      "en": "Exam Tip: Account expiration dates = Primarily used for Temporary accounts (contractors, interns, seasonal workers)."
+    }
+  },
+  {
+    "id": 277,
+    "type": "single",
+    "stem": {
+      "zh": "哪种保护移动设备的方法能确保设备上的所有数据在没有正确身份验证的情况下变得无法读取？",
+      "en": "Which method of protecting mobile devices ensures that all data on the device is rendered unreadable without proper authentication?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Password protection"
+      },
+      {
+        "key": "B",
+        "text": "Data hashing"
+      },
+      {
+        "key": "C",
+        "text": "Remote wipe"
+      },
+      {
+        "key": "D",
+        "text": "Device encryption"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：移动设备静态数据保护（设备加密 Device Encryption vs. 哈希 Hashing）】\n正确答案是 D（Device encryption / 设备加密）[cite: 113]。\n\n• 为什么选 Device encryption（设备加密）：\n  - **设备加密**使用加密算法将移动设备存储芯片上的全部数据转换为乱码密文。只有通过正确的身份验证（如锁屏密码、PIN 或生物识别）解锁密钥后，数据才会被解密还原供读取；即使设备丢失或被拆解读取芯片，没有密钥也**无法读取（unreadable）**。\n\n• 为什么不选 Data hashing（数据哈希，您错选的项）：\n  - **哈希（Hashing）**是一种**不可逆的单向计算**，主要用于**校验数据完整性**（例如验证文件是否被篡改）或安全存储密码摘要。由于哈希结果**无法反向解密还原为原始文件**，它不能用来加密保存需要正常读取的手机/设备数据。\n\n• 为什么不选 Password protection 或 Remote wipe：\n  - **选项 A（密码保护）**：仅在操作系统锁屏界面阻挡普通访问；如果没有配合底层设备加密，攻击者仍可能绕过系统直接提取存储介质上的明文数据。\n  - **选项 C（远程擦除）**：是在设备丢失后通过网络远程清空数据（依赖联网且属于事后补救），而不是在本地常态化地让数据“未经认证即不可读”。",
+      "en": "The correct answer is D (Device encryption). Device encryption converts all stored data on a mobile device into unreadable ciphertext that can only be decrypted after proper authentication, protecting confidentiality even if the device is lost or its storage is accessed directly.\n\n• Data hashing (B) is a one-way mathematical function used for integrity verification—it cannot be reversed to read original files back, so it is not used to protect usable device storage.\n• Password protection (A) only guards the lock-screen login interface without scrambling underlying data, and remote wipe (C) deletes data remotely after loss rather than keeping it unreadable at rest."
+    },
+    "mnemonic": {
+      "zh": "口诀：没验证就【完全不可读 (rendered unreadable)】但验证完又能正常还原看文件 = 【设备加密 (Device encryption)】！哈希【Hashing】是单向碎纸机、只管查完整性，根本还原不回来！",
+      "en": "Exam Tip: Render all data unreadable without authentication (yet readable when authenticated) = Device encryption (Hashing is one-way for integrity only)."
+    }
+  },
+  {
+    "id": 278,
+    "type": "single",
+    "stem": {
+      "zh": "某公司希望确保所有移动设备都能自动接收最新的操作系统和应用程序安全更新。应当实施以下哪个流程？",
+      "en": "A company wants to ensure all mobile devices automatically receive the latest operating system and application security updates. Which process should be implemented?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Malware signature update"
+      },
+      {
+        "key": "B",
+        "text": "Vulnerability assessment"
+      },
+      {
+        "key": "C",
+        "text": "Patch management"
+      },
+      {
+        "key": "D",
+        "text": "Group policy enforcement"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：企业移动设备操作系统与应用安全更新流程（补丁管理 / Patch Management）】\n正确答案是 C（Patch management / 补丁管理）[cite: 114]。\n\n• 为什么选 Patch management（补丁管理）：\n  - **补丁管理**是一套系统化的管理流程（在移动设备上常通过 MDM/UEM 平台自动化落地），负责获取、测试、**自动推送并部署操作系统（OS）和应用程序的最新安全更新与漏洞补丁**，从而修复已知安全缺陷。\n\n• 为什么不选 Group policy enforcement（组策略强制执行，您错选的项）：\n  - **组策略（GPO）**是 Microsoft Active Directory 专门用于下发和管理**域内 Windows 电脑**配置策略的机制，并不适用于跨平台移动设备（iOS/Android）的操作系统与应用安全更新。\n\n• 为什么不选 Malware signature update 或 Vulnerability assessment：\n  - **选项 A（恶意软件特征库更新）**：只负责更新杀毒软件用来识别新病毒的特征库，不会修补操作系统或应用软件本身的代码漏洞。\n  - **选项 B（漏洞评估）**：仅负责扫描并发现当前存在哪些安全弱点和风险，本身不负责自动下发安装更新。",
+      "en": "The correct answer is C (Patch management). Patch management is the structured process—typically automated through an MDM solution for mobile fleets—of testing, deploying, and verifying the latest operating system and application security updates to close known vulnerabilities.\n\n• Group policy enforcement (D) applies Windows Active Directory configuration policies to domain-joined Windows machines rather than deploying OS and app updates to mobile devices.\n• Malware signature updates (A) only refresh antivirus definitions, and vulnerability assessments (B) identify security flaws rather than applying updates."
+    },
+    "mnemonic": {
+      "zh": "口诀：让设备自动获取最新【操作系统和应用程序安全更新 (OS and app security updates)】，标准流程就叫【补丁管理 (Patch management)】！组策略 (GPO) 是 Windows 域电脑用的，不管手机！",
+      "en": "Exam Tip: Automatically delivering OS and application security updates = Patch management (GPO is for domain-joined Windows devices)."
+    }
+  },
+  {
+    "id": 279,
+    "type": "multiple",
+    "stem": {
+      "zh": "移动设备上的端点安全软件涵盖了一系列旨在保护设备免受安全威胁的应用程序。常见的端点安全应用程序示例包括：（选择所有适用项）",
+      "en": "Endpoint security software on mobile devices encompasses a range of applications designed to protect the device from security threats. Common examples of endpoint security applications include: (Select all that apply)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Antivirus software"
+      },
+      {
+        "key": "B",
+        "text": "Content filters"
+      },
+      {
+        "key": "C",
+        "text": "Anti-malware software"
+      },
+      {
+        "key": "D",
+        "text": "Password managers"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：移动设备常见端点安全软件分类（防病毒 + 反恶意软件 + 内容过滤）】\n正确答案是 A、B、C[cite: 115]。\n\n• 为什么选 A、B、C：\n  - 在 CompTIA A+ 移动安全考纲中，主动检测和拦截威胁的常见终端安全应用包括：\n    1. **Antivirus software（防病毒软件，选 A）**：检测并拦截病毒及已知恶意文件。\n    2. **Content filters（内容过滤器，选 B，您漏选的项）**：过滤并拦截恶意网站、钓鱼链接及有害网络内容，属于保护移动设备免受在线威胁的重要端点安全组件。\n    3. **Anti-malware software（反恶意软件，选 C）**：查杀间谍软件、广告软件、勒索软件等更广泛的恶意程序。\n\n• 为什么不选 Password managers（密码管理器，您错选的项）：\n  - **密码管理器**属于**身份认证与凭据管理工具**（用来加密保存并生成强密码、防止弱密码与跨站复用），它本身并不用于主动检测或拦截设备上的恶意软件或有害网络威胁，因此在本题的端点安全威胁防护软件分类中不入选。",
+      "en": "The correct answers are A (Antivirus software), B (Content filters), and C (Anti-malware software). Each directly shields a mobile endpoint from active threats: antivirus and anti-malware tools detect and remove malicious code, while content filters block access to malicious, phishing, or unsafe websites and content.\n\n• Password managers (D) are credential-management tools designed to store and generate strong passwords rather than endpoint threat-protection software that blocks malware or malicious web content."
+    },
+    "mnemonic": {
+      "zh": "口诀：移动设备【端点安全防威胁软件】三剑客——【防病毒 (Antivirus)】+【反恶意软件 (Anti-malware)】+【内容过滤器 (Content filters)】！密码管理器【Password managers】管密码，不算查杀拦截威胁的端点安全软件！",
+      "en": "Exam Tip: Mobile endpoint security threat-protection apps (3) = Antivirus software + Anti-malware software + Content filters (exclude Password managers)."
+    }
   }
 ]
