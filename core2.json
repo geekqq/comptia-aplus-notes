@@ -10285,50 +10285,5 @@
       "zh": "口诀：移动应用【强制停止 (Force stop)】= 一刀切掉【所有相关进程】+【前台】+【后台】！但不会【禁用应用 (Disable)】，也不会【收回权限 (Revoke permissions)】！",
       "en": "Exam Tip: Force stop = Terminate all app processes + Stop foreground + Stop background (does NOT disable the app or revoke permissions)."
     }
-  },
-  {
-    "id": 300,
-    "type": "matching",
-    "stem": {
-      "zh": "针对左侧的每项移动应用排障操作，选择其主要旨在解决的根本原因（遵循标准的“由浅入深/最小侵入性优先”方法论）。",
-      "en": "For each mobile app troubleshooting action on the left select the root cause it is primarily intended to resolve (according to the standard least-invasive-first methodology)."
-    },
-    "options": [
-      {
-        "key": "A",
-        "text": "Core application files are corrupted, incomplete, mismatched, or fail integrity checks"
-      },
-      {
-        "key": "B",
-        "text": "Crashes or misbehavior are caused by corrupted temporary files, cached data, or user-specific settings"
-      },
-      {
-        "key": "C",
-        "text": "Known bugs or compatibility issues have been fixed in a newer version of the app"
-      },
-      {
-        "key": "D",
-        "text": "Crashes are caused by temporary memory conflicts, hung processes, or system resource issues"
-      },
-      {
-        "key": "E",
-        "text": "An app is unresponsive, frozen, or stuck in a loop"
-      }
-    ],
-    "answer": [
-      "Reinstall the app -> A",
-      "Clear the app cache/data -> B",
-      "Update the app -> C",
-      "Restart the device -> D",
-      "Force close the app -> E"
-    ],
-    "explanation": {
-      "zh": "【考点：移动应用排障五大操作与对应根本原因配对（最小侵入性优先）】\n正确配对如下（您在“清除应用缓存/数据”与“重启设备”两项上选反了）[cite: 135]：\n\n1. **Reinstall the app（重新安装应用）→ A（核心应用文件损坏、不完整、不匹配或未通过完整性校验）**（您答对）\n2. **Clear the app cache/data（清除应用缓存/数据）→ B（临时文件、缓存数据或用户特定设置损坏导致崩溃或异常）**（您错配到了 D）\n   - 关键区分：应用自身的**缓存/临时文件/用户配置**写在磁盘应用目录里，对应 **Clear cache/data**。\n3. **Update the app（更新应用）→ C（已知 Bug 或兼容性问题已在应用新版本中修复）**（您答对）\n4. **Restart the device（重启设备）→ D（临时内存冲突、挂起进程或系统资源问题导致崩溃）**（您错配到了 B）\n   - 关键区分：**内存冲突、进程挂起、系统级资源占用**存在于运行时的 RAM 中，只有**重启设备**才能清空整个系统的运行时内存与僵死状态。\n5. **Force close the app（强制关闭应用）→ E（应用无响应、卡死或陷入死循环）**（您答对）",
-      "en": "Correct pairings (you swapped 'Clear the app cache/data' and 'Restart the device'):\n• Reinstall the app -> Core application files are corrupted, incomplete, mismatched, or fail integrity checks (A) [Correct].\n• Clear the app cache/data -> Crashes or misbehavior are caused by corrupted temporary files, cached data, or user-specific settings (B) [Swapped].\n• Update the app -> Known bugs or compatibility issues have been fixed in a newer version of the app (C) [Correct].\n• Restart the device -> Crashes are caused by temporary memory conflicts, hung processes, or system resource issues (D) [Swapped].\n• Force close the app -> An app is unresponsive, frozen, or stuck in a loop (E) [Correct]."
-    },
-    "mnemonic": {
-      "zh": "口诀：配对不混淆——【Clear cache/data（清缓存/数据）】直接对应字面上的【cached data / temporary files / settings】；【Restart the device（重启设备）】专门清【RAM 内存冲突 / 系统资源 (memory conflicts / system resource)】！",
-      "en": "Exam Tip: Cache/data corruption = Clear cache/data | Temporary memory conflicts & system resource issues = Restart the device."
-    }
   }
 ]
