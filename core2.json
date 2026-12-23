@@ -10014,5 +10014,321 @@
       "zh": "口诀：`bootrec` 四参数对号入座——报错看到【BCD】直接找带 bcd 的【`/rebuildbcd`】；修主引导记录用 `/fixmbr`；写引导扇区用 `/fixboot`；光看不修只扫描用 `/scanos`！",
       "en": "Exam Tip: \"Boot Configuration Data\" (BCD) error = bootrec /rebuildbcd (/fixmbr = MBR; /fixboot = boot sector; /scanos = list only)."
     }
+  },
+  {
+    "id": 293,
+    "type": "single",
+    "stem": {
+      "zh": "一名技术人员正在排查一台在更新 GPU 驱动程序后意外关机的 Windows 系统。技术人员应使用哪个 Windows 实用工具来手动回滚该特定驱动程序？",
+      "en": "A technician is troubleshooting a Windows system that powers off unexpectedly after a GPU driver update. Which Windows utility should the technician use to manually roll back the specific driver?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "System Restore"
+      },
+      {
+        "key": "B",
+        "text": "Windows Update"
+      },
+      {
+        "key": "C",
+        "text": "Control Panel"
+      },
+      {
+        "key": "D",
+        "text": "Device Manager"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：单独回滚特定硬件驱动的工具（设备管理器 Device Manager vs. 系统还原 System Restore）】\n正确答案是 D（Device Manager / 设备管理器）[cite: 128]。\n\n• 为什么选 Device Manager（设备管理器）：\n  - 题干明确要求“**手动回滚该特定驱动程序（manually roll back the specific driver）**”。在**设备管理器**中展开显示适配器（Display adapters）→ 右键 GPU → 属性（Properties）→ 驱动程序（Driver）选项卡 → 点击“**回退驱动程序（Roll Back Driver）**”，即可在不影响其他系统设置和程序的情况下，精准将该显卡驱动恢复至上一版本。\n\n• 为什么不选 System Restore（系统还原，您错选的项）：\n  - **系统还原**会将**整个系统状态**（包括系统文件、注册表、已安装程序及所有驱动变更）整体回滚到先前的还原点，操作范围远大于“单独回滚某一个特定驱动”，属于更大范围的恢复手段。\n\n• 为什么不选 Windows Update 或 Control Panel：\n  - **选项 B（Windows Update）**：用于获取和卸载 Windows 操作系统更新补丁，并不提供针对单个硬件驱动的手动“回退驱动程序”功能。\n  - **选项 C（Control Panel / 控制面板）**：用于访问常规系统设置与程序管理，具体执行驱动回滚的专用工具仍是 **Device Manager**。",
+      "en": "The correct answer is D (Device Manager). To manually roll back a single specific driver (such as a GPU driver), open Device Manager, access the device's Properties, select the Driver tab, and click 'Roll Back Driver'—reverting only that driver without altering the rest of the system.\n\n• System Restore (A) rolls back the entire system state (system files, registry, updates, and settings) to an earlier restore point rather than targeting just one driver.\n• Windows Update (B) manages OS updates rather than providing a manual per-driver rollback button, and Control Panel (C) is a general settings hub rather than the dedicated utility for rolling back a driver."
+    },
+    "mnemonic": {
+      "zh": "口诀：只退【单个特定驱动 (specific driver)】→ 去【设备管理器 (Device Manager)】点 Roll Back Driver；退【整个系统状态】→ 才用【系统还原 (System Restore)】！",
+      "en": "Exam Tip: Manually roll back a specific driver = Device Manager (Driver tab > Roll Back Driver) | Entire system state = System Restore."
+    }
+  },
+  {
+    "id": 294,
+    "type": "single",
+    "stem": {
+      "zh": "一台 Windows 台式机仅在加载非 Microsoft 服务时随机关机，而在安全模式下不会出现此问题。应采取哪一步骤来定位/隔离原因？",
+      "en": "A Windows desktop powers off randomly only when non-Microsoft services are loaded. The issue does not occur in Safe Mode. Which step should be taken to isolate the cause?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Run a full antivirus scan"
+      },
+      {
+        "key": "B",
+        "text": "End background processes in Task Manager"
+      },
+      {
+        "key": "C",
+        "text": "Roll back the latest Windows update"
+      },
+      {
+        "key": "D",
+        "text": "Perform a clean boot"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：排查第三方服务/启动项冲突的标准方法——干净启动（Clean Boot）】\n正确答案是 D（Perform a clean boot / 执行干净启动）[cite: 129]。\n\n• 为什么选 Perform a clean boot（执行干净启动）：\n  - 题干明确给出“仅在加载**非 Microsoft 服务（non-Microsoft services）**时故障，安全模式下正常”。通过系统配置工具（`msconfig` → 服务 → 勾选“隐藏所有 Microsoft 服务”→ 全部禁用，并在任务管理器禁用启动项）执行**干净启动**，只启动最基本的 Microsoft 驱动程序和核心服务，随后通过分批重新启用（二分法排查）即可精准定位引发随机关机的第三方冲突服务。\n\n• 为什么不选 End background processes in Task Manager（在任务管理器中结束后台进程，您错选的项）：\n  - 在任务管理器中逐一强杀后台进程只是**临时性动作**，重启后服务又会重新加载，且容易遗漏底层服务或误杀系统依赖进程导致死机，无法像干净启动那样通过可控重启环境系统性地隔离非 Microsoft 启动服务故障。\n\n• 为什么不选 Run a full antivirus scan 或 Roll back the latest Windows update：\n  - **选项 A（运行全盘杀毒扫描）**：用于排查恶意软件感染，无法定位正常第三方软件服务之间的兼容性冲突。\n  - **选项 C（回滚最新 Windows 更新）**：题干已指出问题只在非 Microsoft 服务加载时触发，指向第三方服务而非 Microsoft 系统更新。",
+      "en": "The correct answer is D (Perform a clean boot). A clean boot (using msconfig to hide all Microsoft services and disable the remaining third-party services plus startup items) starts Windows with a minimal baseline so you can systematically re-enable non-Microsoft services in batches to isolate the exact culprit.\n\n• Ending background processes in Task Manager (B) is temporary, resets on reboot, and can accidentally destabilize dependent processes—it is not the standard method to isolate conflicting startup services.\n• Running a full antivirus scan (A) checks for malware rather than service conflicts, and rolling back a Windows update (C) ignores the clue pointing specifically to non-Microsoft services."
+    },
+    "mnemonic": {
+      "zh": "口诀：看到【非 Microsoft 服务导致故障 (non-Microsoft services)】+【安全模式正常】，定位元凶标准动作直接选【干净启动 (Perform a clean boot)】！",
+      "en": "Exam Tip: Issue only occurs when non-Microsoft services load (fine in Safe Mode) = Perform a clean boot (msconfig)."
+    }
+  },
+  {
+    "id": 295,
+    "type": "single",
+    "stem": {
+      "zh": "哪个 Windows 诊断工具提供包含意外关机在内的系统事件与故障时间线？",
+      "en": "Which Windows diagnostic tool provides a timeline of system events and failures, including unexpected shutdowns?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Reliability Monitor"
+      },
+      {
+        "key": "B",
+        "text": "Event Viewer"
+      },
+      {
+        "key": "C",
+        "text": "Performance Monitor"
+      },
+      {
+        "key": "D",
+        "text": "Resource Monitor"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": {
+      "zh": "【考点：Windows 诊断工具区分（可靠性监视器 Reliability Monitor vs. 事件查看器 Event Viewer）】\n正确答案是 A（Reliability Monitor / 可靠性监视器）[cite: 130]。\n\n• 为什么选 Reliability Monitor（可靠性监视器）：\n  - **可靠性监视器**（可通过控制面板或运行 perfmon /rel 打开）专门以**直观的按日/按周时间线图表（timeline）**形式汇总系统稳定性指数（1~10 分），清晰标出应用程序故障、Windows 故障（含**意外关机**）、其他故障、警告与信息事件（如驱动/软件安装），非常适合快速回溯故障发生的时间脉络。\n\n• 为什么不选 Event Viewer（事件查看器，您错选的项）：\n  - **事件查看器**显示的是按类别（应用程序、安全、系统等）分类的**海量原始文本日志条目列表**，适合深入排查具体的事件 ID 和底层错误代码，而不是题目中着重描述的“可视化事件与故障**时间线（timeline）**”视图。\n\n• 为什么不选 Performance Monitor 或 Resource Monitor：\n  - **选项 C（Performance Monitor / 性能监视器）**：用于监控和记录 CPU、内存、磁盘、网络等性能计数器趋势数据，不提供故障事件时间线。\n  - **选项 D（Resource Monitor / 资源监视器）**：用于实时查看各个进程对硬件资源（CPU、内存、磁盘、网络）的占用情况。",
+      "en": "The correct answer is A (Reliability Monitor). Accessed via Control Panel or 'perfmon /rel', Reliability Monitor presents a visual day-by-day/week-by-week timeline and stability index chart summarizing application crashes, Windows failures (including unexpected shutdowns), warnings, and updates.\n\n• Event Viewer (B) displays detailed raw chronological log entries grouped by log category (Application, Security, System) rather than a simplified visual timeline of system reliability and failures.\n• Performance Monitor (C) tracks performance counters over time, and Resource Monitor (D) displays real-time hardware resource usage per process."
+    },
+    "mnemonic": {
+      "zh": "口诀：题干出现【时间线 (timeline)】+【故障/意外关机】，秒选画折线打分的【可靠性监视器 (Reliability Monitor)】；要看原始报错日志和事件 ID 才选【事件查看器 (Event Viewer)】！",
+      "en": "Exam Tip: Timeline of system events, failures, and unexpected shutdowns = Reliability Monitor (perfmon /rel) | Raw logs & Event IDs = Event Viewer."
+    }
+  },
+  {
+    "id": 296,
+    "type": "single",
+    "stem": {
+      "zh": "在排查某应用程序持续崩溃问题时，技术人员确定必须完全重新安装该应用程序。哪个 Windows 实用工具可以提供执行此操作的过程入口？",
+      "en": "While troubleshooting a persistent application crash, a technician determines the application must be completely reinstalled. Which Windows utility would provide access to the procedure for performing this action?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Windows Troubleshooter"
+      },
+      {
+        "key": "B",
+        "text": "System Configuration"
+      },
+      {
+        "key": "C",
+        "text": "Registry Editor"
+      },
+      {
+        "key": "D",
+        "text": "Programs and Features"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：卸载/修复/重装桌面程序的标准 Windows 工具——程序和功能（Programs and Features）】\n正确答案是 D（Programs and Features / 程序和功能）[cite: 131]。\n\n• 为什么选 Programs and Features（程序和功能）：\n  - 在传统控制面板中的**程序和功能**（命令 `appwiz.cpl`，对应现代设置中的“已安装的应用”）提供标准的**卸载（Uninstall）、更改（Change）或修复（Repair）**操作入口，是彻底卸载并准备重新安装桌面应用程序的正规途径。\n\n• 为什么不选 Registry Editor（注册表编辑器，您错选的项）：\n  - **注册表编辑器（`regedit`）**用于直接修改操作系统和软件的底层配置键值，操作失误极易导致系统崩溃。它不能替代正常的卸载向导来清理程序文件和组件，绝不是执行应用重装的常规入口。\n\n• 为什么不选 Windows Troubleshooter 或 System Configuration：\n  - **选项 A（Windows 疑难解答）**：仅用于自动检测并修复音频、网络、Windows 更新等常见系统组件问题，不负责卸载重装第三方应用。\n  - **选项 B（System Configuration / `msconfig`）**：用于管理启动模式、引导选项和服务启停，与程序卸载重装无关。",
+      "en": "The correct answer is D (Programs and Features). Accessed via Control Panel (or 'appwiz.cpl'), Programs and Features provides the standard Uninstall, Change, and Repair workflows required to cleanly remove a desktop application before reinstalling it.\n\n• Registry Editor (C) edits low-level system and application configuration keys directly—it does not cleanly uninstall program files or serve as the utility for reinstalling an app.\n• Windows Troubleshooter (A) runs automated diagnostics for common OS subsystems, and System Configuration (B, msconfig) manages boot and service settings."
+    },
+    "mnemonic": {
+      "zh": "口诀：要卸载、修复或重装桌面程序，规范入口是控制面板里的【程序和功能 (Programs and Features / appwiz.cpl)】；千万别拿注册表编辑器 (`regedit`) 当卸载工具！",
+      "en": "Exam Tip: Uninstall/repair/reinstall an application = Programs and Features (appwiz.cpl)."
+    }
+  },
+  {
+    "id": 297,
+    "type": "single",
+    "stem": {
+      "zh": "在 Microsoft Windows 中，存储驱动器上用于存放因内存空间不足而无法保存在 RAM 中的数据的预留部分称为：",
+      "en": "In Microsoft Windows, a reserved portion of the storage drive used for data that cannot be stored in RAM due to insufficient memory space is called:"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Memory buffer"
+      },
+      {
+        "key": "B",
+        "text": "System cache"
+      },
+      {
+        "key": "C",
+        "text": "Paging file"
+      },
+      {
+        "key": "D",
+        "text": "Swap partition"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：Windows 与 Linux 虚拟内存专有名词区分（Paging file vs. Swap partition）】\n正确答案是 C（Paging file / 页面文件）[cite: 132]。\n\n• 为什么选 Paging file（页面文件）：\n  - 在 Microsoft Windows 中，磁盘上作为虚拟内存扩展、用于暂存 RAM 放不下的数据的专用文件官方名称叫 页面文件（Paging file，即 `pagefile.sys`）**。\n\n• 为什么不选 Swap partition（交换分区，您错选的项）：\n  - **交换分区（Swap partition）**是 **Linux / Unix 等操作系统使用的术语，而不是 Microsoft Windows 的说法。本题开头明确限定了 **In Microsoft Windows**，必须选 Windows 专属术语 **Paging file**。\n\n• 为什么不选 Memory buffer 或 System cache：\n  - **选项 A（Memory buffer / 内存缓冲区）**：指位于 **RAM 中**用于在数据传输（如 I/O）期间临时存放数据的区域，不是磁盘预留空间。\n  - **选项 B（System cache / 系统缓存）**：指位于 **RAM 中**用于缓存频繁访问的文件以加快读取速度的区域。",
+      "en": "The correct answer is C (Paging file). Microsoft Windows uses a paging file (pagefile.sys) on the storage drive as virtual memory to hold data that does not fit in physical RAM.\n\n• Swap partition (D) is the corresponding terminology used primarily in Linux/Unix operating systems rather than Microsoft Windows.\n• Memory buffer (A) and System cache (B) both describe temporary data areas inside RAM rather than reserved virtual memory on the storage drive."
+    },
+    "mnemonic": {
+      "zh": "口诀：跨系统术语必背对比——【Windows】虚拟内存文件叫【页面文件 (Paging file / pagefile.sys)】；【Linux】才叫【交换分区 (Swap partition)】！",
+      "en": "Exam Tip: Windows virtual memory on disk = Paging file (pagefile.sys) | Linux = Swap partition."
+    }
+  },
+  {
+    "id": 298,
+    "type": "multiple",
+    "stem": {
+      "zh": "以下哪些是导致 Windows 时间漂移（time drift）的有效原因？（选择 3 项）",
+      "en": "Which of the following are valid causes of time drift in Windows? (Select 3 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Incorrect system time zone settings"
+      },
+      {
+        "key": "B",
+        "text": "Disabled Windows Time (W32Time) service"
+      },
+      {
+        "key": "C",
+        "text": "CMOS battery failure"
+      },
+      {
+        "key": "D",
+        "text": "Unreachable or misconfigured NTP server"
+      },
+      {
+        "key": "E",
+        "text": "Disabled Task Scheduler service"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：Windows 时间漂移（Time Drift）的三大常见根因】\n正确答案是 B、C、D[cite: 133]。\n\n• 为什么选 B、C、D（均直接导致底层系统时钟逐渐偏离标准时间）：\n  1. **Disabled Windows Time (W32Time) service（Windows Time 服务被禁用，选 B）**：停止了系统与时间源的自动同步，本地时钟会随晶振误差逐渐产生漂移。\n  2. **CMOS battery failure（CMOS 电池失效，选 C，您漏选的项）**：主板纽扣电池没电后，断电时硬件实时时钟（RTC）无法维持准确计时，开机后会出现明显的时间倒退或持续漂移。\n  3. **Unreachable or misconfigured NTP server（NTP 服务器不可达或配置错误，选 D）**：系统无法与权威网络时间服务器对时，久而久之引起时间偏差。\n\n• 为什么不选 Incorrect system time zone settings（系统时区设置错误，您错选的项）：\n  - 时区设置错误只会导致显示的本地时间出现**固定的整小时偏移**（例如总是快 3 小时或慢 8 小时），**底层基准时间（UTC）本身并未发生逐渐漂移（time drift）**。\n\n• 为什么不选 Disabled Task Scheduler service（任务计划程序服务被禁用）：\n  - 任务计划程序负责管理定时自动化任务，并非导致底层时钟自身走偏/漂移的核心直接原因。",
+      "en": "The correct answers are B, C, and D. Time drift occurs when a computer's clock gradually falls out of sync with actual reference time due to:\n1. A disabled Windows Time (W32Time) service (B), halting synchronization.\n2. A failing CMOS battery (C), preventing the motherboard Real-Time Clock (RTC) from keeping accurate time when powered off.\n3. An unreachable or misconfigured NTP server (D), blocking reference time updates.\n\n• Incorrect time zone settings (A) cause a fixed whole-hour display offset rather than actual clock drift relative to UTC.\n• A disabled Task Scheduler service (E) disrupts scheduled jobs rather than directly causing hardware/NTP clock drift."
+    },
+    "mnemonic": {
+      "zh": "口诀：时间漂移（Time drift）三元凶——①服务停了【W32Time】、②电池没电【CMOS battery】、③对不上网【NTP server】！选错时区只是固定差几小时，不叫漂移！",
+      "en": "Exam Tip: Time drift causes (3) = Disabled W32Time + CMOS battery failure + Unreachable/misconfigured NTP server (wrong time zone = fixed hour offset)."
+    }
+  },
+  {
+    "id": 299,
+    "type": "multiple",
+    "stem": {
+      "zh": "“强制停止（force stop）”一个移动应用程序意味着：（选择所有适用项）",
+      "en": "To force stop a mobile app means to: (Select all that apply)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Terminate all processes related to the app"
+      },
+      {
+        "key": "B",
+        "text": "Stop the app from running in the foreground"
+      },
+      {
+        "key": "C",
+        "text": "Disable the app until it is manually re-enabled"
+      },
+      {
+        "key": "D",
+        "text": "Revoke permissions granted to the app"
+      },
+      {
+        "key": "E",
+        "text": "Stop the app from running in the background"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "E"
+    ],
+    "explanation": {
+      "zh": "【考点：移动应用“强制停止（Force Stop）”的实际作用与边界】\n正确答案是 A、B、E[cite: 134]。\n\n• 为什么选 A、B、E：\n  - 在移动操作系统中执行**强制停止（Force stop）**会立刻强行终止该应用程序当前运行的**所有相关进程（Terminate all processes related to the app，选 A）**，无论是正在屏幕前端运行的**前台活动（foreground，选 B，您漏选的项）**，还是驻留在内存里的**后台服务/进程（background，选 E）**，都会被一并终止。\n\n• 为什么不选 Disable the app until it is manually re-enabled（禁用该应用直至手动重新启用，您错选的项）：\n  - “**强制停止（Force stop）**”只是结束当前运行进程，用户随时点击桌面图标即可再次正常打开；而让应用彻底无法运行直到手动开启，属于另一个独立的系统功能——“**停用/禁用（Disable）**”。\n\n• 为什么不选 Revoke permissions granted to the app（撤销已授予该应用的权限）：\n  - 强制停止不会修改或重置该应用的系统权限设置（如相机、定位、通知权限依然保留）。",
+      "en": "The correct answers are A, B, and E. Force stopping a mobile app immediately terminates all processes belonging to that app (A)—ending execution in both the foreground (B) and the background (E).\n\n• Force stopping does NOT disable the app until manually re-enabled (C); simply tapping the app icon launches it again (disabling is a separate OS control).\n• Force stopping does NOT revoke granted permissions (D)."
+    },
+    "mnemonic": {
+      "zh": "口诀：移动应用【强制停止 (Force stop)】= 一刀切掉【所有相关进程】+【前台】+【后台】！但不会【禁用应用 (Disable)】，也不会【收回权限 (Revoke permissions)】！",
+      "en": "Exam Tip: Force stop = Terminate all app processes + Stop foreground + Stop background (does NOT disable the app or revoke permissions)."
+    }
+  },
+  {
+    "id": 300,
+    "type": "matching",
+    "stem": {
+      "zh": "针对左侧的每项移动应用排障操作，选择其主要旨在解决的根本原因（遵循标准的“由浅入深/最小侵入性优先”方法论）。",
+      "en": "For each mobile app troubleshooting action on the left select the root cause it is primarily intended to resolve (according to the standard least-invasive-first methodology)."
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Core application files are corrupted, incomplete, mismatched, or fail integrity checks"
+      },
+      {
+        "key": "B",
+        "text": "Crashes or misbehavior are caused by corrupted temporary files, cached data, or user-specific settings"
+      },
+      {
+        "key": "C",
+        "text": "Known bugs or compatibility issues have been fixed in a newer version of the app"
+      },
+      {
+        "key": "D",
+        "text": "Crashes are caused by temporary memory conflicts, hung processes, or system resource issues"
+      },
+      {
+        "key": "E",
+        "text": "An app is unresponsive, frozen, or stuck in a loop"
+      }
+    ],
+    "answer": [
+      "Reinstall the app -> A",
+      "Clear the app cache/data -> B",
+      "Update the app -> C",
+      "Restart the device -> D",
+      "Force close the app -> E"
+    ],
+    "explanation": {
+      "zh": "【考点：移动应用排障五大操作与对应根本原因配对（最小侵入性优先）】\n正确配对如下（您在“清除应用缓存/数据”与“重启设备”两项上选反了）[cite: 135]：\n\n1. **Reinstall the app（重新安装应用）→ A（核心应用文件损坏、不完整、不匹配或未通过完整性校验）**（您答对）\n2. **Clear the app cache/data（清除应用缓存/数据）→ B（临时文件、缓存数据或用户特定设置损坏导致崩溃或异常）**（您错配到了 D）\n   - 关键区分：应用自身的**缓存/临时文件/用户配置**写在磁盘应用目录里，对应 **Clear cache/data**。\n3. **Update the app（更新应用）→ C（已知 Bug 或兼容性问题已在应用新版本中修复）**（您答对）\n4. **Restart the device（重启设备）→ D（临时内存冲突、挂起进程或系统资源问题导致崩溃）**（您错配到了 B）\n   - 关键区分：**内存冲突、进程挂起、系统级资源占用**存在于运行时的 RAM 中，只有**重启设备**才能清空整个系统的运行时内存与僵死状态。\n5. **Force close the app（强制关闭应用）→ E（应用无响应、卡死或陷入死循环）**（您答对）",
+      "en": "Correct pairings (you swapped 'Clear the app cache/data' and 'Restart the device'):\n• Reinstall the app -> Core application files are corrupted, incomplete, mismatched, or fail integrity checks (A) [Correct].\n• Clear the app cache/data -> Crashes or misbehavior are caused by corrupted temporary files, cached data, or user-specific settings (B) [Swapped].\n• Update the app -> Known bugs or compatibility issues have been fixed in a newer version of the app (C) [Correct].\n• Restart the device -> Crashes are caused by temporary memory conflicts, hung processes, or system resource issues (D) [Swapped].\n• Force close the app -> An app is unresponsive, frozen, or stuck in a loop (E) [Correct]."
+    },
+    "mnemonic": {
+      "zh": "口诀：配对不混淆——【Clear cache/data（清缓存/数据）】直接对应字面上的【cached data / temporary files / settings】；【Restart the device（重启设备）】专门清【RAM 内存冲突 / 系统资源 (memory conflicts / system resource)】！",
+      "en": "Exam Tip: Cache/data corruption = Clear cache/data | Temporary memory conflicts & system resource issues = Restart the device."
+    }
   }
 ]
