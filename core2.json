@@ -10322,5 +10322,167 @@
       "zh": "口诀：移动系统更新【有空间+网速快】却【每次固定在 75% 停止回滚 (consistently stops and reverses)】，直接锁定【更新包损坏 (Corrupted update package)】——删包重下即可！电量不够是根本不让开装！",
       "en": "Exam Tip: Mobile OS update with plenty of space and fast network that consistently stops and rolls back at 75% = Corrupted update package (low battery blocks install from starting)."
     }
+  },
+  {
+    "id": 302,
+    "type": "single",
+    "stem": {
+      "zh": "某用户的移动设备持续出现随机重启，已确认最可能的原因是操作系统安装损坏（corrupted OS installation）。在备份所有用户数据并为设备充电后，技术人员接下来应采取哪个排障步骤？",
+      "en": "A corrupted OS installation has been isolated as the most likely cause of persistent random reboots on a user's mobile device. After backing up all user data and charging the device, what is the next troubleshooting step a technician should take?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Check for and install the latest OS update"
+      },
+      {
+        "key": "B",
+        "text": "Reboot into diagnostic startup mode"
+      },
+      {
+        "key": "C",
+        "text": "Downgrade the OS to the previous stable version"
+      },
+      {
+        "key": "D",
+        "text": "Perform a factory reset of the device"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：移动设备操作系统损坏后的标准处置步骤（恢复出厂设置 / Factory Reset）】\n正确答案是 D（Perform a factory reset of the device / 执行恢复出厂设置）[cite: 106]。\n\n• 为什么选 Perform a factory reset of the device：\n  - 题干已经明确两大前提：① 根因已定位为**操作系统安装损坏（corrupted OS installation）**；② 已经完成了恢复出厂设置前的两大经典准备动作——**备份全部用户数据（backing up all user data）**和**给设备充电（charging the device）**。接下来就应执行**恢复出厂设置**，彻底清除损坏状态并将设备恢复至干净的默认出厂环境。\n\n• 为什么不选 Check for and install the latest OS update（检查并安装最新系统更新，您错选的项）：\n  - 在已经损坏的操作系统上直接覆盖安装常规增量更新，通常无法彻底清除底层损坏或异常配置，还可能中途更新失败甚至加重故障；而且题干特意交代“已备份全部用户数据”，明显指向会清空数据的**恢复出厂设置**。\n\n• 为什么不选 Reboot into diagnostic startup mode 或 Downgrade the OS to the previous stable version：\n  - **选项 B（重启进入诊断启动模式/安全模式）**：用于排查是否是第三方应用引发故障，而本题已明确故障原因就是操作系统本身损坏。\n  - **选项 C（将系统降级到上一个稳定版本）**：大多数移动操作系统（如 iOS 和常规 Android 设备）因签名校验与回滚保护机制，并不支持直接常规降级。",
+      "en": "The correct answer is D (Perform a factory reset of the device). With a corrupted OS installation already identified as the root cause—and both classic prerequisites (backing up user data and charging the device) completed—a factory reset is the proper next step to wipe the corrupted state and restore a clean default environment.\n\n• Checking for and installing the latest OS update (A) does not reliably clear an already corrupted OS installation and is not the standard wipe-and-restore action implied by the completed full backup.\n• Diagnostic startup mode (B) is used to isolate third-party app issues after the cause is still unknown, and downgrading mobile OS versions (C) is generally restricted or unsupported."
+    },
+    "mnemonic": {
+      "zh": "口诀：移动设备已确认【OS 损坏 (corrupted OS)】+【已备份数据 + 已充电】，标准下一步必选【恢复出厂设置 (Factory reset)】！",
+      "en": "Exam Tip: Corrupted mobile OS + data backed up + device charged = Perform a factory reset."
+    }
+  },
+  {
+    "id": 303,
+    "type": "single",
+    "stem": {
+      "zh": "以下哪项不是解决移动设备非接触式支付（contactless payment）交易问题的有效排障步骤？",
+      "en": "Which of the following is not a valid troubleshooting step for resolving problems with contactless payment transactions on a mobile device?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Ensure the phone is awake and unlocked"
+      },
+      {
+        "key": "B",
+        "text": "If used, remove the device's EMF/RFID protective case"
+      },
+      {
+        "key": "C",
+        "text": "Enable NFC in phone settings"
+      },
+      {
+        "key": "D",
+        "text": "Verify payment card details in the mobile wallet app"
+      },
+      {
+        "key": "E",
+        "text": "Maintain very close proximity between the phone and the terminal"
+      },
+      {
+        "key": "F",
+        "text": "Enable airplane mode to reduce wireless interference"
+      }
+    ],
+    "answer": [
+      "F"
+    ],
+    "explanation": {
+      "zh": "【考点：反向否定题 + 移动设备 NFC 非接触式支付排障】\n正确答案是 F（Enable airplane mode to reduce wireless interference / 开启飞行模式以减少无线干扰）[cite: 107]。\n\n• 为什么选 F（题干问的是 is not a valid troubleshooting step，注意审题！）：\n  - 开启**飞行模式（Airplane mode）**会关闭设备的无线通信模块（蜂窝网络、Wi-Fi 等，部分设备上也会一并关闭 NFC），不仅无法帮助修复支付问题，反而会切断无线/网络连接，**直接导致非接触式支付或卡片验证失败**。\n\n• 为什么不选 Ensure the phone is awake and unlocked（确保手机处于唤醒并解锁状态，您错选的项）：\n  - 这是**完全有效且必需的**排障步骤！主流移动钱包（如 Apple Pay、Google Wallet）出于安全机制，要求手机屏幕亮起并通过密码/生物识别解锁后，才会激活并发送 NFC 支付令牌。\n\n• 其余选项（B、C、D、E）均为有效排障步骤：\n  - **选项 B（取下 EMF/RFID 防护手机壳）**：防屏蔽保护壳会直接阻断 NFC 电磁场信号。\n  - **选项 C（在设置中开启 NFC）**：非接触式支付依赖 NFC 近场通信硬件功能开启。\n  - **选项 D（核对移动钱包中的银行卡信息）**：卡片过期、信息错误或未验证会直接导致交易被拒。\n  - **选项 E（保持手机与终端极近距离）**：NFC 有效通信距离仅几厘米，距离过远无法读取。",
+      "en": "The correct answer is F (Enable airplane mode to reduce wireless interference). Note the negative question ('is NOT a valid troubleshooting step'). Airplane mode disables wireless radios (and can disable NFC or required connectivity), hindering rather than resolving contactless payments.\n\n• Ensuring the phone is awake and unlocked (A) IS a valid and usually mandatory step for security authentication before transmitting NFC payment tokens.\n• Removing EMF/RFID-blocking cases (B), enabling NFC (C), verifying card details in the wallet app (D), and holding the phone very close to the terminal (E) are all valid contactless payment troubleshooting steps."
+    },
+    "mnemonic": {
+      "zh": "口诀：审清【NOT（不是）】！NFC 移动支付需要解锁、开 NFC、去屏蔽壳、贴近读卡器、核对卡片；开启【飞行模式 (Airplane mode)】直接断无线，绝对是错操作！",
+      "en": "Exam Tip: Watch for 'NOT' — enabling Airplane mode is invalid for fixing NFC/contactless payments (unlocking, enabling NFC, removing RFID cases, verifying cards, and close proximity are all valid)."
+    }
+  },
+  {
+    "id": 304,
+    "type": "single",
+    "stem": {
+      "zh": "从不受信任的来源（即官方应用市场以外的网站和第三方应用商店）安装移动应用程序的行为被称为：",
+      "en": "The practice of installing mobile apps from untrusted sources (i.e., websites and app stores other than the official marketplaces) is referred to as:"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Sandboxing"
+      },
+      {
+        "key": "B",
+        "text": "Jailbreaking"
+      },
+      {
+        "key": "C",
+        "text": "Rooting"
+      },
+      {
+        "key": "D",
+        "text": "Sideloading"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：移动安全术语精准辨析——侧载（Sideloading） vs. 越狱（Jailbreaking） vs. Root】\n正确答案是 D（Sideloading / 侧载）[cite: 108]。\n\n• 为什么选 Sideloading（侧载）：\n  - 侧载**专指绕过官方应用商店（如 Google Play 或 App Store），直接从**第三方网站或非官方渠道**下载并安装应用程序包（如 Android 的 APK 文件）的**行为**。\n\n• 为什么不选 Jailbreaking（越狱，您错选的项）：\n  - **越狱（Jailbreaking）**是指突破 **iOS 系统限制**以获取系统最高权限并修改底层限制的过程。虽然越狱后常被用来侧载未签名应用，但“**从非官方来源安装应用程序这一行为本身**”的标准术语是 **Sideloading（侧载）**。\n\n• 为什么不选 Sandboxing 或 Rooting：\n  - **选项 A（Sandboxing / 沙盒机制）**：一种安全隔离技术，将每个应用限制在独立运行环境中，防止其随意访问其他应用数据或系统核心文件。\n  - **选项 C（Rooting / 获取 Root 权限）**：**Android 设备上对应 iOS 越狱的操作，指获取操作系统的超级管理员（Root）权限。",
+      "en": "The correct answer is D (Sideloading). Sideloading specifically refers to the practice of installing mobile apps from sources outside the official marketplace, such as third-party websites or alternative app stores.\n\n• Jailbreaking (B) removes OS-level restrictions on iOS devices to gain elevated privileges (which may allow unauthorized apps, but is distinct from the installation practice itself).\n• Rooting (C) is the Android equivalent of jailbreaking to gain superuser privileges, and Sandboxing (A) isolates apps from one another and from the OS for security."
+    },
+    "mnemonic": {
+      "zh": "口诀：分清动作和破权限——【从非官方商店装 App 的行为】=【侧载 (Sideloading)】；【破 iOS 限制拿高权限】=【越狱 (Jailbreaking)】；【拿 Android 超级权限】=【Rooting】！",
+      "en": "Exam Tip: Installing apps from outside official app stores = Sideloading (Jailbreaking = bypassing iOS restrictions; Rooting = gaining Android superuser access)."
+    }
+  },
+  {
+    "id": 305,
+    "type": "multiple",
+    "stem": {
+      "zh": "以下列出的哪些操作最有可能改善移动设备响应速度变慢（degraded response times）的问题？（选择 3 项）",
+      "en": "Which of the actions listed below would most likely improve degraded response times on a mobile device? (Select 3 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Installing operating system or application updates"
+      },
+      {
+        "key": "B",
+        "text": "Reviewing CPU, RAM, or storage usage for resource-heavy apps"
+      },
+      {
+        "key": "C",
+        "text": "Closing unnecessary background applications"
+      },
+      {
+        "key": "D",
+        "text": "Enabling developer options to generate more detailed system logs"
+      },
+      {
+        "key": "E",
+        "text": "Restarting the device to clear temporary processes"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "E"
+    ],
+    "explanation": {
+      "zh": "【考点：区分“能直接改善性能的修复动作”与“仅用于查看的诊断动作”】\n正确答案是 A、C、E[cite: 109]。\n\n• 为什么选 A、C、E（均能直接缓解卡顿、提升响应速度）：\n  1. **Installing operating system or application updates（安装操作系统或应用程序更新，选 A，您漏选的项）**：更新通常包含性能缺陷修复、内存泄漏补丁与运行效率优化，能有效改善响应迟缓。\n  2. **Closing unnecessary background applications（关闭不必要的后台应用程序，选 C）**：立即释放被占用的内存（RAM）与 CPU 算力。\n  3. **Restarting the device to clear temporary processes（重启设备以清除临时进程，选 E）**：清理挂起或异常驻留的后台进程及临时内存冲突，迅速恢复流畅度。\n\n• 为什么不选 Option B（查看 CPU、RAM 或存储占用以排查高耗能应用，您错选的项）：\n  - 关键在动词 **Reviewing（查看/检查）**：这只是一个**诊断和排查观察步骤**，光是“看一眼占用率”本身**并不会直接改善**设备的响应速度（必须配合关闭或卸载操作才会见效）。\n\n• 为什么不选 Option D（开启开发者选项以生成更详细的系统日志）：\n  - 记录更详细的调试日志反而会**增加额外的 CPU、内存和存储写入开销**，可能导致设备更卡顿而非更快。",
+      "en": "The correct answers are A, C, and E—each action directly improves sluggish response times: installing OS/app updates (A) fixes performance bugs and memory leaks, closing unnecessary background apps (C) frees RAM and CPU cycles immediately, and restarting the device (E) clears stuck temporary processes and refreshes memory.\n\n• Reviewing CPU, RAM, or storage usage (B) is purely a diagnostic/identification step; viewing resource metrics does not by itself improve performance.\n• Enabling detailed system logging via developer options (D) adds extra overhead and can worsen performance rather than improve it."
+    },
+    "mnemonic": {
+      "zh": "口诀：问【直接改善卡顿 (improve response times)】抓动词——【安装更新 (Install updates)】+【关后台 (Close apps)】+【重启清进程 (Restart)】！光【查看占用 (Reviewing)】只算诊断不算修复；开详细日志只会更卡！",
+      "en": "Exam Tip: Actions that improve sluggish mobile performance = Install updates + Close background apps + Restart ('Reviewing' usage is diagnostic only; verbose logging adds overhead)."
+    }
   }
 ]
