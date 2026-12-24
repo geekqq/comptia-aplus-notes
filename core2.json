@@ -10285,5 +10285,42 @@
       "zh": "口诀：移动应用【强制停止 (Force stop)】= 一刀切掉【所有相关进程】+【前台】+【后台】！但不会【禁用应用 (Disable)】，也不会【收回权限 (Revoke permissions)】！",
       "en": "Exam Tip: Force stop = Terminate all app processes + Stop foreground + Stop background (does NOT disable the app or revoke permissions)."
     }
+  },
+  {
+    "id": 301,
+    "type": "single",
+    "stem": {
+      "zh": "某移动设备开始安装操作系统更新，但每次都在完成 75% 时停止并回滚该过程。设备有充足的可用存储空间，且连接着高速网络。这一现象最强烈地表明了什么原因？",
+      "en": "An OS update installation begins on a mobile device but consistently stops and reverses the process at 75% complete. The device has plenty of free space and is on a fast network. What does this behavior most strongly suggest?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Corrupted update package"
+      },
+      {
+        "key": "B",
+        "text": "Insufficient amount of RAM"
+      },
+      {
+        "key": "C",
+        "text": "Battery charge below threshold"
+      },
+      {
+        "key": "D",
+        "text": "Exceeded data usage limit"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": {
+      "zh": "【考点：移动设备操作系统更新失败排查（安装中途固定进度回滚 = 更新包损坏）】\n正确答案是 A（Corrupted update package / 更新包损坏）[cite: 105]。\n\n• 为什么选 Corrupted update package（更新包损坏）：\n  - 题干明确排除了“存储空间不足（plenty of free space）”和“网络问题（fast network）”，并且指出更新**每次都在完全相同的 75% 进度处停止并回滚（consistently stops and reverses）**。在安装阶段每次卡死在同一百分比并触发回滚保护，最典型的原因就是本地下载的**更新包损坏或不完整**，导致解包、写入或完整性校验在特定位置反复失败，技术人员通常需要删除旧缓存的更新包后重新下载安装。\n\n• 为什么不选 Insufficient amount of RAM（RAM 内存不足，您错选的项）：\n  - 移动操作系统的更新安装程序运行在精简的预启动/恢复环境中，本身针对设备内存容量设计，一般不会出现“每次精确到 75% 才停止并回滚”的确定性现象。\n\n• 为什么不选 Battery charge below threshold 或 Exceeded data usage limit：\n  - **选项 C（电池电量低于阈值）**：移动设备通常会在**开始安装之前**就检测电量并直接阻止启动更新，而不是反复开始运行并在 75% 处回滚。\n  - **选项 D（超出数据流量上限）**：流量超限影响的是**下载阶段**，一旦已进入本地安装阶段（且当前连接高速网络），流量上限不会导致安装每次在 75% 处固定回滚。",
+      "en": "The correct answer is A (Corrupted update package). With sufficient free storage and a fast network explicitly confirmed, an OS update that starts installing and consistently halts and rolls back at the exact same point (75%) most strongly points to a corrupted or incomplete update package failing verification or extraction during installation—requiring deletion and re-download of the update file.\n\n• Insufficient RAM (B) is not the typical cause of a repeatable, deterministic rollback at a fixed installation percentage, as mobile OS updaters run within a constrained recovery environment tailored to the device.\n• Battery charge below threshold (C) normally prevents the update from starting in the first place, and an exceeded data usage limit (D) affects downloading prior to installation rather than causing repeatable installation rollbacks at 75%."
+    },
+    "mnemonic": {
+      "zh": "口诀：移动系统更新【有空间+网速快】却【每次固定在 75% 停止回滚 (consistently stops and reverses)】，直接锁定【更新包损坏 (Corrupted update package)】——删包重下即可！电量不够是根本不让开装！",
+      "en": "Exam Tip: Mobile OS update with plenty of space and fast network that consistently stops and rolls back at 75% = Corrupted update package (low battery blocks install from starting)."
+    }
   }
 ]
