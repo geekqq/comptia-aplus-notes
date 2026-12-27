@@ -10484,5 +10484,227 @@
       "zh": "口诀：问【直接改善卡顿 (improve response times)】抓动词——【安装更新 (Install updates)】+【关后台 (Close apps)】+【重启清进程 (Restart)】！光【查看占用 (Reviewing)】只算诊断不算修复；开详细日志只会更卡！",
       "en": "Exam Tip: Actions that improve sluggish mobile performance = Install updates + Close background apps + Restart ('Reviewing' usage is diagnostic only; verbose logging adds overhead)."
     }
+  },
+  {
+    "id": 306,
+    "type": "single",
+    "stem": {
+      "zh": "一名员工发现自己的私人照片和联系人未经同意被发布到公共社交媒体网站上。技术人员检查设备后，发现存在用户不记得安装过的具有管理员权限的应用。要彻底修复该设备并消除未授权访问，最佳行动方案是什么？",
+      "en": "An employee notices their private photos and contacts have been posted to a public social media site without their consent. A technician inspects the device and finds apps with administrative privileges that the user does not remember installing. What is the best course of action to fully remediate the device and remove unauthorized access?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Uninstall the suspicious apps"
+      },
+      {
+        "key": "B",
+        "text": "Perform a full malware scan"
+      },
+      {
+        "key": "C",
+        "text": "Reset the device to factory defaults"
+      },
+      {
+        "key": "D",
+        "text": "Quarantine the device via MDM"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：移动设备遭遇提权恶意应用入侵后的彻底修复（恢复出厂设置）】\n正确答案是 C（Reset the device to factory defaults / 将设备恢复为出厂默认设置）[cite: 110]。\n\n• 为什么选 Reset the device to factory defaults：\n  - 设备已确认发生严重安全事件（隐私照片和联系人被外泄），且发现了用户不知情的**拥有管理员权限（administrative privileges）的可疑应用**。由于恶意程序可能已利用高权限篡改系统设置或植入隐藏后门，要**彻底修复设备并清除一切未授权访问（fully remediate the device and remove unauthorized access）**，最可靠的做法是将设备**恢复出厂设置**（并在清理完毕后修改相关账号密码）。\n\n• 为什么不选 Uninstall the suspicious apps（卸载可疑应用，您错选的项）：\n  - 仅手动卸载肉眼看到的可疑应用，无法保证清除了所有潜伏的恶意组件、持久化后门、隐藏权限或被篡改的系统配置，达不到“彻底修复”的安全要求。\n\n• 为什么不选 Perform a full malware scan 或 Quarantine the device via MDM：\n  - **选项 B（执行全面恶意软件扫描）**：具有管理员权限的恶意软件可能规避检测或破坏安全软件，扫描结果无法保证设备百分之百干净可信。\n  - **选项 D（通过 MDM 隔离设备）**：隔离只起到临时断网遏制扩散的作用，属于应急止损措施，并不会将设备内部的恶意应用与未授权访问彻底清除。",
+      "en": "The correct answer is C (Reset the device to factory defaults). When unknown apps have gained administrative privileges and actively exfiltrated private data, only a factory reset reliably wipes hidden payloads, persistence mechanisms, and unauthorized changes to fully remediate the device and remove unauthorized access.\n\n• Simply uninstalling the suspicious apps (A) may leave behind hidden components, secondary malware, or altered permissions.\n• A full malware scan (B) cannot guarantee complete eradication after administrative compromise, and quarantining via MDM (D) only isolates the device temporarily without removing the threat."
+    },
+    "mnemonic": {
+      "zh": "口诀：移动设备发现【未知管理员权限 App】+【隐私数据已外泄】+ 要求【彻底修复 (fully remediate)】，别只卸载或杀毒，直接【恢复出厂设置 (Reset to factory defaults)】！",
+      "en": "Exam Tip: Unknown admin-privileged apps + data exfiltration + fully remediate = Factory reset."
+    }
+  },
+  {
+    "id": 307,
+    "type": "single",
+    "stem": {
+      "zh": "一名技术人员正在排查一台无法连接到 Microsoft Update 服务器的电脑。技术人员希望使用内置的自动化工具来诊断常见的更新问题。应使用哪个实用工具？",
+      "en": "A technician is troubleshooting a PC that cannot connect to Microsoft Update servers. The technician wants to use a built-in automated tool to diagnose common update problems. Which utility should the technician use?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Windows Update service"
+      },
+      {
+        "key": "B",
+        "text": "System File Checker"
+      },
+      {
+        "key": "C",
+        "text": "Windows Update Troubleshooter"
+      },
+      {
+        "key": "D",
+        "text": "Network Troubleshooter"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：Windows 内置自动化更新排障工具（Windows Update Troubleshooter）】\n正确答案是 C（Windows Update Troubleshooter / Windows 更新疑难解答）[cite: 111]。\n\n• 为什么选 Windows Update Troubleshooter：\n  - 题干明确要求使用“**内置自动化工具来诊断常见的更新问题（built-in automated tool to diagnose common update problems）**”。**Windows 更新疑难解答**正是专门针对 Windows Update 的自动化诊断工具，可自动检测并修复更新服务未运行、更新缓存损坏、组件异常及连接 Microsoft Update 服务器失败等常见问题。\n\n• 为什么不选 Network Troubleshooter（网络疑难解答，您错选的项）：\n  - **网络疑难解答**只负责诊断通用的网络连接故障（如网卡、IP、DHCP 或常规联网中断），题干并没有说整台电脑断网，而是专门针对**诊断常见的更新问题（common update problems）**，因此精准匹配 **Windows Update Troubleshooter**。\n\n• 为什么不选 Windows Update service 或 System File Checker：\n  - **选项 A（Windows Update service / `wuauserv`）**：是负责在后台下载和安装更新的系统服务，而非用于诊断故障的自动化排障工具。\n  - **选项 B（System File Checker / `sfc /scannow`）**：用于扫描并修复损坏的 Windows 核心系统文件，不是专门用于自动化诊断更新问题的内置疑难解答工具。",
+      "en": "The correct answer is C (Windows Update Troubleshooter). It is the built-in automated utility specifically designed to diagnose and repair common Windows Update failures, including service errors, corrupted update caches, and connectivity issues with Microsoft Update servers.\n\n• Network Troubleshooter (D) checks general network connectivity rather than Windows Update-specific problems.\n• Windows Update service (A) is the background service that performs updates (not a diagnostic tool), and System File Checker (B) repairs corrupted OS system files rather than specifically diagnosing common update issues."
+    },
+    "mnemonic": {
+      "zh": "口诀：审题找精准词——内置自动诊断【常见更新问题 (common update problems)】，直接对号入座选【Windows Update Troubleshooter】！泛泛的断网才用 Network Troubleshooter！",
+      "en": "Exam Tip: Built-in automated tool for common update problems = Windows Update Troubleshooter."
+    }
+  },
+  {
+    "id": 308,
+    "type": "single",
+    "stem": {
+      "zh": "一名技术人员正在记录一张新的支持工单。哪一项主要用于确保未来的报表能够统计特定、重复出现问题的发生频率？",
+      "en": "A technician is logging a new support ticket. Which item is primarily used to ensure that future reporting can track the frequency of specific, recurring problems?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Issue description"
+      },
+      {
+        "key": "B",
+        "text": "Category"
+      },
+      {
+        "key": "C",
+        "text": "Severity level of the issue"
+      },
+      {
+        "key": "D",
+        "text": "Escalation level"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "zh": "【考点：IT 工单系统字段作用（分类 Category 用于统计分析与报表追踪）】\n正确答案是 B（Category / 类别）[cite: 112]。\n\n• 为什么选 Category（类别）：\n  - 在工单系统中，**Category（分类/类别）**是标准化的预设选项字段（例如：网络、打印机、软件崩溃、密码重置）。使用统一的分类标签后，系统在生成报表时才能准确聚合数据，高效统计并追踪**特定且重复出现的问题的发生频率（track the frequency of specific, recurring problems）**，进而协助 IT 部门识别高频根因。\n\n• 为什么不选 Issue description（问题描述，您错选的项）：\n  - **问题描述**属于自由输入的非结构化文本，每位技术人员或用户的措辞都不相同（例如“连不上网” vs. “Wi-Fi 断了”），无法直接用于精准的自动化频率统计和报表归类。\n\n• 为什么不选 Severity level of the issue 或 Escalation level：\n  - **选项 C（问题严重级别）**：用于衡量故障对业务的影响程度和响应优先级（如低/中/高/紧急），不能区分具体是哪类问题。\n  - **选项 D（升级级别）**：用于标示工单当前所处的技术支持层级（如一线 Tier 1、二线 Tier 2 或三线 Tier 3），用于派单流转而非统计问题类型频率。",
+      "en": "The correct answer is B (Category). Standardized ticket categories allow reporting tools to group, filter, and measure the exact frequency of specific recurring issues over time so teams can spot trends and address root causes.\n\n• Issue description (A) contains unstructured free-form text whose inconsistent wording makes automated trend reporting unreliable.\n• Severity level (C) indicates urgency/business impact, and escalation level (D) indicates the assigned support tier—neither classifies recurring problem types."
+    },
+    "mnemonic": {
+      "zh": "口诀：工单系统要出【报表统计高频重复问题 (reporting / track frequency of recurring problems)】，必须靠标准化的下拉标签【Category（类别）】！自由文本描述没法直接汇总！",
+      "en": "Exam Tip: Ticket field used for reporting and tracking frequency of recurring problems = Category (free-text Issue description cannot be easily aggregated)."
+    }
+  },
+  {
+    "id": 309,
+    "type": "single",
+    "stem": {
+      "zh": "一名桌面技术支持人员正在更新一张支持工单，以记录为排查网络打印机所执行的步骤。哪个字段应包含这些步骤的客观、简明摘要？",
+      "en": "A desktop technician is updating a support ticket with the steps performed to troubleshoot a network printer. Which field should contain a factual, concise summary of these steps?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Issue description"
+      },
+      {
+        "key": "B",
+        "text": "Progress notes"
+      },
+      {
+        "key": "C",
+        "text": "Resolution summary"
+      },
+      {
+        "key": "D",
+        "text": "Escalation level"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "zh": "【考点：IT 工单字段区分（进度备注 Progress notes vs. 解决摘要 Resolution summary）】\n正确答案是 B（Progress notes / 进度备注）[cite: 113]。\n\n• 为什么选 Progress notes（进度备注）：\n  - 题干的时态和语境是“**正在更新工单（is updating a support ticket）**，记录**已执行的排查步骤（the steps performed to troubleshoot）**”，尚未提及问题已经彻底解决或准备结单。在工单处理期间，用来持续记录每一步客观、简明排障操作和测试结果的正是 **Progress notes（进度备注/工作日志）**，方便同事交接与后续审计。\n\n• 为什么不选 Resolution summary（解决摘要，您错选的项）：\n  - **解决摘要**是在问题**已经修复、工单准备关闭（closing the ticket）**时填写的字段，用来概括最终的根本原因和最终采取的修复方案；而不是在排障过程中更新操作步骤流水账的地方。\n\n• 为什么不选 Issue description 或 Escalation level：\n  - **选项 A（问题描述）**：在建单初期记录用户报告的故障现象和症状。\n  - **选项 D（升级级别）**：指明工单所处的技术支持级别（Tier 1/2/3）。",
+      "en": "The correct answer is B (Progress notes). Because the technician is actively updating the ticket with troubleshooting steps already performed (with no indication the issue is closed), those factual, concise updates belong in Progress notes so other technicians can follow the work history.\n\n• Resolution summary (C) is completed when closing a resolved ticket to document the final root cause and fix—not for ongoing troubleshooting step updates.\n• Issue description (A) captures the initial reported symptoms, and Escalation level (D) denotes the support tier."
+    },
+    "mnemonic": {
+      "zh": "口诀：工单两大记录字段看阶段——【排障更新中 (updating) 记录每一步排查操作】填【进度备注 (Progress notes)】；【修好准备关单 (closing) 汇总最终方案】才填【解决摘要 (Resolution summary)】！",
+      "en": "Exam Tip: Updating a ticket with troubleshooting steps performed = Progress notes (Resolution summary is written when closing a resolved ticket)."
+    }
+  },
+  {
+    "id": 310,
+    "type": "single",
+    "stem": {
+      "zh": "一名技术人员正试图在储藏室中找到一台尚未分配的网络交换机。资产清单仅提供了物理外观描述和一个内部资产 ID（internal asset ID）。技术人员应使用设备上的哪个标识符将实物与文档记录进行核对匹配？",
+      "en": "A technician is attempting to locate an unassigned network switch in a storage room. The inventory list provides only a physical description and an internal asset ID. Which identifier on the device should the technician use to match the physical item to the documentation?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Device model number"
+      },
+      {
+        "key": "B",
+        "text": "Manufacturer serial number"
+      },
+      {
+        "key": "C",
+        "text": "Device MAC address"
+      },
+      {
+        "key": "D",
+        "text": "Physical asset tag"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：IT 资产追踪标识匹配（内部资产 ID <-> 物理资产标签 Physical asset tag）】\n正确答案是 D（Physical asset tag / 物理资产标签）[cite: 114]。\n\n• 为什么选 Physical asset tag（物理资产标签）：\n  - 题干明确限制“资产清单上**仅**提供了物理描述和**内部资产 ID（internal asset ID）**”。企业在内部资产管理中会将这个内部资产 ID（通常印成条码或二维码编号）直接张贴在硬件机身外壳上，即**物理资产标签（Physical asset tag）**。因此，技术人员只需核对交换机机身粘贴的资产标签即可与清单上的内部资产 ID 一一对应。\n\n• 为什么不选 Manufacturer serial number（厂商序列号，您错选的项）：\n  - 虽然厂商序列号每台设备唯一，但题干已说明**清单上根本没有记录序列号**（只有物理描述和内部资产 ID），所以靠机身背面的出厂序列号无法与该份清单进行核对。\n\n• 为什么不选 Device model number 或 Device MAC address：\n  - **选项 A（设备型号）**：同批采购的交换机型号完全相同，无法区分具体某一台设备，且清单未提供具体型号。\n  - **选项 C（设备 MAC 地址）**：清单并未记录 MAC 地址，因此无法拿设备上的 MAC 地址去匹配该清单。",
+      "en": "The correct answer is D (Physical asset tag). Because the inventory list contains only a physical description and the organization's internal asset ID, the matching identifier affixed to the switch itself is its physical asset tag (which displays that internal ID, often as a barcode).\n\n• Manufacturer serial number (B) and MAC address (C) are not listed on this inventory record, so they cannot be used to match against the provided documentation.\n• Device model number (A) is neither listed nor unique to an individual switch."
+    },
+    "mnemonic": {
+      "zh": "口诀：审题看清单里给了啥——清单只给【内部资产 ID (internal asset ID)】，机身唯一能对上的就是公司自己贴的【物理资产标签 (Physical asset tag)】！清单没写序列号/MAC 就对不上！",
+      "en": "Exam Tip: Inventory list shows only internal asset ID -> match using the device's Physical asset tag."
+    }
+  },
+  {
+    "id": 311,
+    "type": "single",
+    "stem": {
+      "zh": "以下哪个术语用于描述组织从外部供应商获取商品、服务或设备时遵循的结构化流程？",
+      "en": "Which of the following terms is used to describe a structured process organizations follow to acquire goods, services, or equipment from external suppliers?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Asset management process"
+      },
+      {
+        "key": "B",
+        "text": "Resource scheduling framework"
+      },
+      {
+        "key": "C",
+        "text": "Procurement life cycle"
+      },
+      {
+        "key": "D",
+        "text": "Inventory management plan"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：IT 采购生命周期（Procurement life cycle）的定义】\n正确答案是 C（Procurement life cycle / 采购生命周期）[cite: 115]。\n\n• 为什么选 Procurement life cycle（采购生命周期）：\n  - **采购生命周期（Procurement life cycle）**特指组织**从外部供应商处获取商品、服务或设备（acquire goods, services, or equipment from external suppliers）**所遵循的全套结构化流程，通常涵盖需求识别、供应商评估筛选、询价/招标、审批下单（PO）、收货验收以及发票付款等环节。\n\n• 为什么不选 Resource scheduling framework（资源调度框架，您错选的项）：\n  - **资源调度框架**关注的是如何安排、分配内部现有的人力或设备使用档期与时间表，而不是面向外部供应商采购软硬件和服务。\n\n• 为什么不选 Asset management process 或 Inventory management plan：\n  - **选项 A（资产管理流程）**：主要管理设备采购入账**之后**的整个持有阶段（分配、维护、折旧、盘点、退役销毁）。\n  - **选项 D（库存管理计划）**：侧重于仓库备件和耗材的库存数量监控、补货阈值与仓储周转，而非从外部获取商品、服务和设备的完整采购流程。",
+      "en": "The correct answer is C (Procurement life cycle). Procurement life cycle defines the end-to-end structured process organizations follow to acquire goods, services, or equipment from external suppliers—from identifying needs and selecting vendors to issuing purchase orders, receiving deliveries, and processing payment.\n\n• Resource scheduling framework (B) allocates internal personnel or equipment time rather than acquiring items externally.\n• Asset management process (A) governs tracking and maintaining assets after acquisition, and an inventory management plan (D) focuses on monitoring stock levels and storage."
+    },
+    "mnemonic": {
+      "zh": "口诀：抓住动作【acquire（获取/购买）】+【from external suppliers（来自外部供应商）】= 秒选【采购生命周期 (Procurement life cycle)】！入库后管资产叫 Asset management，看库存数量叫 Inventory management！",
+      "en": "Exam Tip: Structured process to acquire goods, services, or equipment from external suppliers = Procurement life cycle."
+    }
   }
 ]
