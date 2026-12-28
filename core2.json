@@ -10706,5 +10706,227 @@
       "zh": "口诀：抓住动作【acquire（获取/购买）】+【from external suppliers（来自外部供应商）】= 秒选【采购生命周期 (Procurement life cycle)】！入库后管资产叫 Asset management，看库存数量叫 Inventory management！",
       "en": "Exam Tip: Structured process to acquire goods, services, or equipment from external suppliers = Procurement life cycle."
     }
+  },
+  {
+    "id": 312,
+    "type": "single",
+    "stem": {
+      "zh": "哪项资产记录详情有助于在审计期间验证软件合规性？",
+      "en": "Which asset record detail helps verify software compliance during an audit?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Assigned user information"
+      },
+      {
+        "key": "B",
+        "text": "Software usage logs"
+      },
+      {
+        "key": "C",
+        "text": "Asset procurement date"
+      },
+      {
+        "key": "D",
+        "text": "License entitlement count"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：软件资产合规审计的核心比对指标（许可证授权数量 / License entitlement count）】\n正确答案是 D（License entitlement count / 许可证授权数量）[cite: 91]。\n\n• 为什么选 License entitlement count（许可证授权数量）：\n  - 软件合规审计的核心，是将组织**实际部署安装的软件份数**与合法购买的**许可证授权数量（License entitlement count）**进行比对，以此确认是否存在超量安装或未授权使用（盗版/超许可违约）风险。\n\n• 为什么不选 Software usage logs（软件使用日志，您错选的项）：\n  - **软件使用日志**记录的是用户打开或使用软件的频率与时长，主要用于优化采购成本、回收闲置许可（License harvesting），**无法证明公司合法购买了多少份授权**，不能用来直接验证授权合规性。\n\n• 为什么不选 Assigned user information 或 Asset procurement date：\n  - **选项 A（已分配用户信息）**：用于确认硬件或账号由谁负责保管，无法核实总授权数是否覆盖实际安装量。\n  - **选项 C（资产采购日期）**：用于跟踪购置时间、保修期及财务折旧，不直接反映可用的软件许可配额数量。",
+      "en": "The correct answer is D (License entitlement count). A software compliance audit compares the number of deployed software installations against the organization's legally purchased license entitlement count to verify that usage stays within authorized limits.\n\n• Software usage logs (B) track how often software is launched or used (helpful for reclaiming unused licenses and cost optimization), not how many licenses the organization is legally entitled to run.\n• Assigned user information (A) tracks asset accountability, and asset procurement date (C) tracks purchase timing, warranties, and depreciation—neither proves license count compliance."
+    },
+    "mnemonic": {
+      "zh": "口诀：审计查【软件合规 (software compliance)】，核对的是“买了多少合法名额”=【许可证授权数量 (License entitlement count)】！使用日志【usage logs】只管看谁用得勤、省不省钱！",
+      "en": "Exam Tip: Verify software compliance during an audit = License entitlement count (installed copies vs. purchased seats); usage logs only measure frequency."
+    }
+  },
+  {
+    "id": 313,
+    "type": "single",
+    "stem": {
+      "zh": "一名技术人员正在所有企业工作站上执行每月的防病毒特征库更新。该流程有完整文档记录、风险较低，并遵循预先批准的程序。在正式变更管理流程中，该请求应归类为哪一种？",
+      "en": "A technician is performing a monthly update of antivirus definitions on all corporate workstations. This process is documented, low risk, and follows a pre-approved procedure. How should this request be classified within the formal change management process?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Standard change"
+      },
+      {
+        "key": "B",
+        "text": "Normal change"
+      },
+      {
+        "key": "C",
+        "text": "Routine change"
+      },
+      {
+        "key": "D",
+        "text": "Emergency change"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": {
+      "zh": "【考点：正式变更管理三大标准分类——标准变更（Standard change）】\n正确答案是 A（Standard change / 标准变更）[cite: 92]。\n\n• 为什么选 Standard change（标准变更）：\n  - 在正式的 ITIL / CompTIA A+ 变更管理框架中，**只有三大官方正式类别**：**标准变更（Standard）**、**普通变更（Normal）**和**紧急变更（Emergency）**。\n  - 题干的三个特征——**有文档记录（documented）+ 低风险（low risk）+ 遵循预先批准的程序（pre-approved procedure）**，正是 Standard change（标准变更） 的教科书定义，无需每次重复召开变更委员会会议审批。\n\n• 为什么不选 Routine change（常规变更，您错选的项）：\n  - **“Routine change” 是典型的混淆干扰项**，它**不是**正式变更管理流程中的官方分类名称！看到“每月重复”容易误选，但规范术语必须选 **Standard change**。\n\n• 为什么不选 Normal change 或 Emergency change：\n  - **选项 B（Normal change / 普通变更）**：没有预先批准，需要经过正式风险评估与变更委员会（CAB）审批后在计划窗口实施。\n  - **选项 D（Emergency change / 紧急变更）**：用于常规维护窗口之外紧急修复严重故障或重大安全漏洞。",
+      "en": "The correct answer is A (Standard change). Formal change management recognizes three official categories: Standard, Normal, and Emergency. A documented, low-risk, repeatable change following a pre-approved procedure (like monthly antivirus definition updates) is by definition a Standard change.\n\n• Routine change (C) is a non-standard distractor—not one of the formal change management classifications.\n• Normal changes (B) are not pre-approved and require risk assessment and CAB approval; Emergency changes (D) address urgent critical incidents or security vulnerabilities outside regular windows."
+    },
+    "mnemonic": {
+      "zh": "口诀：死记正式变更【只有三类】，绝无其他——①【文档完善+低风险+预批准 (pre-approved)】= Standard change（标准变更）；②要评估+CAB审批 = Normal；③火烧眉毛立刻改 = Emergency！（连做三题踩坑注意：Routine / High-impact / High-priority 全是编出来的干扰词！）",
+      "en": "Exam Tip: Only 3 formal change types exist — Standard (pre-approved, low risk, documented), Normal, and Emergency. Ignore distractors like 'Routine', 'High-impact', or 'High-priority'."
+    }
+  },
+  {
+    "id": 314,
+    "type": "single",
+    "stem": {
+      "zh": "某组织计划将其整个本地电子邮件系统迁移到云端提供商。该过程需要正式审批和风险评估。根据变更管理程序，这代表哪种变更类型？",
+      "en": "An organization plans to move its entire on-premises email system to a cloud-based provider. This process requires formal approval and risk assessment. According to change management procedures, which change type does this represent?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Standard change"
+      },
+      {
+        "key": "B",
+        "text": "Normal change"
+      },
+      {
+        "key": "C",
+        "text": "High-impact change"
+      },
+      {
+        "key": "D",
+        "text": "Emergency change"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "zh": "【考点：正式变更管理三大标准分类——普通变更（Normal change）】\n正确答案是 B（Normal change / 普通变更）[cite: 93]。\n\n• 为什么选 Normal change（普通变更）：\n  - 将整套本地邮件系统迁移到云端属于有计划但非预先批准的重大变动，题干明确指出其**需要正式审批和风险评估（requires formal approval and risk assessment）**。在正式变更管理的三大分类中，所有需要走标准风险评估与变更委员会（CAB）审批流程的非紧急变更，均归类为 **Normal change（普通变更）**。\n\n• 为什么不选 High-impact change（高影响变更，您错选的项）：\n  - 虽然全公司邮件迁移在业务上确实“影响很大”，但 **“High-impact change” 同样不是正式变更管理流程中的标准分类名称**（与第 313 题的 Routine change 属于同一类出题陷阱），在官方分类中必须归入 **Normal change**。\n\n• 为什么不选 Standard change 或 Emergency change：\n  - **选项 A（Standard change / 标准变更）**：仅适用于低风险、经常重复且已获预批准的操作，邮件上云绝不属于标准变更。\n  - **选项 D（Emergency change / 紧急变更）**：针对突发重大故障或紧迫漏洞的应急修补，而本题是提前规划的迁移项目（plans to move）。",
+      "en": "The correct answer is B (Normal change). Any planned change that is not pre-approved and requires formal risk assessment and CAB approval—such as migrating an entire on-premises email system to the cloud—is classified as a Normal change.\n\n• High-impact change (C) describes the business scope informally but is NOT one of the three formal change management categories (Standard, Normal, Emergency).\n• Standard changes (A) are low-risk and pre-approved, and Emergency changes (D) are reserved for urgent out-of-window responses rather than planned migrations."
+    },
+    "mnemonic": {
+      "zh": "口诀：和上一题连起来背——只要看到【计划内 + 需正式审批 + 风险评估 (formal approval and risk assessment)】，哪怕业务影响再大，在正式分类里也是【Normal change（普通变更）】！别被 High-impact change 骗了！",
+      "en": "Exam Tip: Planned change requiring formal approval and risk assessment = Normal change ('High-impact change' is not a formal change category)."
+    }
+  },
+  {
+    "id": 315,
+    "type": "single",
+    "stem": {
+      "zh": "发现一个严重的安全漏洞，该漏洞允许未经授权远程访问主文件服务器。必须在常规维护窗口之外立即应用补丁。技术人员应在变更请求表上选择哪个正式变更类别？",
+      "en": "A critical security vulnerability is discovered that allows unauthorized remote access to the primary file server. An immediate patch must be applied outside the regular maintenance window. Which formal change category should the technician select on the change request form?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Standard change"
+      },
+      {
+        "key": "B",
+        "text": "Normal change"
+      },
+      {
+        "key": "C",
+        "text": "High-priority change"
+      },
+      {
+        "key": "D",
+        "text": "Emergency change"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：正式变更管理三大标准分类——紧急变更（Emergency change）】\n正确答案是 D（Emergency change / 紧急变更）[cite: 94]。\n\n• 为什么选 Emergency change（紧急变更）：\n  - 主文件服务器暴露出允许未授权远程访问的**严重安全漏洞（critical security vulnerability）**，且**必须在常规维护窗口之外立即打补丁（immediate patch outside the regular maintenance window）**，这正是 Emergency change（紧急变更） 的标准定义。紧急变更会走加急审批通道（如紧急变更委员会 ECAB）以最快速度消除威胁，并在事后补全复盘文档。\n\n• 为什么不选 High-priority change（高优先级变更，您错选的项）：\n  - **“High-priority change” 与前两题的 Routine change`、`High-impact change 一样，属于伪造的正式分类干扰项**！优先级（Priority）可以是工单属性，但正式变更请求表上的三大法定变更类别只有 **Standard / Normal / Emergency**。\n\n• 为什么不选 Standard change 或 Normal change：\n  - **选项 A（Standard change / 标准变更）**：低风险、预批准的日常操作。\n  - **选项 B（Normal change / 普通变更）**：需按正常周期审批并在常规维护窗口执行，无法满足“立即在窗口外修复”的紧迫性要求。",
+      "en": "The correct answer is D (Emergency change). Applying an immediate patch outside the regular maintenance window to mitigate a critical security vulnerability on the primary file server is a textbook Emergency change—handled via an expedited approval process.\n\n• High-priority change (C) is a distractor label, NOT one of the three formal change categories (Standard, Normal, Emergency).\n• Standard changes (A) are pre-approved low-risk procedures, and Normal changes (B) wait for standard CAB scheduling inside regular maintenance windows."
+    },
+    "mnemonic": {
+      "zh": "口诀：三连题大总结——正式变更类别【只有 Standard、Normal、Emergency 三兄弟】！本题【严重漏洞 + 维护窗口外立刻打补丁 (outside regular maintenance window)】直接秒选【Emergency change（紧急变更）】！彻底拉黑 Routine / High-impact / High-priority 三个假类别！",
+      "en": "Exam Tip: Critical vulnerability + immediate patch outside regular maintenance window = Emergency change (formal types are ONLY Standard, Normal, and Emergency)."
+    }
+  },
+  {
+    "id": 316,
+    "type": "single",
+    "stem": {
+      "zh": "一名技术人员提交了一项普通变更请求（normal change request），以升级所有生产服务器上的操作系统。变更管理流程中的哪一要素确保该变更获得正式授权？",
+      "en": "A technician submits a normal change request to upgrade the operating system on all production servers. Which element of the change management process ensures that the change is formally authorized?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Request justification"
+      },
+      {
+        "key": "B",
+        "text": "Managerial sign-off"
+      },
+      {
+        "key": "C",
+        "text": "Assignment of responsible staff members"
+      },
+      {
+        "key": "D",
+        "text": "Change board approvals"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：普通变更的正式授权机制——变更委员会审批（Change board approvals / CAB）】\n正确答案是 D（Change board approvals / 变更委员会审批）[cite: 95]。\n\n• 为什么选 Change board approvals（变更委员会审批）：\n  - 对于影响**所有生产服务器**的**普通变更请求（normal change request）**，必须由跨部门的**变更委员会（Change Advisory Board, CAB）**综合评估业务影响、技术风险、测试结果与回滚方案后给出正式批准（Change board approvals），这才是确保变更获得**正式授权（formally authorized）**的核心治理环节。\n\n• 为什么不选 Request justification（申请理由，您错选的项）：\n  - **申请理由**是提交变更申请表时填写的**原因说明**（解释“为什么要做这次升级”），属于待审材料本身，**并不能赋予变更正式的执行授权**。\n\n• 为什么不选 Managerial sign-off 或 Assignment of responsible staff members：\n  - **选项 B（管理层签字）**：单一主管签字可能适用于小范围内部审批或提交前初审，但涉及全生产环境服务器的普通变更，标准正式授权主体是 **Change board（变更委员会 / CAB）**。\n  - **选项 C（分配负责人员）**：确定“由谁去执行和保障该变更”，属于实施准备环节而非授权审批环节。",
+      "en": "The correct answer is D (Change board approvals). For a normal change affecting all production servers, formal authorization comes from the Change Advisory Board (change board) reviewing risk, impact, testing, and rollback plans before granting approval.\n\n• Request justification (A) only states the business reason for proposing the change—it does not authorize it.\n• Managerial sign-off (B) is not the formal governance approval required for broad production-server normal changes compared to the Change Advisory Board, and assigning responsible staff (C) defines execution ownership rather than authorization."
+    },
+    "mnemonic": {
+      "zh": "口诀：普通变更上生产服务器（normal change + production servers），谁给【正式授权 (formally authorized)】？认准【变更委员会审批 (Change board approvals / CAB)】！申请理由【justification】只是递交的说辞！",
+      "en": "Exam Tip: Formal authorization for a normal change on production servers = Change board approvals (CAB), not request justification."
+    }
+  },
+  {
+    "id": 317,
+    "type": "single",
+    "stem": {
+      "zh": "在变更管理生命周期中，对拟议变更进行的正式同行评审（formal peer review）通常发生在：",
+      "en": "In the change management lifecycle, formal peer review of a proposed change typically occurs:"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "During sandbox testing of the proposed change"
+      },
+      {
+        "key": "B",
+        "text": "After the change has failed in production"
+      },
+      {
+        "key": "C",
+        "text": "Before the implementation phase"
+      },
+      {
+        "key": "D",
+        "text": "After the change has been fully implemented"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：变更管理生命周期阶段顺序——正式同行评审在实施之前（Before the implementation phase）】\n正确答案是 C（Before the implementation phase / 在实施阶段之前）[cite: 96]。\n\n• 为什么选 Before the implementation phase（在实施阶段之前）：\n  - 对**拟议变更（proposed change）**进行**正式同行评审（formal peer review）**的目的，是在真正动手变更生产系统**之前**，由同行技术专家复核变更方案、技术准确性、风险评估及回滚计划，把潜在错误扼杀在上线前，因此通常发生在**实施阶段之前（Before the implementation phase）**。\n\n• 为什么不选 During sandbox testing of the proposed change（在沙盒测试期间，您错选的项）：\n  - **沙盒测试**是在隔离测试环境中验证技术可行性和兼容性（属于测试执行阶段），而**正式同行评审**是独立的审核把关环节（不仅看测试动作，还审查完整变更计划、影响范围和回滚方案），两者并不同时发生，规范的阶段归属是在**实施阶段之前（Before the implementation phase）**。\n\n• 为什么不选 After the change has failed in production 或 After the change has been fully implemented：\n  - **选项 B（在生产环境失败后）**：此时应立刻执行回滚并事后复盘，早已错过对拟议变更进行事前评审的时机。\n  - **选项 D（完全实施之后）**：实施完成后进行的是实施后审查（Post-implementation review / PIR）和文档归档，不是对“拟议变更（proposed change）”的事前同行评审。",
+      "en": "The correct answer is C (Before the implementation phase). Formal peer review evaluates a proposed change's technical accuracy, risk analysis, documentation, and rollback plan prior to executing it in production—so it occurs before the implementation phase to catch defects early.\n\n• Sandbox testing (A) validates how a change behaves in an isolated test environment, which is distinct from the formal peer review governance step prior to implementation.\n• Reviewing after production failure (B) is reactive post-mortem/incident analysis, and reviewing after full implementation (D) is a post-implementation review (PIR) rather than reviewing a proposed change."
+    },
+    "mnemonic": {
+      "zh": "口诀：审题抓【proposed change（拟议中的变更）】+【formal peer review（正式同行评审）】= 必然发生在动手上线之前的【实施阶段之前 (Before the implementation phase)】！上线后才做的是事后复盘 (PIR)！",
+      "en": "Exam Tip: Formal peer review of a proposed change = Before the implementation phase (after implementation = post-implementation review)."
+    }
   }
 ]
