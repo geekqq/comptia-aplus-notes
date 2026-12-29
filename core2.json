@@ -10928,5 +10928,351 @@
       "zh": "口诀：审题抓【proposed change（拟议中的变更）】+【formal peer review（正式同行评审）】= 必然发生在动手上线之前的【实施阶段之前 (Before the implementation phase)】！上线后才做的是事后复盘 (PIR)！",
       "en": "Exam Tip: Formal peer review of a proposed change = Before the implementation phase (after implementation = post-implementation review)."
     }
+  },
+  {
+    "id": 318,
+    "type": "single",
+    "stem": {
+      "zh": "在标准的变更管理工作流程中，最终用户验收（end-user acceptance）通常发生在：",
+      "en": "In a standard change management workflow, end-user acceptance typically takes place:"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "During the impact analysis phase, before any changes are applied to systems"
+      },
+      {
+        "key": "B",
+        "text": "In a test environment before full production deployment"
+      },
+      {
+        "key": "C",
+        "text": "During the implementation phase, while the change is being applied"
+      },
+      {
+        "key": "D",
+        "text": "After the change is implemented, once all systems are live in production"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "zh": "【考点：变更管理工作流——最终用户验收（UAT）的正确时机】\n正确答案是 B（In a test environment before full production deployment / 在全面生产部署之前的测试环境中）[cite: 97]。\n\n• 为什么选 B：\n  - **最终用户验收测试（End-user acceptance / UAT）**的目的是在变更真正影响全体线上业务之前，让最终用户代表在**测试/预发布环境**中实际验证功能是否符合业务需求与预期。只有验收通过后，才会进入全面的生产部署阶段。\n\n• 为什么不选 D（变更实施完成后、所有系统在生产环境上线后，您错选的项）：\n  - 等所有系统都已经在生产环境上线后再让用户验收，一旦发现严重业务兼容性问题，就已经波及线上用户和生产业务了，违背了变更管理“先测试验收、后上线发布”的风险控制原则。生产上线后进行的是实施后审查（PIR），而非用户验收。\n\n• 为什么不选 A 或 C：\n  - **选项 A（影响分析阶段）**：此阶段还在纸面评估风险与受影响范围，尚未搭建好变更内容供用户实操验收。\n  - **选项 C（实施阶段、正在应用变更时）**：实施阶段是技术人员按计划执行上线操作，不能在变更进行到一半时才开展用户验收。",
+      "en": "The correct answer is B (In a test environment before full production deployment). End-user acceptance (User Acceptance Testing, UAT) validates that a proposed change meets business needs and works properly in a controlled test environment before risking live production systems.\n\n• Waiting until systems are live in production (D) defeats risk mitigation and exposes users to unverified disruptions (post-implementation review occurs after go-live, not UAT).\n• Impact analysis (A) assesses risks before anything is built for users to test, and implementation (C) is when the approved change is actively deployed."
+    },
+    "mnemonic": {
+      "zh": "口诀：最终用户验收（End-user acceptance）= 先验后上！必须在【全面生产部署前 (before full production deployment)】的【测试环境 (test environment)】里完成！",
+      "en": "Exam Tip: End-user acceptance (UAT) = in a test environment BEFORE full production deployment."
+    }
+  },
+  {
+    "id": 319,
+    "type": "single",
+    "stem": {
+      "zh": "某工作站备份策略在周日执行一次完整备份，并在每天执行小型备份，仅捕获自上一次备份以来发生更改的文件。当前执行的是哪种备份类型？",
+      "en": "A workstation backup strategy uses a full backup on Sunday and small daily backups that capture only the files changed since the last backup. What type of backup is being performed?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "File-level backup"
+      },
+      {
+        "key": "B",
+        "text": "Differential backup"
+      },
+      {
+        "key": "C",
+        "text": "Snapshot backup"
+      },
+      {
+        "key": "D",
+        "text": "Incremental backup"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：增量备份（Incremental）vs. 差异备份（Differential）——盯紧“上一次备份”还是“上一次完整备份”】\n正确答案是 D（Incremental backup / 增量备份）[cite: 98]。\n\n• 为什么选 Incremental backup（增量备份）：\n  - 题干的关键限定语是“**small daily backups（每天体积都很小）**”且“**since the last backup（自上一次备份以来）**”。增量备份每次只备份距离**上一次任意备份（完整备份或前一天增量备份）**之后改动过的文件，并清除归档位（archive bit），因此每天耗时最短、占用空间最小（缺点是恢复时需要周日完整备份 + 之后每一天的全部增量备份）。\n\n• 为什么不选 Differential backup（差异备份，您错选的项）：\n  - **差异备份**每次捕获的是自**上一次完整备份（last FULL backup）**以来所有更改的数据，不会清除归档位，因此备份体积会**一天比一天越来越大**，与题干“仅捕获自上一次备份以来更改的文件”不符。\n\n• 为什么不选 File-level backup 或 Snapshot backup：\n  - **选项 A（文件级备份）**：描述的是备份粒度（单个文件/文件夹 vs. 磁盘镜像），不是“周日全备 + 每日小备”的变更策略类型。\n  - **选项 C（快照备份）**：指某一时间点的存储状态记录（常见于虚拟机或存储阵列），并非此处的每日增量策略。",
+      "en": "The correct answer is D (Incremental backup). Notice the key phrase: files changed 'since the last backup' (resulting in small daily backups). Incremental backups copy only changes made since the most recent backup (full or incremental) and reset the archive bit, making daily backups fastest and smallest (though restores require the full backup plus every subsequent incremental).\n\n• Differential backup (B) copies all changes since the last FULL backup, growing progressively larger each day.\n• File-level backup (A) describes backup granularity rather than scheduling logic, and Snapshot backup (C) captures a point-in-time volume/VM state."
+    },
+    "mnemonic": {
+      "zh": "口诀：一字之差定生死！看到【since the last backup（自上一次备份）】=【增量备份 (Incremental)】（每天很小、恢复链长）；多了 FULL 变成【since the last FULL backup】=【差异备份 (Differential)】！",
+      "en": "Exam Tip: Changed since the last backup = Incremental (small daily backups) | Changed since the last FULL backup = Differential."
+    }
+  },
+  {
+    "id": 320,
+    "type": "single",
+    "stem": {
+      "zh": "哪种备份类型会复制自上一次完整备份（last full backup）以来发生更改的所有数据？",
+      "en": "Which backup type copies all data changed since the last full backup?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Synthetic full backup"
+      },
+      {
+        "key": "B",
+        "text": "Incremental backup"
+      },
+      {
+        "key": "C",
+        "text": "Snapshot backup"
+      },
+      {
+        "key": "D",
+        "text": "Differential backup"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：差异备份（Differential backup）的标准定义】\n正确答案是 D（Differential backup / 差异备份）[cite: 99]。\n\n• 为什么选 Differential backup（差异备份）：\n  - 题干明确出现关键词 **since the last full backup（自上一次完整备份以来）**。差异备份每次都会累积复制距离最近一次完整备份之后**所有**变化的数据（不清除归档位），因此随着天数推移备份文件逐渐变大；但优势在于恢复更快，只需“**最后一次完整备份 + 最新一次差异备份**”两份即可还原。\n\n• 为什么不选 Incremental backup（增量备份，您错选的项）：\n  - 您把第 319 题和第 320 题两个定义刚好**记反了**！**增量备份**仅复制自**上一次任意备份（full 或 incremental）**以来更改的文件，而不是自上一次“完整备份（full backup）”以来。\n\n• 为什么不选 Synthetic full backup 或 Snapshot backup：\n  - **选项 A（合成完整备份）**：在备份服务器上直接将已有完整备份与增量备份合并生成新的完整备份，而无需重新从源主机拷贝数据。\n  - **选项 C（快照备份）**：记录系统或存储卷在某一瞬间的状态快照。",
+      "en": "The correct answer is D (Differential backup). A differential backup copies ALL data changed since the last FULL backup (without clearing the archive bit). It grows larger each day but simplifies recovery—requiring only the last full backup plus the latest differential.\n\n• Incremental backup (B) only copies changes made since the most recent backup of any type (full or incremental)—you swapped this with question 319.\n• Synthetic full backup (A) merges existing backup sets on the backup server without re-reading the source host, and Snapshot backup (C) takes a point-in-time state reference."
+    },
+    "mnemonic": {
+      "zh": "口诀：和第 319 题绑在一起修正——【有 full】=【差异 (Differential)】（恢复只需 全备+最新差异 两份）；【没 full】=【增量 (Incremental)】（每天体积最小、恢复要一串全用）！",
+      "en": "Exam Tip: Copies all data changed since the last FULL backup = Differential (fast restore: full + latest differential)."
+    }
+  },
+  {
+    "id": 321,
+    "type": "single",
+    "stem": {
+      "zh": "某备份策略采用每周一次完整备份和每日增量备份，然后通过组合现有的备份数据来创建一份新的完整备份副本，而不是从工作站拉取数据。这生成的是哪种类型的备份？",
+      "en": "A backup strategy uses a weekly full backup and daily incrementals, then creates a new full backup copy by combining existing backup data instead of pulling data from the workstation. What type of backup is generated?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Replication backup"
+      },
+      {
+        "key": "B",
+        "text": "Synthetic full backup"
+      },
+      {
+        "key": "C",
+        "text": "Offsite backup"
+      },
+      {
+        "key": "D",
+        "text": "Differential backup"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "zh": "【考点：合成完整备份（Synthetic full backup）的原理与优势】\n正确答案是 B（Synthetic full backup / 合成完整备份）[cite: 100]。\n\n• 为什么选 Synthetic full backup（合成完整备份）：\n  - 题干精确描述了“**合成（Synthetic）**”的过程：**组合现有的备份数据（combining existing backup data，即之前的完整备份 + 每日增量备份）**来生成一份全新的完整备份副本，而**不再从工作站拉取数据（instead of pulling data from the workstation）**。这样做既获得了完整备份快速恢复的便利，又大幅节省了生产主机 I/O 和网络带宽。\n\n• 为什么不选 Replication backup（复制备份，您错选的项）：\n  - **复制（Replication）**是指将数据或备份副本原样同步/镜像复制到另一个存储设备或异地站点的过程，用于冗余与容灾，**不是**把已有全备和增量“拼合成”一份新的完整备份。\n\n• 为什么不选 Offsite backup 或 Differential backup：\n  - **选项 C（异地备份）**：指备份数据的物理存放地点位于主站点之外（如云端或异地机房），不说明如何合成生成完整副本。\n  - **选项 D（差异备份）**：仍需从源工作站读取并复制自上次完整备份以来改变的数据。",
+      "en": "The correct answer is B (Synthetic full backup). A synthetic full backup combines an existing full backup with subsequent incremental backups directly on the backup storage to synthesize a brand-new full backup copy—eliminating the need to pull data across the network from the source workstation again.\n\n• Replication (A) copies/mirrors data or backups to another system or site for redundancy rather than combining backup sets into a new full copy.\n• Offsite backup (C) describes geographic storage location, and Differential backup (D) pulls changed data directly from the workstation."
+    },
+    "mnemonic": {
+      "zh": "口诀：抓住动作【combining existing backup data（拼接现有备份数据）】+【不从工作站拉取数据】，拼装出来的全备就是【合成完整备份 (Synthetic full backup)】！",
+      "en": "Exam Tip: Combining existing full + incrementals into a new full backup without pulling from the workstation = Synthetic full backup."
+    }
+  },
+  {
+    "id": 322,
+    "type": "single",
+    "stem": {
+      "zh": "一名技术人员将用户的文档直接恢复回原始的 Documents 文件夹中，并替换掉已损坏的文件。当前执行的是哪种恢复类型？",
+      "en": "A technician restores a user’s documents directly back into the original Documents folder, replacing the corrupted files. What type of recovery is being performed?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Selective recovery"
+      },
+      {
+        "key": "B",
+        "text": "Local recovery"
+      },
+      {
+        "key": "C",
+        "text": "In-place/overwrite recovery"
+      },
+      {
+        "key": "D",
+        "text": "Folder-level recovery"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：数据恢复类型区分——原位/覆盖恢复（In-place/overwrite recovery）】\n正确答案是 C（In-place/overwrite recovery / 原位/覆盖恢复）[cite: 101]。\n\n• 为什么选 In-place/overwrite recovery（原位/覆盖恢复）：\n  - 题干点明了两大核心动作：① **directly back into the original Documents folder（直接写回原始位置 = In-place 原位）**；② **replacing the corrupted files（替换覆盖损坏文件 = overwrite 覆盖）**。两者合起来正好对应 **In-place/overwrite recovery**。\n\n• 为什么不选 Selective recovery（选择性恢复，您错选的项）：\n  - **选择性恢复**强调的是“只挑出部分特定文件恢复（而非整盘还原）”，并没有表达“**还原到原文件夹并直接替换覆盖旧文件**”这一关键行为。\n\n• 为什么不选 Local recovery 或 Folder-level recovery：\n  - **选项 B（本地恢复）**：强调的是恢复源来自本地存储介质（而非云端或远程站点）。\n  - **选项 D（文件夹级恢复）**：描述的是恢复的粒度（整个文件夹），无法准确涵盖“写回原位并替换覆盖”的特点。",
+      "en": "The correct answer is C (In-place/overwrite recovery). Restoring files 'directly back into the original Documents folder' defines in-place recovery, and 'replacing the corrupted files' defines overwriting existing files.\n\n• Selective recovery (A) means picking specific items instead of restoring everything—it does not describe restoring to the original location and overwriting corrupted files.\n• Local recovery (B) describes using local backup media, and Folder-level recovery (D) describes scope/granularity rather than overwriting the original path."
+    },
+    "mnemonic": {
+      "zh": "口诀：拆词秒解——【回原目录 (original folder)】=【In-place（原位）】，【替换损坏文件 (replacing)】=【overwrite（覆盖）】，合起来就是【In-place/overwrite recovery】！",
+      "en": "Exam Tip: Restoring to the original location + replacing existing files = In-place/overwrite recovery."
+    }
+  },
+  {
+    "id": 323,
+    "type": "single",
+    "stem": {
+      "zh": "以下哪项陈述是不正确的（is not true）？",
+      "en": "Which of the following statements is not true?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "An ESD mat must be connected to an unpainted, grounded metal surface to operate correctly"
+      },
+      {
+        "key": "B",
+        "text": "An ESD mat is designed to be used in conjunction with a grounded ESD wrist strap"
+      },
+      {
+        "key": "C",
+        "text": "An ESD mat alone provides complete protection against electrostatic discharge"
+      },
+      {
+        "key": "D",
+        "text": "An ESD mat requires a physical connection to a verified ground to function as intended"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：反向否定题 + 防静电垫（ESD mat）的正确使用规范】\n正确答案是 C（An ESD mat alone provides complete protection against electrostatic discharge / 仅靠防静电垫即可提供完全的静电放电保护）[cite: 102]。\n\n• 为什么选 C（题干问的是 **is not true / 不正确**，此项为假陈述！）：\n  - **单独一张防静电垫（ESD mat alone）无法提供完全的 ESD 保护**！如果垫子没有可靠接地，或者操作人员没有同步佩戴接地的防静电腕带（ESD wrist strap）与垫子处于等电位状态，技术人员身体积聚的静电荷在触碰元件时依然会发生静电放电，击穿硬件。\n\n• 为什么不选 D（您错选的项，注意审题！此项**完全正确**）：\n  - **防静电垫确实必须物理连接到已验证的接地点（verified ground）才能按预期工作**，只有接地后它才能把静电荷安全导走；因为题干要找“**不正确**”的陈述，所以不能选它。\n\n• 其余选项（A、B）均为正确陈述：\n  - **选项 A**：防静电垫必须连接至未上漆的接地金属表面（油漆会绝缘）。\n  - **选项 B**：防静电垫设计上就是要与接地的防静电腕带配合使用。",
+      "en": "The correct answer is C (An ESD mat alone provides complete protection against electrostatic discharge). Note the negative prompt ('is NOT true'). An ESD mat alone cannot fully protect components—it must be physically grounded AND paired with a grounded ESD wrist strap so the technician and workspace share the same ground potential.\n\n• Option D (your choice) IS actually true: an ESD mat genuinely requires a physical connection to a verified ground to function.\n• Options A and B are also true: connecting to an unpainted grounded metal surface avoids insulating paint, and the mat is meant to be used alongside a grounded ESD wrist strap."
+    },
+    "mnemonic": {
+      "zh": "口诀：审题盯紧【NOT TRUE（假话）】！看到【alone（仅靠它自己）】+【complete protection（完全保护）】这种绝对词通常就是错话——ESD 垫必须接地 + 搭配防静电腕带一起用！",
+      "en": "Exam Tip: Watch for 'NOT true' — 'an ESD mat ALONE provides complete protection' is FALSE (must be physically grounded + used with an ESD wrist strap)."
+    }
+  },
+  {
+    "id": 324,
+    "type": "multiple",
+    "stem": {
+      "zh": "以下哪些设备可能因积聚高电压而构成电气安全风险？（选择所有适用项）",
+      "en": "Which devices may pose a risk to electrical safety due to accumulated high voltage? (Select all that apply)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "CRTs"
+      },
+      {
+        "key": "B",
+        "text": "PSUs"
+      },
+      {
+        "key": "C",
+        "text": "Inverters"
+      },
+      {
+        "key": "D",
+        "text": "GPUs"
+      },
+      {
+        "key": "E",
+        "text": "Laser printers"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "explanation": {
+      "zh": "【考点：断电后仍可能积聚危险高压的四大典型设备】\n正确答案是 A、B、C、E[cite: 103]。\n\n• 为什么选 A、B、C、E（均包含高压电容或高压电路，即使断电拔插头后仍可能留有致命残余高压）：\n  1. **CRTs（阴极射线管显示器，选 A，您漏选的项）**：内部显像管和高压电容在断电很久后仍可能积聚数万伏的致命高压，拆机风险极高。\n  2. **PSUs（电源供应器，选 B）**：内部大容量初级滤波电容在拔电后仍会储存危险高压电。\n  3. **Inverters（逆变器/高压板，选 C）**：如老式 LCD 背光逆变器，可将低压直流升压至高压交流，易引发触电风险。\n  4. **Laser printers（激光打印机，选 E）**：内部配有用于电晕充电与转印的高压电源模块（以及高温定影器），属于典型高危拆修部件。\n\n• 为什么不选 GPUs（显卡，选项 D）：\n  - 显卡工作在低压直流环境（主板/供电线输入为 12V，经供电电路降压至约 1V 左右供核心使用），不会积聚危及人身安全的致命高电压。",
+      "en": "The correct answers are A, B, C, and E. Four classic IT components store or produce dangerous high voltage even after being unplugged:\n• CRTs (A, missed) hold lethal high-voltage charges inside capacitors and the tube long after power-off.\n• PSUs (B) contain large primary capacitors that retain dangerous voltage.\n• Inverters (C) step low DC voltage up to high AC voltage (e.g., for LCD CCFL backlights).\n• Laser printers (E) contain high-voltage power supplies and charging components (in addition to hot fusers).\n\n• GPUs (D) run on low DC voltage (12V stepped down) and do not pose an accumulated high-voltage shock hazard."
+    },
+    "mnemonic": {
+      "zh": "口诀：CompTIA A+ 高压触电四大金刚（千万别漏掉 CRT！）——【CRT 显示器】+【PSU 电源】+【Inverter 逆变器】+【Laser printer 激光打印机】！GPU 是低压直流不在其中！",
+      "en": "Exam Tip: Classic high-voltage shock hazards (even unplugged) = CRTs + PSUs + Inverters + Laser printers (NOT GPUs)."
+    }
+  },
+  {
+    "id": 325,
+    "type": "single",
+    "stem": {
+      "zh": "以下哪项陈述最准确地描述了工作站中电气接地（electrical grounding）的目的？",
+      "en": "Which of the following statements best describes the purpose of electrical grounding in a workstation?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Balances the electrical potential between the user and the internal components"
+      },
+      {
+        "key": "B",
+        "text": "Prevents voltage fluctuations from affecting internal workstation components"
+      },
+      {
+        "key": "C",
+        "text": "Provides a low-resistance path to earth for stray current to protect the user from shock"
+      },
+      {
+        "key": "D",
+        "text": "Prevents high-voltage spikes from damaging the power supply during a lightning strike"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：电气安全接地（Electrical Grounding）的核心作用——防触电】\n正确答案是 C（Provides a low-resistance path to earth for stray current to protect the user from shock / 为杂散电流提供一条低电阻入地通路，以保护用户免受电击）[cite: 104]。\n\n• 为什么选 C：\n  - **电气接地（保护地线）**的核心目的是**保护人身安全**：当设备内部发生绝缘损坏或短路导致金属机箱带电时，地线为漏电/杂散电流提供一条**低电阻入地通道（low-resistance path to earth）**，使电流迅速流向大地并触发断路器/保险丝跳闸，而不是流过人体导致触电。\n\n• 为什么不选 B（防止电压波动影响内部元件，您错选的项）：\n  - 稳压、防止电压波动（如电压骤降/偏高）是**稳压器（AVR）或 UPS 不间断电源**的功能，而不是保护地线的作用。\n\n• 为什么不选 A 或 D：\n  - **选项 A（平衡用户与内部元件之间的电位）**：这描述的是 **ESD 防静电等电位措施**（如防静电腕带/垫子）保护电子元器件免遭静电击穿的原理，而非工作站电气安全接地的定义。\n  - **选项 D（防止雷击高压尖峰损坏电源）**：这描述的是**浪涌保护器（Surge protector）**的功能。",
+      "en": "The correct answer is C (Provides a low-resistance path to earth for stray current to protect the user from shock). Electrical grounding exists primarily for human safety: if a fault energizes the workstation chassis, the ground wire safely diverts stray current to earth and helps trip the circuit breaker instead of shocking the user.\n\n• Preventing voltage fluctuations (B) is the job of a voltage regulator/UPS (AVR).\n• Balancing electrical potential between the user and components (A) describes ESD bonding/equalization (wrist straps/mats), and blocking lightning voltage spikes (D) is the role of a surge protector."
+    },
+    "mnemonic": {
+      "zh": "口诀：分清四个电力保护词——【防触电、低阻入地】= 电气接地 (Grounding)；【防电压波动】= AVR/UPS；【防雷击尖峰】= 浪涌保护 (Surge protector)；【人与元件等电位】= ESD 防静电！",
+      "en": "Exam Tip: Electrical grounding = low-resistance path to earth for stray current (shock safety) | Voltage fluctuations = UPS/AVR | Spikes = surge protector | Equal potential = ESD."
+    }
+  },
+  {
+    "id": 326,
+    "type": "multiple",
+    "stem": {
+      "zh": "在搬运或存放期间，哪些最佳实践有助于保护电脑内部组件免受物理损坏？（选择 3 项）",
+      "en": "Which best practices help protect internal PC components from physical damage during handling or storage? (Select 3 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Holding components by their edges"
+      },
+      {
+        "key": "B",
+        "text": "Placing components in antistatic bags for temporary storage"
+      },
+      {
+        "key": "C",
+        "text": "Storing components in a dry, temperature-controlled environment for long-term storage"
+      },
+      {
+        "key": "D",
+        "text": "Keeping components in sealed plastic bags to prevent moisture"
+      },
+      {
+        "key": "E",
+        "text": "Wearing cotton gloves to improve grip on components"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：电脑内部硬件搬运与存放的防静电及物理保护最佳实践】\n正确答案是 A、B、C[cite: 105]。\n\n• 为什么选 A、B、C：\n  1. **Holding components by their edges（握持组件边缘，选 A，您漏选的项）**：拿取主板、显卡、内存条等硬件时应只握边缘，避免手指触碰金手指、焊点、针脚与敏感芯片，以防止汗液腐蚀、针脚弯曲及静电损伤。\n  2. **Placing components in antistatic bags for temporary storage（临时存放时放入防静电袋，选 B）**：防静电屏蔽袋可有效隔离外部静电干扰，保护电路板。\n  3. **Storing components in a dry, temperature-controlled environment for long-term storage（长期存放于干燥、恒温环境，选 C）**：可避免受潮腐蚀、冷凝水以及极端温度导致元件老化损坏。\n\n• 为什么不选 D（放入密封普通塑料袋防潮，您错选的项）：\n  - **普通塑料袋（plastic bags）是严重的静电发生源**！把内部电子元件塞进普通密封塑料袋里，摩擦极易积累高压静电击穿芯片；同时密封塑料袋内部反而可能因温差锁住水汽产生冷凝水。\n\n• 为什么不选 E（戴棉质手套增强抓握力）：\n  - **普通棉质手套（cotton gloves）**同样容易产生和积聚静电，还可能勾挂针脚或掉落纤维碎屑，不属于安全的内部元件操作规范。",
+      "en": "The correct answers are A, B, and C:\n• Holding components by their edges (A, missed) avoids damaging delicate pins, gold contacts, solder joints, and sensitive chips with oils or static.\n• Placing components in antistatic bags (B) protects against ESD during temporary storage.\n• Storing components in a dry, temperature-controlled environment (C) prevents corrosion, condensation, and thermal degradation over the long term.\n\n• Sealed regular plastic bags (D) build up dangerous static charges (ESD hazard) and can trap condensation inside.\n• Cotton gloves (E) generate static electricity and can snag components or leave lint."
+    },
+    "mnemonic": {
+      "zh": "口诀：搬运/存放三大铁律——【拿边缘 (edges)】+【防静电袋 (antistatic bags)】+【干燥恒温 (dry, temperature-controlled)】！绝不用普通【塑料袋 (plastic bags)】和【棉手套 (cotton gloves)】，俩都是造静电坑爹货！",
+      "en": "Exam Tip: Safe PC component handling/storage (3) = Hold by edges + Antistatic bags + Dry, temp-controlled environment (avoid ordinary plastic bags and cotton gloves)."
+    }
   }
 ]
