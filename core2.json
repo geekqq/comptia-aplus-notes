@@ -11274,5 +11274,164 @@
       "zh": "口诀：搬运/存放三大铁律——【拿边缘 (edges)】+【防静电袋 (antistatic bags)】+【干燥恒温 (dry, temperature-controlled)】！绝不用普通【塑料袋 (plastic bags)】和【棉手套 (cotton gloves)】，俩都是造静电坑爹货！",
       "en": "Exam Tip: Safe PC component handling/storage (3) = Hold by edges + Antistatic bags + Dry, temp-controlled environment (avoid ordinary plastic bags and cotton gloves)."
     }
+  },
+  {
+    "id": 327,
+    "type": "multiple",
+    "stem": {
+      "zh": "一名技术人员正在报废一批旧硬件组件。由于有特殊处理要求，以下哪些物品不应放入标准电子垃圾（standard electronic waste）中？（选择所有适用项）",
+      "en": "A technician is decommissioning a variety of older hardware components. Which of the following items should not be placed in standard electronic waste due to special handling requirements? (Select all that apply)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Optical media drives"
+      },
+      {
+        "key": "B",
+        "text": "CRT display units"
+      },
+      {
+        "key": "C",
+        "text": "Laser printer toner cartridges"
+      },
+      {
+        "key": "D",
+        "text": "USB flash drives"
+      },
+      {
+        "key": "E",
+        "text": "Lithium-ion battery packs"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "E"
+    ],
+    "explanation": {
+      "zh": "【考点：需要特殊危废/专门回收渠道处理的 IT 硬件（不可混入普通电子垃圾）】\n正确答案是 B、C、E[cite: 106]。\n\n• 为什么选 B、C、E（均存在有毒化学物质、起火爆炸或高压安全隐患，须走专项回收流程）：\n  1. **CRT display units（CRT 显示器，选 B）**：显像管玻璃含有大量**铅（lead）**等重金属及荧光粉，且断电后仍可能残留高压电，属于危险电子废物，需按危废标准专门回收处理。\n  2. **Laser printer toner cartridges（激光打印机硒鼓/碳粉盒，选 C）**：内部含细微碳粉颗粒，容易扬散造成吸入危害与环境污染，必须通过厂商回收计划或专门的耗材回收渠道处理。\n  3. **Lithium-ion battery packs（锂离子电池组，选 E）**：在标准电子垃圾分拣挤压中极易短路引发热失控、**起火甚至爆炸**，同时含腐蚀性化学物质，必须交由专用电池回收站处理。\n\n• 为什么不选 Optical media drives（光驱，您错选的项）：\n  - 普通光驱主要由金属外壳、电路板和塑料传动件构成，不含电池、碳粉盒或含铅显像管等需要特殊危险品处理的材质，可直接归入**标准电子垃圾（standard e-waste）**回收。\n\n• 为什么不选 USB flash drives（U 盘）：\n  - U 盘属于小型固态电子器件，只要在报废前完成**数据销毁/擦除**，物理外壳与电路板可按标准电子垃圾回收。",
+      "en": "The correct answers are B, C, and E. Each requires specialized disposal/recycling outside standard e-waste bins:\n• CRT display units (B) contain hazardous lead in the glass and phosphors (plus potential residual high voltage).\n• Laser printer toner cartridges (C) contain fine toner powder requiring specialized cartridge recycling or vendor take-back programs.\n• Lithium-ion battery packs (E) present severe fire, thermal runaway, and chemical hazards if damaged or crushed, requiring dedicated battery recycling.\n\n• Optical media drives (A) contain standard metals, plastics, and PCBs without hazardous consumables or high-risk batteries, so they fit standard electronic waste recycling.\n• USB flash drives (D) can also go through standard e-waste recycling once any sensitive data is properly sanitized or destroyed."
+    },
+    "mnemonic": {
+      "zh": "口诀：废旧硬件不能扔普通电子垃圾“三巨头”——【CRT 含铅】+【硒鼓碳粉】+【锂电池易燃】！光驱【Optical drives】和 U 盘（清数据后）都能走普通电子垃圾！",
+      "en": "Exam Tip: Special-handling waste (NOT standard e-waste) = CRT displays (lead) + Toner cartridges (powder) + Lithium-ion batteries (fire hazard)."
+    }
+  },
+  {
+    "id": 328,
+    "type": "single",
+    "stem": {
+      "zh": "术语 “Brownout”（电压下降/限电低电压）指的是哪种情况？",
+      "en": "The term \"Brownout\" refers to what kind of situation?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Power fluctuation"
+      },
+      {
+        "key": "B",
+        "text": "Power sag"
+      },
+      {
+        "key": "C",
+        "text": "Prolonged undervoltage"
+      },
+      {
+        "key": "D",
+        "text": "Power outage"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：电力故障术语精准辨析（Brownout vs. Sag vs. Outage）】\n正确答案是 C（Prolonged undervoltage / 持续欠压）[cite: 107]。\n\n• 为什么选 Prolonged undervoltage（持续欠压）：\n  - Brownout 特指电网电压在**较长时间内**持续低于正常水平（可能持续数分钟、数小时甚至更久，常见于用电高峰期电网降压或部分供电异常），此时灯光会变暗（brown out），但并非完全断电。\n\n• 为什么不选 Power fluctuation（电力波动，您错选的项）：\n  - **电力波动**只是一个笼统的泛称，指电压忽高忽低的不规则变化，未能准确表达 Brownout “**持续且偏低（prolonged undervoltage）**”的核心定义。\n\n• 为什么不选 Power sag 或 Power outage：\n  - **选项 B（Power sag / 电压骤降）**：指**短暂的（brief/momentary）**电压降低，通常仅持续几毫秒到几秒钟，与持续时间较长的 Brownout 形成核心对比。\n  - **选项 D（Power outage / Blackout / 停电）**：指电力**完全中断**，没有任何供电。",
+      "en": "The correct answer is C (Prolonged undervoltage). A brownout is an extended drop in voltage lasting minutes, hours, or longer—dimming lights without causing a complete loss of power.\n\n• Power fluctuation (A) is too broad and describes general irregular rises and drops in voltage rather than specifically defining a brownout.\n• Power sag (B) refers to a brief, temporary dip in voltage (milliseconds to a few seconds), and a power outage/blackout (D) is a complete loss of electrical power."
+    },
+    "mnemonic": {
+      "zh": "口诀：电力三词按程度和时间背——【持续欠压 (Prolonged undervoltage)】= Brownout；【短暂骤降 (Brief dip)】= Power sag；【彻底断电】= Blackout / Power outage！",
+      "en": "Exam Tip: Brownout = Prolonged undervoltage | Sag = Brief voltage dip | Outage/Blackout = Complete loss of power."
+    }
+  },
+  {
+    "id": 329,
+    "type": "single",
+    "stem": {
+      "zh": "以下哪项最准确地描述了维护监管链/保管链（chain of custody）的主要目的？",
+      "en": "Which of the following best describes the primary purpose of maintaining a chain of custody?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "To provide a step-by-step log of the incident remediation process"
+      },
+      {
+        "key": "B",
+        "text": "To track the movement of corporate assets for inventory management purposes"
+      },
+      {
+        "key": "C",
+        "text": "To track which systems were affected during an incident"
+      },
+      {
+        "key": "D",
+        "text": "To preserve the integrity of evidence for potential legal proceedings"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：数字取证与事件响应——保管链（Chain of custody）的核心目的】\n正确答案是 D（To preserve the integrity of evidence for potential legal proceedings / 为潜在的法律程序保护证据的完整性）[cite: 108]。\n\n• 为什么选 D：\n  - **保管链/监管链（Chain of custody）**是取证合规中的关键记录，完整记载证据自收集起经手的每一个人、交接时间与存放状态，旨在证明证据从未被篡改、调包或遭到未授权接触，从而**保护证据完整性并确保其在潜在法律诉讼中具备采信资格（integrity for potential legal proceedings）**。\n\n• 为什么不选 B（为库存管理目的追踪企业资产流转，您错选的项）：\n  - 出于盘点和日常管理追踪公司硬件资产流向属于 **IT 资产/库存管理（Asset / Inventory management）**，而不是面向司法取证与法律效力的**保管链（chain of custody）**。\n\n• 为什么不选 A 或 C：\n  - **选项 A（逐步记录事件修复过程）**：属于事件响应处理日志或工单进度记录。\n  - **选项 C（追踪事件期间受影响的系统）**：属于事件影响范围评估与定损记录。",
+      "en": "The correct answer is D (To preserve the integrity of evidence for potential legal proceedings). A chain of custody establishes a continuous, verifiable record of evidence handling so that items remain untampered with and admissible in court or formal investigations.\n\n• Tracking corporate asset movement for inventory purposes (B) describes asset/inventory management—not forensic chain of custody.\n• Logging remediation steps (A) and identifying affected systems (C) are incident response documentation tasks rather than the primary legal purpose of a chain of custody."
+    },
+    "mnemonic": {
+      "zh": "口诀：一见【Chain of custody（保管链/监管链）】，立刻绑定两个法务关键词——【证据完整性 (integrity of evidence)】+【法律程序 (legal proceedings)】！别和普通公司盘点资产混为一谈！",
+      "en": "Exam Tip: Chain of custody primary purpose = preserve integrity of evidence for potential legal proceedings."
+    }
+  },
+  {
+    "id": 330,
+    "type": "multiple",
+    "stem": {
+      "zh": "记录监管链/保管链（chain of custody）时，始终必须包含哪些项目？（选择 2 项）",
+      "en": "Which items must always be included when documenting a chain of custody? (Select 2 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Description of the location where the evidence was found"
+      },
+      {
+        "key": "B",
+        "text": "Method used to collect the evidence"
+      },
+      {
+        "key": "C",
+        "text": "Chronological log of everyone who handled the evidence"
+      },
+      {
+        "key": "D",
+        "text": "Date and time of evidence transfer"
+      },
+      {
+        "key": "E",
+        "text": "List of remediation steps taken after evidence collection"
+      }
+    ],
+    "answer": [
+      "C",
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：保管链（Chain of custody）表单始终必填的两大核心要素——“谁经手”与“何时交接”】\n正确答案是 C、D[cite: 109]。\n\n• 为什么选 C 和 D（构成无缝衔接的证据交接时间轴）：\n  1. Chronological log of everyone who handled the evidence（按时间顺序记录每位经手该证据的人员，选 C，您漏选的项）**：核心解决“**Who（谁接触过）**”，证明证据流转全程处于受控且经授权的人员手中。\n  2. **Date and time of evidence transfer（证据移交的日期和时间，选 D，您漏选的项）**：核心解决“**When（何时交接）**”，用精确时间戳确保保管链条没有空白时间段。\n\n• 为什么不选 A（发现证据地点的描述）和 B（收集证据所用的方法，您错选的两项）：\n  - 发现地点与收集方法固然常见于更宽泛的**初始取证/事件调查笔记**中，但就**监管链/保管链（chain of custody）文档本身**的“始终必须包含（must always be included）”的核心要件而言，考纲聚焦的是 unbroken transfer trail——即经手人清单与移交日期时间**。\n\n• 为什么不选 E（收集证据后采取的修复步骤清单）：\n  - 漏洞修补与系统恢复动作属于事件响应修复日志，不属于保管链记录的内容。",
+      "en": "The correct answers are C and D. At its core, a chain of custody must always establish an unbroken custody timeline answering WHO had the evidence and WHEN it changed hands:\n• Chronological log of everyone who handled the evidence (C).\n• Date and time of evidence transfer (D).\n\n• Location found (A) and collection method (B) are useful initial incident/collection notes, while remediation steps (E) belong in incident response/resolution logs—none replace the mandatory custodian-and-transfer-timestamp core of a chain of custody record."
+    },
+    "mnemonic": {
+      "zh": "口诀：保管链表格死盯俩核心【Who + When】——①按时间顺序记【谁经手过 (everyone who handled)】+ ②【移交的日期时间 (date and time of transfer)】！地点、方法和修复步骤靠边站！",
+      "en": "Exam Tip: Chain of custody must ALWAYS record Who + When — chronological log of everyone who handled it + date and time of transfer."
+    }
   }
 ]
