@@ -11433,5 +11433,264 @@
       "zh": "口诀：保管链表格死盯俩核心【Who + When】——①按时间顺序记【谁经手过 (everyone who handled)】+ ②【移交的日期时间 (date and time of transfer)】！地点、方法和修复步骤靠边站！",
       "en": "Exam Tip: Chain of custody must ALWAYS record Who + When — chronological log of everyone who handled it + date and time of transfer."
     }
+  },
+  {
+    "id": 331,
+    "type": "single",
+    "stem": {
+      "zh": "一名技术人员负责审查一套新软件套件的权限。公司需要了解关于软件再分发的特定限制，以及超出允许安装数量后的后果。哪份文档包含这些信息？",
+      "en": "A technician is tasked with reviewing the permissions for a new software suite. The company needs to know the specific restrictions regarding the redistribution of the software and the consequences of exceeding the allowed installation count. Which document contains this information?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "SLA"
+      },
+      {
+        "key": "B",
+        "text": "EULA"
+      },
+      {
+        "key": "C",
+        "text": "ToS"
+      },
+      {
+        "key": "D",
+        "text": "AUP"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "zh": "【考点：四大 IT 协议/政策辨析——最终用户许可协议（EULA）】\n正确答案是 B（EULA / End-User License Agreement / 最终用户许可协议）[cite: 110]。\n\n• 为什么选 EULA（最终用户许可协议）：\n  - EULA 是软件厂商与用户/企业之间关于**软件授权使用条款**的法律合同，明确规定了允许的**安装数量**、**再分发（redistribution）**与复制限制、禁止逆向工程以及违约超量安装后的法律后果。\n\n• 为什么不选 SLA（服务级别协议，您错选的项）：\n  - **SLA（Service Level Agreement）**规定的是服务提供商与客户之间的**服务质量指标**（如正常在线率 Uptime、故障响应时间与修复时限等），不包含软件授权安装数和再分发限制条款。\n\n• 为什么不选 ToS 或 AUP：\n  - **选项 C（ToS / Terms of Service / 服务条款）**：通常针对在线平台、网站或云服务，约定用户使用该在线服务的一般性权利与义务。\n  - **选项 D（AUP / Acceptable Use Policy / 可接受使用策略）**：企业内部制定的行为规范，规定员工如何使用公司配发的电脑、网络和 IT 资源。",
+      "en": "The correct answer is B (EULA - End-User License Agreement). A EULA is the legal contract between a software vendor and the user/organization defining permitted installation counts, restrictions on copying or redistribution, and the consequences of violating license terms.\n\n• SLA (A, Service Level Agreement) defines measurable service delivery metrics such as uptime and response times—not software redistribution or installation-count limits.\n• ToS (C, Terms of Service) governs general usage conditions for online services or platforms, and AUP (D, Acceptable Use Policy) sets internal rules for how users behave on company computers and networks."
+    },
+    "mnemonic": {
+      "zh": "口诀：四大缩写各管一摊——管【软件安装数、再分发、授权】选【EULA】；管【响应时间、在线率】选【SLA】；管【员工上网用电脑规矩】选【AUP】；管【网站/云服务规则】选【ToS】！（这批题把 SLA 连错两次，重点记住 SLA 只管服务指标！）",
+      "en": "Exam Tip: Software redistribution & installation count limits = EULA (SLA = uptime/response metrics; AUP = internal behavior rules; ToS = online service terms)."
+    }
+  },
+  {
+    "id": 332,
+    "type": "single",
+    "stem": {
+      "zh": "一名技术人员负责在零售环境中设置一台共享电脑。该电脑将由多名员工用于处理客户订单和管理库存。必须为软件分配以下哪种许可证类型，以确保企业保持合法使用权的合规性？",
+      "en": "A technician is tasked with setting up a shared computer in a retail environment. The computer will be used by various employees to process customer orders and manage inventory. Which of the following license types must be assigned to the software to ensure the business remains compliant with legal usage rights?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Shareware license"
+      },
+      {
+        "key": "B",
+        "text": "Corporate-use license"
+      },
+      {
+        "key": "C",
+        "text": "Perpetual license"
+      },
+      {
+        "key": "D",
+        "text": "Concurrent license"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "zh": "【考点：商业/企业使用许可（Corporate-use license） vs. 并发许可（Concurrent license）】\n正确答案是 B（Corporate-use license / 企业/商业使用许可证）[cite: 111]。\n\n• 为什么选 Corporate-use license：\n  - 题目背景明确指出这是**零售商业环境（retail environment）**，用于**处理客户订单和管理库存**等业务活动，核心目标是确保企业符合**合法使用权（legal usage rights）**。许多免费版或个人版许可严禁商用，因此必须分配明确允许企业/商业用途的 **Corporate-use license**。\n\n• 为什么不选 Concurrent license（并发许可证，您错选的项）：\n  - **并发许可（Floating/Concurrent license）**控制的是网络中**同一时间最多允许多少用户同时登录使用软件**。而本题只有**一台共享电脑**供员工轮流使用，并不存在多机同时抢占授权池的场景，考点聚焦的是“商业环境合规使用权”。\n\n• 为什么不选 Shareware license 或 Perpetual license：\n  - **选项 A（Shareware / 共享软件许可）**：通常仅供短期试用评估，长期商用一般需要另外付费购买正式商业许可。\n  - **选项 C（Perpetual / 永久许可证）**：描述的是付费与授权期限模式（一次性买断而非按年订阅），本身不直接界定是否覆盖企业商业用途或多员工共用权。",
+      "en": "The correct answer is B (Corporate-use license). Because the software is being deployed for commercial business operations in a retail environment (processing customer orders and managing inventory), a corporate-use license is required to ensure legal commercial usage rights.\n\n• Concurrent license (D) governs how many users can run software simultaneously across a network pool; here, only a single shared computer is being configured, so commercial legal rights are the primary concern.\n• Shareware (A) is generally limited to trial/evaluation use before purchase, and a perpetual license (C) describes a one-time purchase model (duration) rather than specifically granting corporate/commercial rights."
+    },
+    "mnemonic": {
+      "zh": "口诀：审题看场景——【零售企业 (retail)】+【合法商业使用权 (legal usage rights)】=【Corporate-use license（企业使用许可）】！多台电脑抢名额看“同时在线数”才是【Concurrent license（并发许可）】！",
+      "en": "Exam Tip: Commercial/retail business compliance rights = Corporate-use license (Concurrent = simultaneous network seat pool; Perpetual = one-time buy)."
+    }
+  },
+  {
+    "id": 333,
+    "type": "single",
+    "stem": {
+      "zh": "以下哪个选项指的是限制一方披露机密或专有信息的法律合同？",
+      "en": "Which of the answers listed below refers to a legal contract that restricts a party from disclosing confidential or proprietary information?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "SLA"
+      },
+      {
+        "key": "B",
+        "text": "NDA"
+      },
+      {
+        "key": "C",
+        "text": "ISA"
+      },
+      {
+        "key": "D",
+        "text": "BPA"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": {
+      "zh": "【考点：法律合同缩写辨析——保密协议（NDA）】\n正确答案是 B（NDA / Non-Disclosure Agreement / 保密协议）[cite: 112]。\n\n• 为什么选 NDA（保密协议）：\n  - 字面拆解就是 **Non-Disclosure Agreement（禁止披露协议）**，专门用于从法律上限制签署方对外**披露机密或专有信息（confidential or proprietary information）**，常见于员工入职、供应商合作或技术交流之前。\n\n• 为什么不选 SLA（服务级别协议，您错选的项）：\n  - **SLA（Service Level Agreement）**约定的是可用性、响应时间等**服务绩效承诺**，与禁止泄密无关。\n\n• 为什么不选 ISA 或 BPA：\n  - **选项 C（ISA / Interconnection Security Agreement / 互联安全协议）**：规定不同组织的 IT 系统相互连接时必须遵守的技术与安全控制要求。\n  - **选项 D（BPA / Business Partnership Agreement / 商业合伙协议）**：约定商业合作伙伴之间的权责划分、利润分配与退出条款。",
+      "en": "The correct answer is B (NDA - Non-Disclosure Agreement). An NDA is a legally binding contract restricting a party from sharing confidential or proprietary information with unauthorized third parties.\n\n• SLA (A, Service Level Agreement) defines service delivery metrics such as uptime and response times.\n• ISA (C, Interconnection Security Agreement) documents technical security requirements for connecting systems across organizations, and BPA (D, Business Partnership Agreement) outlines partnership terms, roles, and profit sharing."
+    },
+    "mnemonic": {
+      "zh": "口诀：见【disclosing confidential（披露机密）】，直接按英文原词配对【Non-Disclosure Agreement = NDA（保密协议）】！再别把 SLA 错当成保密合同啦！",
+      "en": "Exam Tip: Restricts disclosing confidential/proprietary info = NDA (Non-Disclosure Agreement)."
+    }
+  },
+  {
+    "id": 334,
+    "type": "single",
+    "stem": {
+      "zh": "哪种类型的法律协议涉及各方之间的相互义务，以保护共享的机密信息免遭未经授权的披露？",
+      "en": "Which type of legal agreement involves a mutual obligation between parties to protect shared confidential information from unauthorized disclosure?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "GDPR"
+      },
+      {
+        "key": "B",
+        "text": "MSA"
+      },
+      {
+        "key": "C",
+        "text": "ToS"
+      },
+      {
+        "key": "D",
+        "text": "MNDA"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：双向保密协议（MNDA / Mutual NDA）的定义】\n正确答案是 D（MNDA / Mutual Non-Disclosure Agreement / 双向/互惠保密协议）[cite: 113]。\n\n• 为什么选 MNDA（双向保密协议）：\n  - 题干给出了两个精准对应词：**mutual obligation（相互义务）** + **protect shared confidential information from unauthorized disclosure（保护共享机密信息不被泄露）**。当双方都需要向彼此共享机密时（如两家公司洽谈合并或联合研发），应签署双向约束的 **MNDA**。\n\n• 为什么不选 ToS（服务条款，您错选的项）：\n  - **ToS（Terms of Service）**是平台/服务提供方与用户之间关于使用服务的条款规定，并非双方互相保密的法律合同。\n\n• 为什么不选 GDPR 或 MSA：\n  - **选项 A（GDPR / 通用数据保护条例）**：欧盟制定并强制执行的数据隐私**法规**（保护个人数据），不是两方签署的商业保密协议。\n  - **选项 B（MSA / Master Service Agreement / 主服务协议）**：规范双方长期商业合作通用框架的大合同（涵盖付款、责任、争议解决等），不专门等价于双向保密义务。",
+      "en": "The correct answer is D (MNDA - Mutual Non-Disclosure Agreement). An MNDA binds both/all parties to a mutual obligation to safeguard confidential information shared with one another.\n\n• ToS (C, Terms of Service) sets user terms for utilizing a service or platform.\n• GDPR (A) is an EU data privacy regulation (not a mutual business contract), and MSA (B, Master Service Agreement) establishes overarching commercial terms for ongoing services."
+    },
+    "mnemonic": {
+      "zh": "口诀：和第 333 题连成对——【单方防泄密】=【NDA】；题干多了【mutual（相互的）】+【shared confidential（共享机密）】直接加个 M =【MNDA】！",
+      "en": "Exam Tip: Mutual obligation protecting shared confidential information = MNDA (Mutual NDA)."
+    }
+  },
+  {
+    "id": 335,
+    "type": "single",
+    "stem": {
+      "zh": "PCI DSS 的目的是为以下哪项提供保护？",
+      "en": "The purpose of PCI DSS is to provide protection for:"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Personal health information"
+      },
+      {
+        "key": "B",
+        "text": "Bank account credentials"
+      },
+      {
+        "key": "C",
+        "text": "Intellectual property and trade secrets"
+      },
+      {
+        "key": "D",
+        "text": "Credit cardholder data"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：合规标准必背对应——PCI DSS（支付卡数据） vs. HIPAA（健康信息）】\n正确答案是 D（Credit cardholder data / 信用卡持卡人数据）[cite: 114]。\n\n• 为什么选 Credit cardholder data：\n  - PCI DSS 全称是 Payment Card Industry Data Security Standard（支付卡行业数据安全标准）**，专门保护所有处理、存储或传输中的**信用卡/支付卡持卡人数据**（如卡号、有效期、安全码等）。\n\n• 为什么不选 Personal health information（个人健康信息，您错选的项）：\n  - 保护**个人健康/医疗信息（PHI）**的标准是美国 **HIPAA**（Health Insurance Portability and Accountability Act，健康保险流通与责任法案），**不是 PCI DSS！\n\n• 为什么不选 Bank account credentials 或 Intellectual property and trade secrets：\n  - **选项 B（银行账户凭据）**：并非 PCI DSS 的核心法定保护对象（PCI DSS 针对的是支付卡交易体系）。\n  - **选项 C（知识产权与商业机密）**：通常通过 NDA、版权、专利与商业秘密法进行保护。",
+      "en": "The correct answer is D (Credit cardholder data). PCI DSS stands for Payment Card Industry Data Security Standard—specifically protecting cardholder data wherever credit/payment cards are processed, stored, or transmitted.\n\n• Personal health information (A, PHI) is protected by HIPAA, NOT PCI DSS.\n• Bank account credentials (B) fall outside PCI DSS's specific payment-card scope, and intellectual property/trade secrets (C) are protected via NDAs, patents, copyrights, and trade secret laws."
+    },
+    "mnemonic": {
+      "zh": "口诀：合规三剑客死记硬背——【PCI DSS】管【Payment Card 信用卡持卡人数据】；【HIPAA】管【Health 健康医疗信息 (PHI)】；【GDPR】管【欧盟个人数据隐私】！",
+      "en": "Exam Tip: PCI DSS = Credit cardholder data | HIPAA = Personal health information (PHI) | GDPR = EU personal data."
+    }
+  },
+  {
+    "id": 336,
+    "type": "single",
+    "stem": {
+      "zh": "规定计算机、网络及相关资源的使用者必须遵守的行为规则的文档被称为：",
+      "en": "A type of document stipulating rules of behavior to be followed by users of computers, networks, and associated resources is known as:"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "ToS"
+      },
+      {
+        "key": "B",
+        "text": "EULA"
+      },
+      {
+        "key": "C",
+        "text": "AUP"
+      },
+      {
+        "key": "D",
+        "text": "SLA"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：可接受使用策略（AUP）的标准定义】\n正确答案是 C（AUP / Acceptable Use Policy / 可接受使用策略）[cite: 115]。\n\n• 为什么选 AUP（可接受使用策略）：\n  - AUP 明确规定了**计算机、网络及企业相关 IT 资源的使用者必须遵守的行为规范（rules of behavior）**，例如禁止访问恶意或非工作站点、禁止私接未授权设备、禁止传播违法内容以及违反规定时的处分措施。\n\n• 为什么不选 EULA（最终用户许可协议，您错选的项）：\n  - EULA 是**软件授权合同**（规定软件能装几台、能否再分发、版权归属等，见第 331 题），并不是组织用来约束员工如何使用电脑和网络的**行为规则文档**。\n\n• 为什么不选 ToS 或 SLA：\n  - **选项 A（ToS / 服务条款）**：主要是外部在线服务商向客户发布的平台使用条件与免责声明。\n  - **选项 D（SLA / 服务级别协议）**：规定在线率、故障响应时效等服务水平指标。",
+      "en": "The correct answer is C (AUP - Acceptable Use Policy). An AUP stipulates the rules of behavior users must follow when accessing an organization's computers, networks, and associated IT resources.\n\n• EULA (B, End-User License Agreement) is a software licensing contract covering installation counts and redistribution (see Q331), not general user conduct rules for computers and networks.\n• ToS (A, Terms of Service) applies to external service-provider agreements, and SLA (D, Service Level Agreement) specifies service performance metrics."
+    },
+    "mnemonic": {
+      "zh": "口诀：和第 331 题联动对比——【规定员工怎么规矩用电脑和网络 (rules of behavior)】=【AUP（可接受使用策略）】；【规定软件怎么安装、禁不禁再分发】=【EULA（软件许可协议）】！",
+      "en": "Exam Tip: Rules of behavior for using computers/networks = AUP (EULA = software license & redistribution rules)."
+    }
+  },
+  {
+    "id": 337,
+    "type": "single",
+    "stem": {
+      "zh": "一名技术人员正在为访客无线网络配置强制门户（captive portal）。为确保合规，访客在访问互联网之前，必须在一个专门页面上同意公司的服务条款。应部署哪项功能？",
+      "en": "A technician is configuring a captive portal for a guest wireless network. To ensure compliance, guests must agree to the company's terms of service on a special page before accessing the internet. Which feature should be deployed?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Post-login warning banner"
+      },
+      {
+        "key": "B",
+        "text": "Desktop pop-up alert"
+      },
+      {
+        "key": "C",
+        "text": "Splash screen"
+      },
+      {
+        "key": "D",
+        "text": "Browser pop-up message"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": {
+      "zh": "【考点：访客 Wi-Fi 强制门户（Captive portal）前置页面——启动/引导页（Splash screen）】\n正确答案是 C（Splash screen / 启动引导页）[cite: 116]。\n\n• 为什么选 Splash screen（启动引导页）：\n  - 在访客 Wi-Fi 强制门户（captive portal）**架构中，**Splash screen 就是访客连接热点后、**正式接入互联网之前**被自动重定向打开的**专门欢迎/条款确认页面**，用户必须在该页勾选同意公司的服务条款（ToS/AUP）或输入密码后才会放行网络。\n\n• 为什么不选 Browser pop-up message（浏览器弹窗消息，您错选的项）：\n  - 普通的**浏览器弹窗**非常容易被现代浏览器或广告插件直接拦截，且本身无法在网络层阻塞访客上网流量，不是强制门户的合规网关页面。\n\n• 为什么不选 Post-login warning banner 或 Desktop pop-up alert：\n  - **选项 A（登录后警告横幅）**：出现在用户**完成登录之后**（不符合题干“访问互联网**之前**”的要求）。\n  - **选项 B（桌面弹窗警报）**：属于本地操作系统通知机制，无法在公共访客 Wi-Fi 接入场景中对手机/外来设备做统一的网页条款拦截。",
+      "en": "The correct answer is C (Splash screen). In a guest Wi-Fi captive portal, a splash screen is the dedicated landing page presented to guests before internet access is granted—requiring them to accept the company's terms of service (or authenticate) prior to browsing.\n\n• Browser pop-up messages (D) can be blocked by pop-up blockers and do not reliably gate access in a captive portal workflow.\n• Post-login warning banners (A) appear AFTER logging in rather than before granting access, and desktop pop-up alerts (B) are local OS notifications unsuitable for web-based guest Wi-Fi portals."
+    },
+    "mnemonic": {
+      "zh": "口诀：连公共/访客 Wi-Fi 时先跳出来让你点“同意条款”才能上网的那个专门网页，专业名称就叫【强制门户启动引导页 (Captive portal -> Splash screen)】！千万别选会被拦截的弹窗 (pop-up)！",
+      "en": "Exam Tip: Guest Wi-Fi captive portal special page to accept ToS before internet access = Splash screen (not a browser pop-up)."
+    }
   }
 ]
