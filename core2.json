@@ -11692,5 +11692,202 @@
       "zh": "口诀：连公共/访客 Wi-Fi 时先跳出来让你点“同意条款”才能上网的那个专门网页，专业名称就叫【强制门户启动引导页 (Captive portal -> Splash screen)】！千万别选会被拦截的弹窗 (pop-up)！",
       "en": "Exam Tip: Guest Wi-Fi captive portal special page to accept ToS before internet access = Splash screen (not a browser pop-up)."
     }
+  },
+  {
+    "id": 338,
+    "type": "single",
+    "stem": {
+      "zh": "哪种做法最直接地支持“不要与客户争论或表现出防御心理”这一准则？",
+      "en": "Which practice most directly supports the guideline to not argue with the customer or be defensive?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Asking the customer to remain calm before continuing"
+      },
+      {
+        "key": "B",
+        "text": "Redirecting the discussion to a different topic"
+      },
+      {
+        "key": "C",
+        "text": "Escalating the issue immediately to avoid conflict"
+      },
+      {
+        "key": "D",
+        "text": "Avoiding counterarguments when facing complaints"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：客户沟通专业规范——不争论、不防御（Avoiding counterarguments）】\n正确答案是 D（Avoiding counterarguments when facing complaints / 面对投诉时避免提出反驳论点）[cite: 117]。\n\n• 为什么选 Avoiding counterarguments when facing complaints：\n  - 题干要求找出最直接体现“**不与客户争论、不具防御性（not argue or be defensive）**”的做法。面对客户抱怨或投诉时，技术人员克制反驳、不急着为自己或公司辩解，而是先倾听并专注于解决问题，正是避免争论与防御心理的最直接体现。\n\n• 为什么不选 Asking the customer to remain calm before continuing（要求客户先保持冷静再继续，您错选的项）：\n  - 直接让情绪激动的客户“冷静下来（remain calm）”往往显得居高临下或敷衍，反而容易激怒客户、让冲突升级；而且这属于试图控制客户情绪，而不是管理好技术人员自身“不争辩、不防御”的沟通行为。\n\n• 为什么不选 Redirecting the discussion 或 Escalating immediately：\n  - **选项 B（将讨论转移到其他话题）**：属于回避客户核心诉求，显得不尊重且拖延问题解决。\n  - **选项 C（为避免冲突立即升级工单）**：属于逃避责任的过早升级；应先保持专业沟通、尝试在自身权限范围内安抚并解决问题。",
+      "en": "The correct answer is D (Avoiding counterarguments when facing complaints). Restraining yourself from pushing back or defending against a customer's complaint most directly supports the guideline to avoid arguing or becoming defensive.\n\n• Asking the customer to remain calm (A) often sounds dismissive or condescending and can escalate frustration rather than demonstrating non-defensive conduct.\n• Redirecting to another topic (B) ignores the customer's concern, and immediately escalating just to avoid conflict (C) is premature when the technician should first handle the issue professionally."
+    },
+    "mnemonic": {
+      "zh": "口诀：应对投诉记住“别顶嘴、别叫对方冷静”——直接对应【不争论不防御】=【避免反驳 (Avoiding counterarguments)】！叫客户冷静反而火上浇油！",
+      "en": "Exam Tip: Do not argue or be defensive = Avoid counterarguments when facing complaints (telling an upset customer to calm down often escalates tension)."
+    }
+  },
+  {
+    "id": 339,
+    "type": "multiple",
+    "stem": {
+      "zh": "在技术支持场景中，以下哪些行为符合“避免带有评判性（avoiding being judgmental）”的原则？（选择 3 项）",
+      "en": "Which of the following actions align with avoiding being judgmental in a technical support scenario? (Select 3 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Reassuring the customer that the mistake is understandable for non-technical users"
+      },
+      {
+        "key": "B",
+        "text": "Asking open-ended questions to better understand the complaint"
+      },
+      {
+        "key": "C",
+        "text": "Treating the customer's technical knowledge level without assumption or criticism"
+      },
+      {
+        "key": "D",
+        "text": "Focusing on facts and solutions rather than the customer's past decisions"
+      },
+      {
+        "key": "E",
+        "text": "Advising the customer to stop experimenting with settings they don't understand"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：客户沟通专业规范——避免主观评判（Non-judgmental communication）】\n正确答案是 B、C、D[cite: 118]。\n\n• 为什么选 B、C、D（保持客观、尊重、中立的沟通态度）：\n  1. **Asking open-ended questions to better understand the complaint（提出开放式问题以更好理解投诉，选 B，您漏选的项）**：体现出中立倾听和主动了解事实的态度，不预设结论、不先入为主地指责客户。\n  2. **Treating the customer's technical knowledge level without assumption or criticism（不带预设或批评地对待客户的技术水平，选 C）**：完全尊重客户背景，直接避免贴标签与评判。\n  3. **Focusing on facts and solutions rather than the customer's past decisions（聚焦于事实与解决方案，而非客户过去的决定，选 D）**：对事不对人，不翻旧账指责。\n\n• 为什么不选 A（安慰客户称“这个错误对非技术用户来说是可以理解的”，您错选的项）：\n  - 这是非常隐蔽的“居高临下”陷阱！这句话表面上是在安慰，实则同时干了两件带有评判意味的事：① 把对方直接贴上“**非技术用户（non-technical users）**”的标签并做了能力预设；② 强调对方犯了“**错误（the mistake）**”。\n\n• 为什么不选 E（建议客户别再乱动自己不懂的设置）：\n  - 明显带有说教、批评和轻视语气，直接违背不评判原则。",
+      "en": "The correct answers are B, C, and D. Each stays neutral, respectful, and solution-oriented:\n• Asking open-ended questions to better understand the complaint (B, missed) listens without jumping to blaming conclusions.\n• Treating the customer's technical knowledge level without assumption or criticism (C) avoids stereotyping or belittling.\n• Focusing on facts and solutions rather than past decisions (D) prevents blame.\n\n• Option A (your choice) is subtly judgmental/condescending: it labels the customer as 'non-technical' and emphasizes that they made a 'mistake'.\n• Option E is overtly lecturing and critical."
+    },
+    "mnemonic": {
+      "zh": "口诀：避免评判三件套——【开放提问】+【不预设不批评技术水平】+【只谈事实和方案】！警惕看似安慰实则贴标签的话（如“对你这种非技术用户来说很正常”）！",
+      "en": "Exam Tip: Avoid being judgmental = Open-ended questions + No assumptions/criticism + Focus on facts & solutions (watch out for subtly labeling users 'non-technical')."
+    }
+  },
+  {
+    "id": 340,
+    "type": "multiple",
+    "stem": {
+      "zh": "在客户支持场景中，哪些行为最能体现“澄清客户陈述（clarify customer statements）”的能力？（选择 3 项）",
+      "en": "In a customer support scenario, which actions best demonstrate the ability to clarify customer statements? (Select 3 answers)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": "Restating the customer's description to verify understanding"
+      },
+      {
+        "key": "B",
+        "text": "Aligning communication style with the customer's technical level"
+      },
+      {
+        "key": "C",
+        "text": "Correcting the customer's use of non-technical language"
+      },
+      {
+        "key": "D",
+        "text": "Questioning to confirm key details of the reported problem"
+      },
+      {
+        "key": "E",
+        "text": "Asking open-ended questions to narrow the scope of the issue"
+      }
+    ],
+    "answer": [
+      "A",
+      "D",
+      "E"
+    ],
+    "explanation": {
+      "zh": "【考点：积极倾听与澄清客户陈述（Clarify customer statements）的核心技巧】\n正确答案是 A、D、E[cite: 119]。\n\n• 为什么选 A、D、E（三者均直接围绕“核对、确认、细化客户所说的内容”）：\n  1. **Restating the customer's description to verify understanding（复述客户的描述以核实理解，选 A）**：最经典的确认澄清技巧（Paraphrasing），确保双方理解一致。\n  2. **Questioning to confirm key details of the reported problem（通过提问确认所报告问题的关键细节，选 D，您漏选的项）**：把模糊描述落实到具体现象、报错和时间点上，直接消除歧义。\n  3. **Asking open-ended questions to narrow the scope of the issue（通过开放式问题缩小问题范围，选 E）**：引导客户补充更多上下文信息，把陈述厘清。\n\n• 为什么不选 B（调整沟通风格以匹配客户的技术水平，您错选的项）：\n  - 匹配对方技术水平（比如少用专业术语）固然是良好的**整体沟通素养**，但它解决的是“**我该怎么向对方解释**”，而不是题干专门考察的“**如何把客户说的话听明白、问清楚（clarify customer statements）**”。\n\n• 为什么不选 C（纠正客户使用的非技术用语）：\n  - 吹毛求疵地纠错不仅无助于澄清问题本质，还会打断客户并显得傲慢不耐烦。",
+      "en": "The correct answers are A, D, and E—all three directly verify and disambiguate what the customer said:\n• Restating the customer's description to verify understanding (A) confirms accurate comprehension.\n• Questioning to confirm key details (D, missed) eliminates ambiguity around symptoms and specifics.\n• Asking open-ended questions to narrow the scope (E) draws out clarifying details.\n\n• Aligning communication style with the customer's technical level (B) is a strong general professionalism habit for how you explain things, not a technique specifically for clarifying customer statements.\n• Correcting non-technical language (C) is unhelpful and risks sounding condescending."
+    },
+    "mnemonic": {
+      "zh": "口诀：问【澄清客户陈述 (clarify customer statements)】，只选把话“核对清楚”的动作——【复述确认 (Restating)】+【追问细节 (confirm key details)】+【开放提问缩范围 (open-ended questions)】！别混进“匹配沟通风格”！",
+      "en": "Exam Tip: Clarify customer statements = Restate to verify + Question to confirm key details + Open-ended questions to narrow scope."
+    }
+  },
+  {
+    "id": 341,
+    "type": "single",
+    "stem": {
+      "zh": "一名技术人员需要创建一个登录脚本，以便在旧版 Windows 工作站上为域用户显示图形化（弹窗）欢迎消息。应使用哪种类型的脚本文件？",
+      "en": "A technician needs to create a logon script that displays a graphical (popup) welcome message for domain users on legacy Windows workstations. Which type of script file should be used?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": ".cmd"
+      },
+      {
+        "key": "B",
+        "text": ".bat"
+      },
+      {
+        "key": "C",
+        "text": ".sh"
+      },
+      {
+        "key": "D",
+        "text": ".vbs"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：跨平台与新旧脚本扩展名辨析——旧版 Windows 图形弹窗脚本 .vbs`】\n正确答案是 D（.vbs / VBScript）[cite: 120]。\n\n• 为什么选 .vbs（VBScript）：\n  - 题干明确给出了两个关键线索：① **legacy Windows workstations（旧版 Windows 工作站）**；② **graphical (popup) welcome message（图形化/弹窗欢迎消息）**。在旧版 Windows 环境中，VBScript（.vbs`）借助 Windows Script Host 可原生调用 MsgBox 函数弹出图形化对话框，常被用作带弹窗提示的域用户登录脚本。\n\n• 为什么不选 .sh（Shell 脚本，您错选的项）：\n  - .sh 是 Linux / macOS / Unix 系统的 Shell 脚本扩展名，旧版 Windows 工作站**无法原生运行** .sh 脚本（必须额外安装兼容环境）。\n\n• 为什么不选 .cmd 或 .bat：\n  - .cmd 和 .bat 都是面向命令提示符（`cmd.exe`）的 Windows 批处理脚本，主要在控制台窗口中输出文本和执行命令行指令，不像 .vbs 那样原生内置简单直接的图形化弹窗界面（如 `MsgBox`）。",
+      "en": "The correct answer is D (.vbs - VBScript). On legacy Windows workstations, VBScript supports native graphical popup dialogs (such as MsgBox) via Windows Script Host, making it the classic choice for a legacy logon script displaying a popup welcome message.\n\n• .sh (C) is a Linux/macOS/Unix shell script extension and is not natively executed on Windows workstations.\n• .cmd (A) and .bat (B) are command-line batch files designed for console execution rather than native graphical popup dialogs."
+    },
+    "mnemonic": {
+      "zh": "口诀：脚本后缀分家记——【旧版 Windows + 图形弹窗 (popup)】=【`.vbs`】；【现代 Windows 自动化标准】=【`.ps1`】；【纯命令行批处理】=【`.bat` / .cmd`】；【Linux/macOS】才是【.sh`】！",
+      "en": "Exam Tip: Legacy Windows graphical/popup script = .vbs | Modern Windows automation = .ps1 | CLI batch = .bat/.cmd | Linux/macOS = .sh."
+    }
+  },
+  {
+    "id": 342,
+    "type": "single",
+    "stem": {
+      "zh": "在现代 Windows 环境中，用于自动执行管理任务（如系统重启）且作为当前行业标准的脚本采用哪种文件扩展名？",
+      "en": "Which file extension is used for scripts that are the current industry standard for automating administrative tasks, such as system restarts, in a modern Windows environment?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "text": ".bat"
+      },
+      {
+        "key": "B",
+        "text": ".vbs"
+      },
+      {
+        "key": "C",
+        "text": ".cmd"
+      },
+      {
+        "key": "D",
+        "text": ".ps1"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": {
+      "zh": "【考点：现代 Windows 自动化管理脚本的行业标准——PowerShell (`.ps1`)】\n正确答案是 D（.ps1）[cite: 121]。\n\n• 为什么选 .ps1（PowerShell 脚本）：\n  - 题干强调“**现代 Windows 环境（modern Windows environment）**”和“**当前行业标准（current industry standard）**”。**PowerShell（扩展名 .ps1`）**是微软主推且业界公认的现代 Windows 管理与自动化标准，提供丰富的面向对象 cmdlet（例如使用 `Restart-Computer 执行系统重启、批量管理服务与域账户等）。\n\n• 为什么不选 .bat（批处理脚本，您错选的项）：\n  - .bat 是源自早期 DOS 时代的**传统批处理脚本**。虽然在 Windows 中出于向后兼容性仍可运行，但功能远不如 PowerShell 强大灵活，**绝不是现代 Windows 环境自动化管理的当前行业标准**。\n\n• 为什么不选 .vbs 或 .cmd：\n  - **选项 B（.vbs）**：属于旧版 Windows 脚本（VBScript），目前已逐步被微软弃用并由 PowerShell 取代。\n  - **选项 C（.cmd）**：是 Windows NT 命令行批处理脚本变体，同样属于传统脚本工具，而非现代行业标准的 `.ps1`。",
+      "en": "The correct answer is D (.ps1 - PowerShell). PowerShell scripts (.ps1) are the current industry standard for automating administrative tasks in modern Windows environments (such as restarting systems with Restart-Computer, managing services, and administering Active Directory).\n\n• .bat (A) and .cmd (C) are legacy command-line batch script formats retained for backward compatibility, not the modern standard.\n• .vbs (B, VBScript) is a legacy scripting technology superseded by PowerShell."
+    },
+    "mnemonic": {
+      "zh": "口诀：和第 341 题连成对死记——看到【现代 Windows (modern Windows) + 当前行业标准 (industry standard)】，秒选 PowerShell 的【`.ps1`】！`.bat` / .cmd / .vbs 全是上一代老古董！",
+      "en": "Exam Tip: Current industry standard automation script in modern Windows = .ps1 (PowerShell); .bat, .cmd, and .vbs are legacy."
+    }
   }
 ]
